@@ -1,5 +1,12 @@
 # Execution layer for Dash Platform, initial TODO
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Seeded 2026-07-19 from the clean-room round's divergences, novel ideas, and VERIFY items. Ordered
 riskiest assumption first, matching the unanimous verdict of all four designs that determinism is
 the assumption whose failure kills the design.
@@ -31,6 +38,19 @@ blocked on analysis.
       on what applications actually do. Cheap relative to the spike, and it can change what the spike is
       for.
 
+- [ ] **OPTION A2, the PolkaVM spike. SPECIFIED 2026-09-10, not built.**
+      `docs/POLKAVM_SPIKE_SPEC.md`. Raised because the platform lead asked about PolkaVM and NEAR as
+      candidates. NEAR has never been screened by this project and has no entry anywhere. PolkaVM sits
+      in both comparison tables as "Build arm, watch" at ASSERTED grade, meaning reasoned from
+      knowledge of a system never checked out and never run against GroveDB.
+      The scoping finding worth carrying: a pure STORAGE spike would mostly re-prove what the screen
+      already grants, since PolkaVM's F1 and F2 are "host-defined, yes by construction" and it has no
+      standard contract-facing storage interface to satisfy. The open item is F3 determinism, so the
+      specification puts storage in Phase A as the harness and the cross-architecture and cross-backend
+      differentials in Phase B, which is the gate 1 evidence bar. Phase 0 resolves the asserted facts
+      from source first, and whether a guest can reach floating point at all could reorder the whole
+      comparison on its own.
+
 - [ ] **OPTION A, the MoveVM spike. RECOMMENDED ONLY AFTER OPTION ZERO, and it needs rewriting first.**
       Its specification is superseded in two ways. It still lists an ordered-query experiment in the
       minimum bar, which P1 removed as an engine requirement. And it does not test what the current
@@ -39,9 +59,10 @@ blocked on analysis.
       cross-block item is also written as a SKETCH, and gate 4 requires execution-produced evidence
       spanning two blocks, so a sketch cannot close it and should not be described as if it could.
       Original scope follows. Both surviving candidates clear the screen, Move has
-      the stronger determinism story, and the ONLY thing making CosmWasm lead is that one has
-      execution-produced evidence and the other has none. The charter says CosmWasm may lose, and until
-      something is run against Move that sentence is untested. Four items, already specified in
+      the stronger determinism story, and the ONLY difference is that one has
+      execution-produced evidence and the other has none. The charter records that this is not a
+      ranking, and until something is run against Move that remains untested. Four items, already
+      specified in
       docs/EXECUTION_ENGINE_VM_COMPARISON.md: a Move resource resolver over a GroveDB subtree with a
       resource written by a real compiled module and proven against the live root; an ordered-query
       demonstration or a recorded finding that there is none; a gas-meter binding deriving Move gas from
@@ -222,8 +243,8 @@ its expiry-aware index.
 - [ ] Two-phase migration TTL abort: fixed-cost logical abort (no program, no live grant) restoring
       the source route and freezing a cleanup manifest, then prepaid batched physical cleanup to
       ABORTED_CLEAN; write restrictions lift at logical abort (D7).
-- [ ] Environment-bound content-addressed receipts for non-custody async artefacts; invariant lifted
-      to "no usable external artefact while the L2 obligation is cleared" (D16).
+- [ ] Environment-bound content-addressed receipts for non-custody async artifacts; invariant lifted
+      to "no usable external artifact while the L2 obligation is cleared" (D16).
 - [ ] Retirement added as its own governance-matrix row with scope, authorizer, delay, depleted-pause
       handling, value at risk, and atomic freeze-before-terminalize (D14).
 
@@ -384,7 +405,7 @@ neither has been folded.
       keyed exactly as a hook would be, by data contract id plus document type plus transition action
       (Create/Replace/Delete). It has a bindings list, a binding type, a context, an executor, and a
       reserved consensus error range at 40500-40699. The list is hardcoded in Rust, so triggers are
-      native-only. D9's adoption path is therefore GENERALISING an existing mechanism from a hardcoded
+      native-only. D9's adoption path is therefore GENERALIZING an existing mechanism from a hardcoded
       list to a contract-declared one, not inventing one (D9).
 - [x] ANSWERED, yes, and that is already how documents work. Index DEFINITIONS come from the
   contract's document type as an ordered map; index VALUES are read from the document via
@@ -682,7 +703,7 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       aging or fairness rule. A resumable transition must preserve idempotent processing, rollback
       safety, immutable recipient and dependency sets, no early release of reserved funding, bounded
       work per block, exactly one terminal disposition, rights that do not change because another user
-      exited, and safe behaviour if R changes while work is pending. This decision should FOLLOW the
+      exited, and safe behavior if R changes while work is pending. This decision should FOLLOW the
       framing work, since which terminal actions may be split depends on the expected applications and
       the rights model. Then add an invariant that every queued obligation is schedulable, and test
       growth, reclassification, policy change, and mass retirement against it.
@@ -691,20 +712,20 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       SizedQuery with limit None, materializes the whole result and the merged overlay, and only then
       returns the gas charge. Charging measured work after performing it is accounting, not admission
       control, so a large subtree can consume time and memory before the VM can reject the call.
-      Confirmed 2026-08-30 by independent review and verified here (`limit: None`). This contradicts
-      metering-prototype/SCOPE_AND_LIMITATIONS.md, which claims unbounded work cannot run for a bounded
-      charge, and it blocks GATE 2. Needs a cursor or bounded page, maximum row and byte counts, and a
-      bounded work per callback. NOTE the obvious fix does not work as stated. `Storage::scan` never
-      receives the remaining gas, it performs work and then RETURNS a gas figure, so the adapter cannot
-      inspect the budget and size the query from it. An independent review raised this and it is
-      correct. The design instead needs a hard protocol limit on work per storage callback, a lazy or
-      paged GroveDB iterator fetching a bounded page at a time, per-page and per-record charging as the
-      iterator advances, and explicit bounds on rows, key bytes, value bytes, overlay entries examined,
-      and retained iterator memory. A remaining-gas hook only if the target CosmWasm line exposes one
-      safely. The test must show processor work and memory stay bounded, not merely that the result is
-      truncated, and must cover descending scans, overlay tombstones, abandoned iterators, errors, and
-      gas exhaustion. DESIGN THIS AGAINST THE TARGET LINE AND IMPLEMENT ONCE, since fixing the 1.5
-      adapter first is disposable work.
+      Confirmed 2026-08-30 by independent review and verified here (`limit: None`). This contradicted
+      metering-prototype/SCOPE_AND_LIMITATIONS.md, which claimed that unbounded work cannot run for a
+      bounded charge (CORRECTED there on 2026-08-30), and it blocks GATE 2. Needs a cursor or bounded
+      page, maximum row and byte counts, and a bounded work per callback. NOTE the obvious fix does not
+      work as stated. `Storage::scan` never receives the remaining gas, it performs work and then
+      RETURNS a gas figure, so the adapter cannot inspect the budget and size the query from it. An
+      independent review raised this and it is correct. The design instead needs a hard protocol limit
+      on work per storage callback, a lazy or paged GroveDB iterator fetching a bounded page at a time,
+      per-page and per-record charging as the iterator advances, and explicit bounds on rows, key bytes,
+      value bytes, overlay entries examined, and retained iterator memory. A remaining-gas hook only if
+      the target CosmWasm line exposes one safely. The test must show processor work and memory stay
+      bounded, not merely that the result is truncated, and must cover descending scans, overlay
+      tombstones, abandoned iterators, errors, and gas exhaustion. DESIGN THIS AGAINST THE TARGET LINE
+      AND IMPLEMENT ONCE, since fixing the 1.5 adapter first is disposable work.
 
 - [ ] P1 DEPENDENCY SUPPORT, VERIFIED 2026-08-30. cosmwasm-vm 1.5.x reached end of security support on
       2025-04-30, confirmed against the upstream support schedule. The published windows are 2.2.x until

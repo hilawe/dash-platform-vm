@@ -1,5 +1,14 @@
 # Forking an engine, or integrating through its extension points
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan. The
+2026-08-30 screen in `docs/ENGINE_SCREEN.md` also withdrew the objection to proving Ethereum storage
+slots, so any use of that objection below predates that correction.
+
 Dated 2026-08-27. Prompted by a question from the Dash community, relayed through @hilawe, asking
 whether the Tenderdash precedent generalizes. If Dash forked Tendermint into Tenderdash, could it fork
 CosmWasm into a "DashWasm", or Ethermint into an "EtherDash"?

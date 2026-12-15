@@ -1,5 +1,12 @@
 # Execution layer for Dash Platform, design synthesis (v12, round-11 folded)
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 v12 synthesized 2026-08-10. Lineage: v1 came from a clean-room round of five independent designs, v2
 folded review round 1, v3 folded round 2, v4 folded round 3, v5 folded the architecture-level items of
 round 4, v6 folded round 5, v7 folded round 6, v8 folded round 7, v9 folded round 8, v10 folded round 9,
@@ -161,7 +168,7 @@ v4 resolutions:
   physical dimension, and reserved-but-matured cleanup work sets a guaranteed service floor.
 - **Migration TTL abort is two-phase (D7):** a fixed-cost logical abort needing no program or expired
   grant, then prepaid batched physical cleanup.
-- **Non-custody async artefacts get environment-bound receipts (D16).**
+- **Non-custody async artifacts get environment-bound receipts (D16).**
 
 The forced core still stands. Two reviewers clearing ground plus a decided adapter means v4 is
 plausibly close to a clean pass, which round 4 will test.
@@ -528,7 +535,7 @@ custody stays in it. v9 makes the classification dynamic and changes how the sin
 
 **3. The two terminal-work lanes and the phased fan-out (REVISED in v9, fold of the round-8 deadline and
 mutation findings).** With the meter (2a) accounting every class in work units and maintaining the
-invariant on mutation, section 3 states the two lanes and the retirement behaviour.
+invariant on mutation, section 3 states the two lanes and the retirement behavior.
 
 - **Deadline-bearing work uses the dated reservation and has a HARD completion guarantee (REVISED in v10
   on the early-completion lane and the explicit gate).** When an asynchronous request becomes
@@ -832,7 +839,7 @@ Code versions are immutable and a family declares its upgrade policy at creation
   permanent state that the early-refund incentive does not deter. The perpetual shape STANDS (a
   confiscating timer is worse), and v6 makes two changes. First, the record no longer claims the
   schedule
-  fully internalises the cost: the post-era-50 subsidy is stated as explicit inherited policy, the same
+  fully internalizes the cost: the post-era-50 subsidy is stated as explicit inherited policy, the same
   subsidy the platform already carries for every durable record. Second, a custody obligation is subject
   to the SAME creation-rate and congestion controls the platform applies to other permanent state, and a
   minimal obligation record's attack cost and long-run burden are compared against an ordinary permanent
@@ -1236,8 +1243,8 @@ project where escrow-before-irrevocability is the answer, so treat it as a stand
 rule, not a per-project quirk. ADDENDUM (round 3): the conservation guarantee was written only for L2
 credits and L1 signatures, but a NON-custody async result (randomness, an attestation) can be drained
 under one environment and consumed under another after an epoch change or retirement, so a usable
-external artefact can exist while L2 has already treated the request as resolved. v4 lifts the
-invariant from "no spendable credits while a signature might exist" to "no usable external artefact
+external artifact can exist while L2 has already treated the request as resolved. v4 lifts the
+invariant from "no spendable credits while a signature might exist" to "no usable external artifact
 while the corresponding L2 obligation has been cleared": every async domain's terminal path emits a
 domain-separated, environment-bound, content-addressed receipt (parallel to the D11 verifier entries),
 and any later consumer must verify that receipt against the originally bound environment and reject
@@ -1513,7 +1520,7 @@ binding replacing the hollow-justified floor (D13), the adapter cut (D13), the o
 against the total with a guaranteed cleanup service floor (D3b), leased state barred as sole custody
 evidence (D6), the full retirement specification with a named subject, an exhaustive disposition
 table, and pre-materialized finalization records (D14/D15), the two-phase migration TTL abort (D7),
-and environment-bound receipts for non-custody async artefacts (D16). Per the discipline, v4 requires
+and environment-bound receipts for non-custody async artifacts (D16). Per the discipline, v4 requires
 a FOURTH fresh full pass before it is called review-complete. The trajectory finally points toward a
 clean pass, but that is a prediction round 4 will confirm or refute, not a conclusion. Three rounds
 found real blockers, and only a fresh full pass returning APPROVE with nothing real to fold ends it.

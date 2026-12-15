@@ -1,5 +1,12 @@
 # Alternative execution engines, screened against the requirements
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-27. Prompted by a question from the Dash community, relayed through @hilawe, asking how the
 recommended direction in `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md` compares with MoveVM. The question is
 worth more than a one-engine answer, so this note screens the field of candidate engines against the
@@ -20,12 +27,10 @@ So the criterion that removed MoveVM no longer applies to the engine. The screen
 that for the current verdict. What follows is retained for its per-engine reasoning, which remains
 accurate on its own terms, and for the record of what was concluded under the earlier filter.
 
-What survives unchanged. The EVM's unsuitability as a base layer, which rests on its storage model
-rather than on this filter. The Ethereum-as-guest result. The determinism comparison, which the gate 1
-findings have since moved further in Move's favour rather than against it.
-
-What is now open. Whether MoveVM clears the screen, and therefore whether the head-to-head below
-reaches the same conclusion.
+CORRECTED 2026-12-14. The re-run admitted both MoveVM and CosmWasm. It withdrew the storage objection to
+the EVM as a base layer and kept only the coexistence objection, so the screen and verdict below are
+superseded on both points. The Ethereum-as-guest result still stands as evidence about the CosmWasm
+prototype, and the gate 1 findings moved the determinism comparison further in Move's favor.
 
 Evidence grades follow the project convention. Every claim about CosmWasm and GroveDB below is
 EXECUTION-PRODUCED or REPOSITORY-RESOLVED and traceable to the spikes. Every claim about MoveVM, PolkaVM,
@@ -179,7 +184,7 @@ asset-safety advantages become decisive, and this note should be re-run.
 Stated so that the ASSERTED grade above can be upgraded rather than argued about.
 
 1. A Move resource resolver backed by a GroveDB subtree, with a resource written by a real compiled Move
-   module and then proven with `prove_query` against the live root. This is the direct analogue of the
+   module and then proven with `prove_query` against the live root. This is the direct analog of the
    CosmWasm storage spike and it is the minimum bar.
 2. An ordered-query demonstration, or a recorded finding that there is none. Either a framework-level
    table abstraction backed by GroveDB gives range and non-membership proofs, or the spike records that

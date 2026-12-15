@@ -1,5 +1,12 @@
 # Gate 3 and the zero-knowledge engines
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-30. Closes an item flagged as an unscreened arm in two previous documents. The screen was
 run and its main finding is that the item was miscategorized, so this note records the correction as
 well as the result.

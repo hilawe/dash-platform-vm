@@ -1,5 +1,12 @@
 # Gate specification
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-30. Every gate is stated as a candidate-neutral question with thresholds declared BEFORE
 the evidence arrives. A threshold written afterwards describes the evidence rather than testing it.
 
@@ -32,9 +39,10 @@ differential execution producing bit-identical results across architectures and 
 **Reversal.** Any engine or toolchain version change. Any addition to the divergence catalog. A
 previously passing gate reverts to inconclusive on either.
 
-**Current state.** INCONCLUSIVE for the leading candidate, and tied to an expired dependency line, so
-it must be rerun after any port. Several controls are resolved. Floating point is permitted rather than
-rejected, one named control was found to enforce nothing, and the compiler is selected by build feature.
+**Current state.** INCONCLUSIVE for the candidate examined in depth, and tied to an expired dependency
+line, so it must be rerun after any port. Several controls are resolved. Floating point is permitted
+rather than rejected, one named control was found to enforce nothing, and the compiler is selected by
+build feature.
 
 ---
 
@@ -145,5 +153,5 @@ which is what makes the current line fail rather than merely lack a threshold.
 | G5 Version governance | **Fail** | Expired support line, and a compiler selectable by build feature rather than fixed by consensus. The runway policy is DECIDED (P4), which is what makes this a failure rather than a missing threshold |
 
 Two gates fail and three are inconclusive. No gate passes. That is the accurate current standing for
-the leading candidate, and it is why the charter's position is leading candidate rather than anything
-stronger.
+the candidate that has been examined, and it is why the charter records depth of examination rather
+than a ranking.

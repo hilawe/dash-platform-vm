@@ -1,5 +1,12 @@
 # Adding a general execution layer to Dash Platform
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 A community brief, dated 2026-08-11. This note summarizes an exploratory research effort on what it
 would take to give Dash Platform general programmability, and it addresses one question that comes up
 immediately whenever on-chain programs are discussed, which is how this relates to Ethereum Virtual
@@ -172,19 +179,19 @@ Several other items would need checking before treating adoption as the plan, an
 
 The storage question that gated this is now answered with running evidence, and the whole path from a
 compiled contract down to a proof is demonstrated (the storage backend, the host-side backend with a
-cost-to-gas adapter, an end-to-end compiled contract, and the module-binding read and write paths),
-so the comparison has moved from open to evidenced, though NOT to decided. CORRECTED 2026-08-30. The
-decision document treats CosmWasm as the LEADING CANDIDATE backed by GroveDB rather than as a choice,
-and treats EVM compatibility as a separate later layer on top. No gate passes today and two fail. It names
-five conditions to verify before committing, beginning with determinism across validators (the failure
-that would split the record, so it goes first), then the worst-case block bound including proof
-generation, on-chain zero-knowledge verification, asynchronous native capabilities such as the
-masternode threshold signature, and pinning the engine version identically across validators. Adoption
-was argued to be the shorter path because the remaining work is node integration rather than inventing a
-VM. CORRECTED 2026-08-30, that is no longer accurate. Two defects have since been found in the prototype
-itself, an unbounded range scan and a terminal-work item that can become permanently undrainable, and
-the evidence base sits on a line whose support ended on 2025-04-30. The path may still be shorter, but
-not for the reason given, and no gate passes today.
+cost-to-gas adapter, an end-to-end compiled contract, and the module-binding read and write paths), so
+the comparison has moved from open to evidenced, though NOT to decided. CORRECTED 2026-08-30. The
+decision document examined CosmWasm backed by GroveDB in depth, which is not a ranking, and treats EVM
+compatibility as a separate later layer on top. In the study two gates failed and three were
+inconclusive. It names five conditions to verify before committing, beginning with determinism across
+validators (the failure that would split the record, so it goes first), then the worst-case block bound
+including proof generation, on-chain zero-knowledge verification, asynchronous native capabilities such
+as the masternode threshold signature, and pinning the engine version identically across validators.
+Adoption was argued to be the shorter path because the remaining work is node integration rather than
+inventing a VM. CORRECTED 2026-08-30, that is no longer accurate. Two defects have since been found in
+the prototype itself, an unbounded range scan and a terminal-work item that can become permanently
+undrainable, and the evidence base sits on a line whose support ended on 2025-04-30. The path may still
+be shorter, but not for the reason given, and no gate passes today.
 
 ## On whether this becomes a DIP
 

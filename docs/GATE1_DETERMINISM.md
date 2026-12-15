@@ -1,5 +1,12 @@
 # Gate 1, determinism, first findings
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-27. Gate 1 is the first of the five conditions in
 `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md` and the one the build plan puts first, because a determinism
 failure across the validator set presents as a consensus fork rather than as a bug. This note records
@@ -84,7 +91,7 @@ rejects them. The field's own documentation reads "Whether or not only determini
 allowed", which implies the reverse. So enabling the missing cargo feature would not close the float
 hole either, given the value CosmWasm sets. Whether this is a polarity defect in wasmparser or a
 capability flag whose name misleads is not resolvable from the source alone, but the observable
-behaviour is not in doubt.
+behavior is not in doubt.
 
 The Gatekeeper's own documentation comment describes it as a middleware that "ensures only
 deterministic operations are used (i.e. no floats)", directly above a default configuration that allows
@@ -101,10 +108,10 @@ place at all. Floats execute, and determinism rests on a compiler flag that defa
 turned off by a caller constructing its own compiler. That is a weaker guarantee than a validation
 rejection would have been, and considerably weaker than not having the type.
 
-This does not overturn the recommendation, because provability remains the criterion that separates the
-engines and Move still loses there. It does mean the determinism argument for CosmWasm has to be made
-in terms of compiler configuration and version pinning rather than in terms of absent operations, and
-that pinning is exactly gate 5.
+CORRECTED 2026-12-14. The 2026-08-30 re-run admitted MoveVM on point provability, so provability no
+longer separates the engines as an earlier version of this paragraph said. The finding does mean the
+determinism argument for CosmWasm has to be made in terms of compiler configuration and version pinning
+rather than in terms of absent operations, and that pinning is exactly gate 5.
 
 ## The design round, three instruments returned
 
@@ -135,10 +142,12 @@ Beyond corroboration, the round contributed the polarity finding recorded above 
 sources this note had not carried. The most substantive are these.
 
 - **The host's floating-point control registers.** Guest results can depend on the rounding mode and
-  flush-to-zero bits in the host process (MXCSR on x86-64, FPCR on aarch64), which the host may have
-  set for its own reasons. Unless the engine saves and restores them around entry, a host-side change
-  is observable inside the guest. This was ranked the single most-likely-overlooked source, and neither
-  this note nor the earlier reading had it.
+  flush-to-zero bits in the host process (MXCSR on x86-64, FPCR on aarch64), which the host may have set
+  for its own reasons. Unless the engine saves and restores them around entry, a host-side change is
+  observable inside the guest. CORRECTED 2026-12-14. Saving and restoring the incoming values is not
+  enough on its own, since that carries a nondefault host mode into the guest, so the embedding has to
+  install the required mode before entry and restore the host's own afterward. This was ranked the
+  single most-likely-overlooked source, and neither this note nor the earlier reading had it.
 - **Compilation-cache keying.** If a compiled artifact is cached by module hash alone rather than by
   module hash together with backend, flags, and engine version, a validator can serve a cached artifact
   built under a configuration it no longer runs.
@@ -148,7 +157,10 @@ sources this note had not carried. The most substantive are these.
 - **Admission policy and runtime policy as separate objects.** If the tool that decides whether code may
   be stored is not built from the same constructor as the engine that later runs it, the two can drift.
   One reviewer noted that `WasmFeatures` and `GatekeeperConfig` are already separate objects that
-  already disagree about floats, which is that shape occurring inside the crate itself.
+  already disagree about floats, which is that shape occurring inside the crate itself. CORRECTED
+  2026-12-14. In effect the two agree, since both permit floats in the examined build, as the correction
+  section above shows. Only the parser flag's name suggests a disagreement, so the shape is separate
+  objects that obscure which checks are in force, not two objects enforcing different rules.
 - **Guest-visible host output.** Error strings rendered through `Display`, hash-map iteration order in
   host code, and ABI padding are all paths by which host implementation detail reaches consensus.
 
@@ -178,7 +190,7 @@ Both from the same excerpts, and both still open.
 - **The memory limit is optional.** The function takes `memory_limit: Option<Size>`, and the limiting
   tunables are applied only when a limit is supplied. A host passing nothing gets no bound, which makes
   memory growth a property of the host's configuration rather than of the engine. Two validators
-  configured differently would diverge on any program whose behaviour depends on allocation success.
+  configured differently would diverge on any program whose behavior depends on allocation success.
 
 The second item corroborates a gap this note had already flagged as unread, namely
 `wasm_backend/limiting_tunables.rs`, and raises its priority.
@@ -202,8 +214,8 @@ plan calls for.
    `float_instrs_are_deterministic` is not that evidence until its body is read and its architecture
    matrix is known, and reading it is a specific next task.
 4. The host-side floating-point control register question, which is new and unexamined here. Determine
-   whether the engine saves and restores the host rounding mode and flush-to-zero bits around entry, or
-   whether the embedding must.
+   whether the engine installs the required rounding mode and flush-to-zero bits before entry and
+   restores the host's own afterward, or whether the embedding must.
 5. Non-determinism sources outside the Wasm module itself, meaning host-function return values, gas
    exhaustion timing, and memory growth limits. The limiting tunables in
    `wasm_backend/limiting_tunables.rs` were not read for this note and should be, and the round raised

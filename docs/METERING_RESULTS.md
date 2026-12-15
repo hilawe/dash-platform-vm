@@ -1,5 +1,12 @@
 # Metering prototype results, Phase A calibration
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-11. This document records the first execution-produced numbers from the metering
 prototype specified in `docs/METERING_PROTOTYPE_SPEC.md`. Phase A calibrates GroveDB's shipped
 worst-case cost estimator against the measured cost of the same operation run for real, on the frozen
@@ -130,7 +137,7 @@ because the fault as first written (crediting the negative delta on a downward r
 actually break the accounting, since accounting legitimately drops to the new smaller worst case. The
 fault was corrected to model the real round-11 hazard, an upward reclassification that raises the worst
 case but skips the charge, leaving accounted below worst case, and the test then passed in both
-directions. A test that had never been watched failing would not have caught the modelling error.
+directions. A test that had never been watched failing would not have caught the modeling error.
 
 The twelve tests, all passing:
 
@@ -279,10 +286,10 @@ A single autonomous terminalization at fan-out 64 costs 63,576 propagation units
 per-block drain budget of 40,730, so it cannot be serviced in one block at this R (shown as 0 per block,
 meaning fewer than one). That measurement stands.
 
-The claim that followed it does not. This document said the work "must either be serviced across blocks
-by the batched drain or provisioned against a larger R", which asserted a serviceability the implemented
-model does not have. The queue drains only a COMPLETE front item whose whole work vector fits the
-remaining per-block rate, and it breaks on the first item that does not fit
+CORRECTED. The claim that followed it does not. This document said the work "must either be serviced
+across blocks by the batched drain or provisioned against a larger R", which asserted a serviceability
+the implemented model does not have. The queue drains only a COMPLETE front item whose whole work vector
+fits the remaining per-block rate, and it breaks on the first item that does not fit
 (`meter-core/src/lib.rs`, the drain loop). There is no partial-progress mechanism, so an item larger
 than R is never drained and blocks every item behind it. Servicing it across blocks is what the design
 intends and what the prototype does not implement.

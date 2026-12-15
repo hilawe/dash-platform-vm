@@ -1,5 +1,12 @@
 # Evaluation dimensions, fixed before synthesis
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Written 2026-07-19. Sequencing note, recorded rather than smoothed over. One external design had
 already been received and read when this was written, and the other two had not returned. So this is
 genuinely pre-registered for two of the three external designs, and partially post-hoc for one. Recording that rather than backdating

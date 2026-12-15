@@ -1,5 +1,12 @@
 # Metering and storage prototype, scope and limitations
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 This note draws the boundary of the metering prototype and the GroveDB-backed CosmWasm/EVM storage
 spikes under `metering-prototype/`. It records what the code models and charges, and what it
 deliberately does not, so the prototype's claims match its evidence. It is the closing artifact of a

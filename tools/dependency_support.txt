@@ -6,7 +6,7 @@
 # least two Dash upgrade cycles of remaining support at the moment INTEGRATION
 # begins. At the observed release cadence that is 180 days.
 #
-# Keep the dates current against the upstream schedule. A wrong date here
-# silently weakens the check, which is the one failure mode this file has.
+# Keep the dates current against the upstream schedule, since a wrong date here
+# silently weakens the check.
 RUNWAY_DAYS=180
 cosmwasm-vm|1.5.11|1.5.x|2025-04-30|https://github.com/CosmWasm/advisories

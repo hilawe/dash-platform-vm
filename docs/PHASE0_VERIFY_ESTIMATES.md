@@ -1,5 +1,12 @@
 # The remaining VERIFY numbers, classified and bounded
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-10, written at the close of the review loop (DESIGN.md v12). The design's mechanisms are
 review-complete but denominated in numbers nobody has measured. This document takes each remaining
 VERIFY number, classifies what kind of work would actually produce it, derives bounds or estimates where

@@ -1,4 +1,4 @@
-//! Phase B of the metering prototype: the D3b terminal-work meter, modelled in memory.
+//! Phase B of the metering prototype: the D3b terminal-work meter, modeled in memory.
 //!
 //! This is the meter ARITHMETIC exactly as DESIGN.md v12 states it, with no store, no consensus,
 //! and no networking. It is pure deterministic bookkeeping over a block loop. Its job is to make
@@ -18,10 +18,10 @@
 
 use std::collections::{BTreeMap, VecDeque};
 
-/// The per-dimension terminal-work vector. Three dimensions are modelled: permanent storage
+/// The per-dimension terminal-work vector. Three dimensions are modeled: permanent storage
 /// (Phase A's density-independent added_bytes), propagation (parent-hash rewrites), and hashing.
 /// Compute is a fourth dimension the design names but Phase B does not price (that is phase E), so
-/// it is omitted here rather than modelled with a fabricated unit.
+/// it is omitted here rather than modeled with a fabricated unit.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Work {
     pub perm: u64,
@@ -536,7 +536,7 @@ impl Meter {
         Some(new_id)
     }
 
-    /// A transition that must be REFUSED, leaving state bit-identical (invariant 6). Modelled as an
+    /// A transition that must be REFUSED, leaving state bit-identical (invariant 6). Modeled as an
     /// attempt that returns false and changes nothing, unless the MutateOnRefuse fault is active.
     pub fn refuse_and_check_unchanged(&mut self, id: u64) -> bool {
         let before = self.snapshot();
@@ -626,7 +626,7 @@ impl Meter {
     }
 
     /// Process the deadline-free drain for one block: reclaim queued cleanup items up to the R
-    /// share (and never more than the one-fifth cap, modelled here as R itself for the drain lane).
+    /// share (and never more than the one-fifth cap, modeled here as R itself for the drain lane).
     /// A reclaimed item becomes Terminal and releases its funding. Dated work due at EXACTLY the
     /// current height is completed first (invariant 7). Only the current height's bucket is processed
     /// per block, so one block completes at most one height's reserved work (bounded by the known_due
@@ -686,7 +686,7 @@ impl Meter {
     }
 
     /// Mass retirement: freeze all live objects and drive each to exactly one terminal disposition.
-    /// A user's exit must not change another user's rights (invariant 10). Modelled by moving every
+    /// A user's exit must not change another user's rights (invariant 10). Modeled by moving every
     /// live object to the cleanup queue with a single terminal path.
     pub fn mass_retire(&mut self) {
         let live = std::mem::take(&mut self.live);
@@ -1350,7 +1350,7 @@ mod tests {
     #[test]
     fn certified_scenario_equal_aggregate_different_lane_reclassification() {
         // The round-12 case: a reclassification whose aggregate is unchanged but whose lane
-        // attribution differs must still charge the positive destination-lane components. Modelled
+        // attribution differs must still charge the positive destination-lane components. Modeled
         // by reclassifying single->autonomous with a fan-out chosen so perm grows even if another
         // notion of "aggregate" might not; the positive-delta rule must admit the growth.
         let mut m = Meter::new();

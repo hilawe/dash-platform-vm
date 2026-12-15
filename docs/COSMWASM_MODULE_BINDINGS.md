@@ -1,5 +1,12 @@
 # CosmWasm module bindings over Dash-native features
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-11. This note maps how a CosmWasm contract reaches services beyond its own storage, and
 how each of those surfaces would bind to Dash-native features (tokens, identities, groups, the credit
 unit) rather than to the Cosmos SDK modules a contract normally talks to. It is the design half of the
@@ -56,7 +63,7 @@ The spike `metering-prototype/cosmwasm-host/src/bin/querier.rs` implements the r
 held in GroveDB, and answers a contract's reads through the exact serialized request the VM sends. Raw
 output is `metering-prototype/results/cosmwasm_querier_output.txt`. It answers:
 
-- A standard `BankQuery::Balance` for a Dash token modelled as a bank denom, reading the balance from a
+- A standard `BankQuery::Balance` for a Dash token modeled as a bank denom, reading the balance from a
   GroveDB `bank` subtree (alice 1000, bob 500, an absent holder 0), with the response encoded exactly as
   a Cosmos bank query expects.
 - A custom `DashQuery::TokenSupply`, reading a per-denom supply from a GroveDB `supply` subtree (1500,

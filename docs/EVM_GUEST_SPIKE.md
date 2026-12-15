@@ -1,5 +1,12 @@
 # EVM as a guest over GroveDB, a running demonstration
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-11. The community brief and the plain explainer describe EVM compatibility on Dash as
 reachable through the "EVM as a guest" shape, an EVM interpreter running as an ordinary deployed program
 over GroveDB-backed storage, rather than the EVM as the base. This note records a running spike that
@@ -33,18 +40,16 @@ an EVM on Dash compatible with Platform's provability, and it is now demonstrate
 
 ## Claim width
 
-This is a minimal EVM (a handful of opcodes), not a full one, and it runs a tiny program. It
-demonstrates
-the load-bearing claim, that an EVM guest's state can be GroveDB-backed and provable, not a complete or
-performant EVM. A production EVM guest would need the full opcode set, a real gas mapping, Keccak and
-the
-secp256k1 precompile (secp256k1 is native to Dash), and the JSON-RPC and proof-translation layer for
-Ethereum tooling that the community brief already flags. Those are the known engineering scope of EVM
-compatibility, unchanged by this spike. CORRECTED 2026-08-30, the direction is also unchanged but it is
-not an adoption decision. CosmWasm is the leading candidate under evaluation
-first and treat EVM compatibility as its own later clean-room design question, now with a running proof
-that the
-guest shape works over GroveDB.
+This is a minimal EVM (a handful of opcodes), not a full one, and its demonstration runs a tiny program,
+with further short programs in `metering-prototype/cosmwasm-host/src/bin/evm.rs` exercising storage
+clearing, the stack limit and failure handling. It demonstrates the load-bearing claim, that an EVM
+guest's state can be GroveDB-backed and provable, not a complete or performant EVM. A production EVM
+guest would need the full opcode set, a real gas mapping, Keccak and the secp256k1 precompile (secp256k1
+is native to Dash), and the JSON-RPC and proof-translation layer for Ethereum tooling that the community
+brief already flags. Those are the known engineering scope of EVM compatibility, unchanged by this
+spike. CORRECTED 2026-08-30, the direction is also unchanged but it is not an adoption decision.
+CosmWasm is the candidate examined in depth first and treat EVM compatibility as its own later
+clean-room design question, now with a running proof that the guest shape works over GroveDB.
 
 ## Reproducing the build
 

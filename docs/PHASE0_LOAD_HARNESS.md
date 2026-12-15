@@ -1,9 +1,16 @@
 # Phase 0 load harness, specification
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Written 2026-08-09, and RUN the same day. This began as a specification rather than a script that
 ran, because the devnet was wedged and, per the pre-commit playbook's rule 7, the reactive repair
 loop was stopped and the harness written down instead of repaired a third time. On owner
-authorisation the network was reset and rebuilt, an identity was funded and registered, and the
+authorization the network was reset and rebuilt, an identity was funded and registered, and the
 harness ran end-to-end. The results are in `PHASE0_FINDINGS.md` under "Load harness results,
 2026-08-09". This document is retained as the harness specification and the record of how the run
 was reached. The working script and its scratch dependencies live in session scratch, not the repo.
@@ -53,7 +60,7 @@ the checklist a future run reproduces.
   asset lock and registered the identity. The asset-lock step is the one piece pshenmic's SDK does not
   cover, so the official SDK was used.
 
-## Behaviour when an input is absent or malformed
+## Behavior when an input is absent or malformed
 
 These are the harness's refusal rules, which held during the run (it asserted a confirmed wallet balance
 and advancing height before recording anything).
@@ -81,7 +88,7 @@ the run transcript digest.
 
 The devnet had been wedged: Platform consensus stuck at height 4958 since Aug 5 because two of three
 Tenderdash validators crash-looped ~13k times each, below the 2/3 quorum. A clean restart did not
-fix it. On owner authorisation the `local` group was soft-reset and rebuilt, which cleared the crash
+fix it. On owner authorization the `local` group was soft-reset and rebuilt, which cleared the crash
 loop (validators at zero restarts) and restored block production with metrics served. Identity
 funding, the last crux, was then done with the official `dash` 7.0.0 SDK, and the run completed.
 Results are in `PHASE0_FINDINGS.md`.

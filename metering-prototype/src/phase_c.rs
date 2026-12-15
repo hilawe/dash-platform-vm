@@ -8,7 +8,7 @@
 //! that class's terminalization, then captures the cumulative OperationCost per dimension. So the
 //! measured numbers are the real cost of REPRESENTATIVE GroveDB operations, not of the platform's
 //! actual per-class lifecycle. That is the right altitude for a cost fixture, but the per-class
-//! attribution is a modelling choice, not a measurement of the platform's own class code. A later
+//! attribution is a modeling choice, not a measurement of the platform's own class code. A later
 //! step that wants class-exact numbers would serialize the real record types and drive rs-drive's
 //! own lifecycle operations.
 //!
@@ -25,7 +25,7 @@ fn gv() -> &'static GroveVersion {
     GroveVersion::latest()
 }
 
-/// The D15 disposition classes, each modelled here as a SYNTHETIC record fixture with a distinct
+/// The D15 disposition classes, each modeled here as a SYNTHETIC record fixture with a distinct
 /// synthetic terminalization sequence (not the platform's real class lifecycle code).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Class {

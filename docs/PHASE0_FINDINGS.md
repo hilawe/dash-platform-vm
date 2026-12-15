@@ -1,5 +1,12 @@
 # Phase 0 ground-truthing findings
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 First measurement session, 2026-08-08. Phase 0 exists because every resource budget in `DESIGN.md` is
 denominated in numbers nobody had measured, and because five independent designs made assumptions about
 what Dash Platform does. This document records what the real code does, with a file and line for every
@@ -55,7 +62,7 @@ NARROWED after round 5: this confirms multidimensional STORAGE accounting and su
 does NOT validate D3's full meter. The five fields below are storage-shaped and do not cover interpreter
 instructions, memory-duration, or non-storage cryptography, so full-lifecycle metering, the hard
 execution abort, and the reservation ledger remain open. The design chose a resource vector over a
-single gas number, and reviewers treated that as a deliberate divergence needing defence. The storage
+single gas number, and reviewers treated that as a deliberate divergence needing defense. The storage
 layer already works that way. `costs/src/lib.rs:104` defines `OperationCost` with five fields, one of
 which is itself a three-part structure:
 
@@ -143,7 +150,7 @@ from then on. An attacker abandoning minimum-value positions therefore grows unf
 which the early-refund incentive does nothing to deter. This is the same unfunded tail the platform
 already accepts for every durable record it holds, so it is a known inherited policy rather than a new
 defect, but the fix owed in v6 is to say so explicitly and to apply the same creation-rate or congestion
-controls used for other permanent state, not to claim the 50-era schedule fully internalises the cost.
+controls used for other permanent state, not to claim the 50-era schedule fully internalizes the cost.
 The owner adopted this model for custody obligations on 2026-08-08 and removed D6's finite horizon,
 recorded in `DESIGN.md` under D6 and in `TODO.md`.
 
@@ -158,7 +165,7 @@ Tenderdash v1.6.0 defaults, from `types/params.go`:
 
 The outer envelope for a proposer to build and propose is therefore 3 seconds at round zero. How that
 splits between block assembly, gossip, state-root computation, and execution is not determinable by
-reading, because it depends on machine and network behaviour under load. This item is answered as to its
+reading, because it depends on machine and network behavior under load. This item is answered as to its
 bound and open as to its interior, and closing it needs a running network.
 
 ## System limits, which are real and tighter than the designs assumed
@@ -243,7 +250,7 @@ the question behind it is better than the design assumed.
   `executor.rs`, and a consensus error range reserved for data triggers at 40500 to 40699.
 - The list is HARDCODED in Rust, so triggers are native-only and not extensible by a contract author.
 
-So D9's legacy adoption path is not a greenfield invention. It is generalising an existing native
+So D9's legacy adoption path is not a greenfield invention. It is generalizing an existing native
 mechanism from a hardcoded list to a contract-declared one, and the binding key it would use, meaning
 contract plus document type plus action, is already the key the platform uses. The error-code space is
 already allocated too. That is a materially stronger starting position than "whether a data contract can
@@ -331,7 +338,7 @@ build obligation rather than assume the fee meter provides it.
 ## Container run, 2026-08-09, what a live v4.0.0 network gives and what it does not
 
 UPDATE later on 2026-08-09: the frozen devnet described below was RESET AND REBUILT on owner
-authorisation, and the crash loop is cleared. All three validators now run at zero restarts and
+authorization, and the crash loop is cleared. All three validators now run at zero restarts and
 Platform produces blocks (heights 1, 2, ...) on a fresh Core chain, with metrics served (local_1
 host port 49090 returns `abci_last_finalized_height`). The fresh idle empty-block cadence measured
 ~195s (block 1 at 18:23:07, block 2 at 18:26:22), which confirms the ~180s heartbeat below was a
@@ -398,7 +405,7 @@ network, and the Core-side asset lock is outside its scope (both noted in the op
 |---|---|---|
 | Identity create | ~116,000,000 | funded 40,000,000,000 credits, ~115.9M to 116.3M consumed across two runs |
 | Data contract create | 12,035,452,340 | storage-dominated; a contract is durable state at 27,000 credits/byte |
-| Document create | 9,493,240 to 9,720,420 | five documents; rises slightly then stabilises as the index fills |
+| Document create | 9,493,240 to 9,720,420 | five documents; rises slightly then stabilizes as the index fills |
 
 These are the AGGREGATE fee per operation (storage plus processing, in credits), not the raw five-field
 `OperationCost` vector, which is internal to drive-abci and not exposed through the SDK or metrics. The
@@ -629,4 +636,4 @@ four packages that matter are `rs-drive`, `rs-drive-abci`, `rs-dpp`, and `rs-pla
 Anything requiring execution needs a container, since the host has no Rust or Go toolchain and, per
 standing operating notes, a self-built node daemon does not run natively on this machine. The container
 runtime is already up and a local network configuration already exists, so the path for the
-measurement-dependent items is a containerised build plus a local network rather than host tooling.
+measurement-dependent items is a containerized build plus a local network rather than host tooling.

@@ -1,5 +1,14 @@
 # Execution engine, adopt versus build
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan. The
+2026-08-30 screen in `docs/ENGINE_SCREEN.md` also withdrew the objection to proving Ethereum storage
+slots, so any use of that objection below predates that correction.
+
 Dated 2026-08-12. This note is the decision synthesis the CosmWasm and EVM spikes were built to inform.
 DESIGN.md v12 is review-complete and frozen as the reviewed HISTORICAL architecture. That freeze records
 what was concluded at the time and does not settle current-facing requirements or conclusions, which
@@ -29,31 +38,29 @@ it makes a dependency-support policy part of the adoption commitment rather than
 VERIFIED 2026-08-30 against the upstream schedule. It holds. The consequence is specific rather than fatal. The storage and provability results remain
 valid feasibility evidence, since they turn on the shape of the storage interface rather than on a
 patch version. They cannot carry a current adoption recommendation, because interface changes, gas
-rules, host functions, compiler behaviour, and supported toolchains all have to be re-established on a
+rules, host functions, compiler behavior, and supported toolchains all have to be re-established on a
 supported line, and the gate 1 findings are tied to the old dependency graph specifically. Read the
 recommendation below as being about an architecture on evidence from a version that may no longer be
 supported.
 
 ## Recommendation
 
-CosmWasm is the LEADING CANDIDATE under evaluation as the execution engine, backed by GroveDB, and treat Ethereum Virtual Machine (EVM)
-compatibility as a later guest-shape design question rather than a base-layer commitment. Three things
-carry this. The gating provability question is answered with running evidence at every layer. The fit is
-structural rather than lucky, because CosmWasm was designed against exactly the kind of authenticated
-ordered key-value store GroveDB is. And the work that remains was characterized as bounded node
-integration and Dash-native bindings. That characterization is now too narrow. Two defects have since
-been found in the prototype itself, the range scan that performs unbounded work before its charge and
-the terminal-work item that can become permanently undrainable, and the evidence base sits on an
-unsupported release line.
+The study examined CosmWasm backed by GroveDB in depth, which under D-01 is not a ranking, and treated
+Ethereum Virtual Machine (EVM) compatibility as a later guest-shape design question rather than a
+base-layer commitment. Three things carried that focus. The gating provability question is answered with
+running evidence at every layer. The fit is structural rather than lucky, because CosmWasm was designed
+against exactly the kind of authenticated ordered key-value store GroveDB is. And the work that remains
+was characterized as bounded node integration and Dash-native bindings. That characterization is now too
+narrow. Two defects have since been found in the prototype itself, the range scan that performs
+unbounded work before its charge and the terminal-work item that can become permanently undrainable, and
+the evidence base sits on an unsupported release line.
 
-Build is justified only if a specific determinism, gas-bound, sandbox, or native-capability requirement
-is shown to be unmeetable within CosmWasm. Note that this framing puts the burden on the build arm,
-which an independent review identified as premature. The gates below have not produced comparable
-evidence across candidates, so 'leading candidate' is the widest claim the evidence currently supports. No blocker of that kind has surfaced, though the spikes have since produced two defects of their own
-that are open rather than closed. Until a genuine engine-level blocker appears,
-building a new VM would reinvent what CosmWasm already provides (deterministic metering, a contract
-binary interface, a storage abstraction) and take on the largest security surface in the system without
-a demonstrated reason.
+The original argument placed the burden of proof on building a new engine, so that building would be
+justified only if a specific determinism, gas-bound, sandbox, or native-capability requirement proved
+unmeetable within CosmWasm. An independent review identified that framing as premature, and the gates
+did not produce comparable evidence across candidates, so the study could not justify the preference.
+The spikes did produce two open defects of their own, and the DashVM plan has since chosen to integrate
+Wasmtime with Cranelift rather than adopt CosmWasm.
 
 ## What the spikes established
 
@@ -133,8 +140,8 @@ native integration with no Cosmos impedance, at the cost of the largest security
 in the system. The metering prototype's fifteen-round adversarial review is a useful calibration here:
 it took that many rounds to make a MODEL of the meter arithmetic sound, which is a fraction of what a
 real VM's determinism and metering demand. Building also discards the demonstrated CosmWasm and GroveDB
-fit and starts the ecosystem from zero. The control a bespoke VM offers is real, but nothing measured so
-far shows CosmWasm cannot meet the requirements, so paying that surface cost is not yet justified.
+fit and starts the ecosystem from zero. The control a bespoke VM offers is real, and the study did not
+measure the two options on equal terms.
 
 ## A related question, forking rather than adopting
 

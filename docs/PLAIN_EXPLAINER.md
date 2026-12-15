@@ -1,5 +1,12 @@
 # A plain explainer of the Dash Platform execution-layer project
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 This document explains, in ordinary language, what this project is, why it exists, how the work is done,
 and what the design currently says. It is written for a reader who is not a blockchain engineer.
 It
@@ -52,7 +59,7 @@ things like usernames, contact lists, and app-specific records.
 
 Dash Platform is good at four things:
 
-- STORE. It keeps structured data, organised into what it calls data contracts (roughly, database
+- STORE. It keeps structured data, organized into what it calls data contracts (roughly, database
   schemas) and documents (roughly, database rows).
 -  INDEX. It can look data up quickly by more than one key, the way a library catalog lets you find a
   book
@@ -401,7 +408,7 @@ It means three independent review sources, one of them reading the real files, a
 design and found nothing left to fix in the TEXT. It is a strong statement about the design on paper
 and deliberately nothing more. Nothing has been built, so nothing has been tested by running it, and
 by this project's own evidence rules no part of the design is "closed" in the strong sense until an
-implementation exists and independent review confirms the behaviour against it. Think of it as a
+implementation exists and independent review confirms the behavior against it. Think of it as a
 building's blueprints passing every independent engineering review commissioned on them, a real
 milestone, and still not a building.
 
@@ -535,9 +542,10 @@ running code."
 CORRECTED 2026-08-30. This section previously recommended adopting CosmWasm and described the remaining
 work as bounded engineering. Both overstate where the research stands.
 
-CosmWasm is the LEADING CANDIDATE, backed by Platform's store, with Ethereum compatibility treated as a
-separate later layer. Two things support that. The hardest question, provability, is answered with
-running evidence. And the fit is structural rather than coincidental.
+The study examined CosmWasm in depth, backed by Platform's store, with Ethereum compatibility treated as
+a separate later layer, which under D-01 is not a ranking. Two things made it worth that depth. The
+hardest question, provability, is answered with running evidence. And the fit is structural rather than
+coincidental.
 
 What remains is NOT merely bounded wiring. Two defects have since been found in the prototype itself, a
 storage scan that does unbounded work before it is charged for it, and a cleanup item that can grow too
@@ -546,7 +554,8 @@ software line whose security support ended in April 2025. A second engine, MoveV
 same screen and has no evidence against it either way. None of the five conditions has been met and two
 have failed outright. CORRECTED 2026-08-30. This previously said building a bespoke runner would be justified only if some
 need proved unmeetable within CosmWasm. That put the burden of proof on every alternative and let the
-leader win by default. CosmWasm leads on VOLUME OF EVIDENCE, nothing more. Which engine is best, and
+leader win by default. CosmWasm has been examined far more than any alternative, and that is the
+whole of the difference. Which engine is best, and
 whether to adopt one at all rather than build, are both unresolved, and the second engine that clears
 the same screen has had no work done against it in either direction.
 
@@ -643,8 +652,8 @@ rather than bolted onto the base design as an afterthought.
 - CosmWasm: a mature, widely-used engine for running sandboxed WebAssembly programs, used across a
   family of blockchains. This project's spikes demonstrate it running over Platform's authenticated
   store with provability preserved. CORRECTED 2026-08-30, this previously said that is why the project
-  recommends adopting it. It is the LEADING CANDIDATE under evaluation rather than a choice, and it may
-  lose. No gate has passed and two fail.
+  recommends adopting it. It is the engine the study examined in depth, which is not a ranking, and in
+  the study two gates failed and three were inconclusive.
 - Cryptographic proof: evidence that relies on hard mathematics rather than on trusting the sender.
 - Custody position: assets a program holds on someone's behalf.
 - Data contract / document: the platform's names for a database schema and a database row.

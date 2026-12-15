@@ -1,5 +1,12 @@
 # Metering prototype specification
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-10. This is the specification for the artifact `docs/PHASE0_VERIFY_ESTIMATES.md` names as
 the recommended next step, a harness that converts the design's remaining VERIFY numbers from estimates
 to measurements. It is written to be buildable by a session that has read nothing else, so it restates
@@ -26,7 +33,7 @@ Each row names a VERIFY item from the design record, the experiment that produce
 | Per-class worst-case vectors | Build each D15 class's minimal record shape, run its full terminalization, measure per dimension | A vector per class, storage dimensions measured, compute dimension bounded (section 9) |
 | Drain rate R candidates | Sweep the drain at candidate R values under backlog, measure per-block service cost | The service cost of a block's worth of drain at each candidate R |
 | Flow ceiling matched to R | Drive creation flow at, below, and above R; observe backlog trajectories | Confirmation that flow at or below R bounds the backlog, and the starvation margin |
-| known_due share throughput | Fill dated buckets with clustered deadlines at candidate share sizes | Irrevocability admissions per block per share size, and the refusal behaviour at the gate |
+| known_due share throughput | Fill dated buckets with clustered deadlines at candidate share sizes | Irrevocability admissions per block per share size, and the refusal behavior at the gate |
 | Cleanup partition point | Sweep the split of C_total across workload mixes | Throughput surfaces over the split, per mix |
 | Creation-budget bounds | Adversarial creation at the per-block byte budget | Measured cost wall and state-growth rate, refining the estimates document |
 | Minimal obligation record size | Serialize each class's minimal record with platform conventions | Exact durable bytes per class, replacing the 100-to-500-byte estimate |

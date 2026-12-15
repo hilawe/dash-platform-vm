@@ -493,7 +493,7 @@ impl Storage for OverlayGroveStorage {
     }
 }
 
-/// A minimal token modelled as balances in a GroveDB `bank` subtree, shared by the querier and
+/// A minimal token modeled as balances in a GroveDB `bank` subtree, shared by the querier and
 /// write-path spikes so there is ONE codec and ONE router (no per-binary copy to drift). Balances
 /// are keyed `denom:address` and stored as decimal-string items. The router applies a transfer as a
 /// net-delta map committed in a single GroveDB transaction, so it cannot mint on a self-transfer and

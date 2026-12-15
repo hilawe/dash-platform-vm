@@ -1,5 +1,14 @@
 # Can CosmWasm's key-value storage be backed by GroveDB? An interface-level assessment
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan. The
+2026-08-30 screen in `docs/ENGINE_SCREEN.md` also withdrew the objection to proving Ethereum storage
+slots, so any use of that objection below predates that correction.
+
 Dated 2026-08-11. This note answers the gating question that decides whether adopting CosmWasm as Dash
 Platform's execution engine is viable, namely whether CosmWasm's storage interface can be backed by
 GroveDB while preserving Platform's light-client provability. It began as an interface-level assessment

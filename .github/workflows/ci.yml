@@ -11,15 +11,33 @@ env:
   RUST_BACKTRACE: 1
 
 jobs:
-  # The dependency-support policy is checked on every push, not only at export,
-  # because an expiry date passes on its own while nobody is looking.
+  # The recorded dependency and its required disclosures are checked on pushes to
+  # main, pull requests and manual runs, not only at export, because an expiry date
+  # passes on its own.
   dependency-support:
     name: dependency support policy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Check support status against what the documents say
-        run: bash tools/check_dependency_support.sh .
+        run: python3 tools/check_dependency_support.py .
+
+  # The Direction Decision 0 finding procedure is the executable record of the
+  # shelved method. Its tests and mutation check run on pushes to main, pull
+  # requests and manual runs, so it stays reproducible. Pure standard-library
+  # Python, no dependencies.
+  dd0-finding-procedure:
+    name: DD0 finding procedure (tests and mutation check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Tests
+        run: python3 tools/dd0/test_decision.py
+      - name: Mutation check
+        run: python3 tools/dd0/mutation_check.py
 
   meter-core:
     name: meter-core (terminal-work meter)
@@ -50,8 +68,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang llvm libclang-dev build-essential
       # The crate depends on GroveDB through a relative path to a sibling
-      # checkout. The revision is the one every measurement in this repository
-      # was taken against, so it is pinned by commit rather than by branch.
+      # checkout. The export's execution gate builds against this same revision,
+      # so it is pinned by commit rather than by branch.
       - name: Check out GroveDB at the pinned revision
         run: |
           git clone https://github.com/dashpay/grovedb.git "${{ github.workspace }}/../grovedb"

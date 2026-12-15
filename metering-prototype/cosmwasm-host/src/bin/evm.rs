@@ -154,7 +154,7 @@ fn main() {
     println!("## the EVM guest's storage is provable in GroveDB, bound to the exact slot and value:");
     println!("  slot 0x{} = 0x{}", hex(&stored[0].0), hex(&stored[0].1));
 
-    // Exercise the two Ethereum-semantics behaviours the interpreter enforces, so they are watched
+    // Exercise the two Ethereum-semantics behaviors the interpreter enforces, so they are watched
     // rather than merely coded.
     exercise_semantics();
 

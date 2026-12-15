@@ -1,5 +1,12 @@
 # Research summary and recommendations for a Dash Platform execution layer
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-10 and updated 2026-08-11, superseding the 2026-07-20 edition. This document records what
 the design research produced, what it established, and what it recommends going forward. It is written
 to
@@ -65,7 +72,7 @@ with the overstatements left visible.
   and the measurement items still open.
 - `docs/PHASE0_FINDINGS.md`: the ground-truth measurement record against the frozen platform revision.
 - `docs/PLAIN_EXPLAINER.md`: a plain-language companion for readers who are not blockchain engineers.
-- `TODO.md`: the phased plan, now centred on the remaining measurement items.
+- `TODO.md`: the phased plan, now centered on the remaining measurement items.
 - `docs/REQUIREMENTS.md`, `docs/EVALUATION_DIMENSIONS.md`: the requirements record and the
   pre-registered scoring rubric.
 - The review record (the requirements packet, the five clean-room designs, and all twelve review rounds
@@ -183,7 +190,7 @@ therefore shrinks the authorized signer to a price-attestation role. It does not
   `docs/METERING_RESULTS.md` holds the numbers. The two remaining open numbers are not prototype work,
   namely the application-workload mix (a modeling choice that indexes into the measured partition curve)
   and the masternode-hardware survey (which needs real network data).
-- **CosmWasm is the leading candidate for the execution engine, backed by GroveDB, rather than building a bespoke runtime.** All CosmWasm evidence was produced against cosmwasm-vm 1.5.11, whose security support ended on 2025-04-30 (verified against the upstream schedule 2026-08-30). The spikes remain valid feasibility evidence but cannot carry a current adoption decision until they are ported to a supported line, which in practice means 3.0.x, since 2.2.x has expired and 2.3.x expires 2026-09-30.
+- **CosmWasm is the execution engine examined in depth, backed by GroveDB. That is where the work went rather than a selection, and no gate passes for it.** All CosmWasm evidence was produced against cosmwasm-vm 1.5.11, whose security support ended on 2025-04-30 (verified against the upstream schedule 2026-08-30). The spikes remain valid feasibility evidence but cannot carry a current adoption decision until they are ported to a supported line, which in practice means 3.0.x, since 2.2.x has expired and 2.3.x expires 2026-09-30.
   CosmWasm is one implementation of the architecture class the clean-room designs converged on, which is
   weaker than being the class itself, it shares Platform's
   consensus lineage (Tenderdash is a Tendermint fork), and the whole storage and module-binding path is
@@ -222,4 +229,4 @@ FEASIBILITY, which is not the same as confirming an adoption path, with running
 evidence at every layer from a compiled contract to a light-client proof. Nothing here is a commitment
 to build. If a build is ever
 undertaken, the record's own evidence rules apply, and no design claim graduates from review-complete to
-closed until an implementation exists and independent review confirms behaviour against it.
+closed until an implementation exists and independent review confirms behavior against it.

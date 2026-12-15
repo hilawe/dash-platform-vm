@@ -1,5 +1,12 @@
 # Engine screen, re-run under the P1 split
 
+STATUS, 2026-12-14. The core team's smart-contract plan for Dash Platform, DashVM in
+dashpay/platform#4626, selects general programmability and an engine for it, upstream Wasmtime with the
+Cranelift compiler, with the exact pinned release still open. This repository now serves as independent
+evidence for that plan (decision D-38), which also shelved Direction Decision 0, and
+`docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
+earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
+
 Dated 2026-08-30. This is the current screen. It supersedes the screen section of
 `docs/EXECUTION_ENGINE_VM_COMPARISON.md`, which is retained for its per-engine reasoning and carries a
 notice saying so.
@@ -45,7 +52,7 @@ platform.
 
 | Engine | F1 point-provable | F2 host extension | F3 owns determinism | F4 coexistence | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| CosmWasm | Yes, demonstrated | Yes, custom message and query types plus a backend interface, demonstrated | Partly, see gate 1 | Good, host functions reach native state | Clears, leading candidate |
+| CosmWasm | Yes, demonstrated | Yes, custom message and query types plus a backend interface, demonstrated | Partly, see gate 1 | Good, host functions reach native state | Clears, examined in depth |
 | MoveVM | **Yes, now.** Address plus type-tag resolution is point-provable | Yes, native functions registered by the host | Yes, and stronger than CosmWasm's on floats and metering | Uncertain, adopting a framework brings its own state model | **Clears. Reopened by this re-run** |
 | EVM | **Yes, now.** Contract address plus slot is point-provable | Yes, precompiles, though a crude mechanism | Yes, no floats, mature gas model | Poor, wraps every native feature and the account model conflicts | **Reopened, then fails on F4 rather than F1** |
 | Strict integer-only interpreted Wasm | Yes, host-defined | Yes, host-defined | Partly, the integrator writes it | Good | Reference arm, per the charter |
@@ -57,8 +64,8 @@ platform.
 
 Evidence grades are unchanged and matter here. Every CosmWasm row is EXECUTION-PRODUCED or
 REPOSITORY-RESOLVED. Every other row is ASSERTED, meaning reasoned from knowledge of a system not
-checked out and never run against GroveDB. This screen ranks which engine deserves evidence next. It
-does not report measurements.
+checked out and never run against GroveDB. This screen identifies which engines were eligible for
+further evidence, without ranking them. It does not report measurements.
 
 ## The two reopenings, stated plainly
 
@@ -99,8 +106,9 @@ Platform's existing state is reached.
 
 ## What this screen does not settle
 
-It does not rank the candidates that clear it. CosmWasm leads on evidence, not on merit demonstrated
-against Move, and the gate specification records that no gate passes for it today.
+It does not rank the candidates that clear it. CosmWasm has execution-produced evidence and Move has
+none, which reflects where the work went rather than merit, and the gate specification records that no
+gate passes for CosmWasm today.
 
 The zero-knowledge row above is resolved, and not as expected. `docs/GATE3_ZK_SCREEN.md` records that
 listing those engines here was a category error. Gate 3 asks whether a program can verify a proof through
@@ -121,4 +129,4 @@ two are now F4 and the gates, not storage.
 Three things would change this screen. The zero-knowledge engines being screened properly could add an
 arm. A finding that the native indexed-collection host operation (B7) is impractical would reopen P1 and
 with it this entire filter set. And evidence produced against MoveVM, which today has none, could move
-it from reasoned to measured and change which engine leads.
+it from reasoned to measured and change what the evidence supports.

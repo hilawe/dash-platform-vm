@@ -17,7 +17,7 @@ invariants are enumerated before implementation and every test is specified befo
 
 The prototype defines the TERMINAL-WORK UNIT per resource dimension over real GroveDB operations on the
 frozen candidate, implements the D3b meter's admission arithmetic exactly as the review-complete record
-states it, and exercises the scenarios the twelve review rounds certified, under synthetic load, so that
+states it, and exercises the scenarios the adversarial review certified, under synthetic load, so that
 the drain rate R, the per-class terminal-work vectors, the flow ceiling, the cleanup partition point,
 and the creation-budget bounds become measured quantities. The scope rule is that the prototype is a
 HARNESS, NOT A VM. It contains no WebAssembly execution, no consensus, no networking, and no Tenderdash.

@@ -9,8 +9,8 @@ earlier study, and any engine direction or next step it recommends is SUPERSEDED
 
 This note draws the boundary of the metering prototype and the GroveDB-backed CosmWasm/EVM storage
 spikes under `metering-prototype/`. It records what the code models and charges, and what it
-deliberately does not, so the prototype's claims match its evidence. It is the closing artifact of a
-fifteen-round adversarial review, run by a review source independent of the author, which drove the
+deliberately does not, so the prototype's claims match its evidence. It is the closing artifact of an
+extended adversarial review by a reviewer independent of the author, which drove the
 metering and storage code to the state described here.
 
 ## What the prototype is for

@@ -8,7 +8,7 @@ evidence for that plan (decision D-38), which also shelved Direction Decision 0,
 earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
 
 Elicited from the owner 2026-07-19. This is the Phase 0 output of the clean-room design review
-method. The architecture-free packet built from it is retained in the project's review record.
+method. The architecture-free brief built from it is retained in the project's review record.
 
 ## The question the round tests
 
@@ -18,12 +18,12 @@ compute. What execution layer should give it general programmability, given its 
 declarative data contracts, native tokens, identities and groups, masternode LLMQ threshold
 signatures, a credits fee unit bridged from L1, and a Rust codebase)?
 
-## Owner decisions (authority: binding on the packet)
+## Owner decisions (authority: binding on the brief)
 
 1. **Coexistence with existing state: required, migration acceptable.** Existing data contracts,
    documents, identities, groups, and tokens must be preserved and remain usable. Migrating or
    wrapping them into a new representation is permitted. Losing or stranding them is not.
-2. **Interoperability: an OPEN QUESTION, deliberately not pre-decided.** The packet instructs each
+2. **Interoperability: an OPEN QUESTION, deliberately not pre-decided.** The brief instructs each
    design to decide the degree of external-ecosystem compatibility it targets and defend it against
    alternatives. This was chosen over stating a priority precisely because the author's own design had
    already recommended one answer in chat, and pre-deciding would have made the round ratify that
@@ -37,10 +37,10 @@ signatures, a credits fee unit bridged from L1, and a Rust codebase)?
 
 ## Owner-adjacent defaults applied by the synthesizer (challengeable)
 
-- Privacy is stated abstractly. The packet requires that programs be able to interoperate with a
+- Privacy is stated abstractly. The brief requires that programs be able to interoperate with a
   privacy mechanism including verifying cryptographic proofs, without naming a mechanism. Dash's
   current on-chain privacy is CoinJoin (coordinated mixing), not a cryptographic shielded pool, and
-  the packet says so factually.
+  the brief says so factually.
 - Provability is stated as a first-class requirement rather than a nice-to-have, since it is the
   platform's distinguishing property. Designs may sacrifice it for some class of state but must say
   so and justify it.
@@ -50,7 +50,7 @@ signatures, a credits fee unit bridged from L1, and a Rust codebase)?
 
 ## Leak check record
 
-The packet was grepped for candidate-solution vocabulary before dispatch: wasm, webassembly, evm,
+The brief was grepped for candidate-solution vocabulary before dispatch: wasm, webassembly, evm,
 ethereum, solidity, cosmwasm, ibc, cosmos, move, risc-v, ebpf, zkvm, rollup, coprocessor, wasmer,
 wasmtime, host function, gas, revm, polkavm, substrate, solana, bpf. Result: clean, no matches.
 Metering vocabulary is used in place of "gas".
@@ -73,6 +73,6 @@ Two domain facts are disclosed deliberately, as a recorded judgment call rather 
   which is disclosed at the top of that file.
 - The author is also the synthesizer, so per the method its design gets extra skepticism,
   and the evaluation dimensions should be fixed before any external design is read.
-- Each review source is run without memory of prior sessions, so every pass reads cold.
-- Wild divergence among the returned designs is a verdict on this packet, not on the models. If it
+- Each review pass starts with no carry-over from earlier passes, so every pass reads cold.
+- Wild divergence among the returned designs is a verdict on this brief, not on the designers. If it
   happens, tighten the requirements here and re-run rather than synthesizing across noise.

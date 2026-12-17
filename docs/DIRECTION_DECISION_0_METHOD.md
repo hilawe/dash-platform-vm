@@ -7,7 +7,7 @@ evidence for that plan (decision D-38), which also shelved Direction Decision 0,
 `docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
 earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
 
-Dated 2026-09-01. Version 10 folds a four-review round on version 9 and the owner decisions that
+Dated 2026-09-01. Version 10 folds the review of version 9 and the owner decisions that
 followed. Method only. No conclusion, no corpus.
 
 STATUS: DRAFT, and SHELVED on 2026-12-14 by decision D-38, because dashpay/platform#4626 now answers the

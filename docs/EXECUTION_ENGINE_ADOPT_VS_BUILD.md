@@ -24,7 +24,7 @@ source. ASSERTED means stated from knowledge of an external system not checked o
 
 ## A version caveat that qualifies everything below
 
-Added 2026-08-30 after an independent review with repository access, and VERIFIED against the upstream
+Added 2026-08-30 after an independent review of the code, and VERIFIED against the upstream
 support schedule the same day. Every CosmWasm result in this project was produced against cosmwasm-vm
 1.5.11, and the 1.5.x line reached end of security support on 2025-04-30.
 
@@ -137,8 +137,8 @@ in a deterministic VM presents as a consensus fork, not a bug.
 
 Building a bespoke VM buys full control over determinism, the gas schedule, the sandbox boundary, and
 native integration with no Cosmos impedance, at the cost of the largest security and engineering surface
-in the system. The metering prototype's fifteen-round adversarial review is a useful calibration here:
-it took that many rounds to make a MODEL of the meter arithmetic sound, which is a fraction of what a
+in the system. The metering prototype's adversarial review is a useful calibration here.
+It took fifteen rounds to make a MODEL of the meter arithmetic sound, which is a fraction of what a
 real VM's determinism and metering demand. Building also discards the demonstrated CosmWasm and GroveDB
 fit and starts the ecosystem from zero. The control a bespoke VM offers is real, and the study did not
 measure the two options on equal terms.

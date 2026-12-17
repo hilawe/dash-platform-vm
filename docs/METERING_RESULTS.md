@@ -280,7 +280,7 @@ At R = 40,730 propagation units per block, and the Phase 0 under-load cadence of
 | lease_exit | 6375 | 6 | ~1.04M |
 
 One real finding, and its interpretation here was WRONG. CORRECTED 2026-08-30 after an independent
-review with repository access.
+review of the code.
 
 A single autonomous terminalization at fan-out 64 costs 63,576 propagation units, MORE than the entire
 per-block drain budget of 40,730, so it cannot be serviced in one block at this R (shown as 0 per block,
@@ -330,7 +330,8 @@ A large backlog was enqueued and drained at R, with all ten invariants checked a
 
 The drain clears the backlog in exactly the predicted number of blocks (count times W over R, rounded
 up), and no invariant is violated at any block across a 100,000-object, 10,000-block run. This is the
-mass-retirement scenario the review rounds worried about, run at scale against the measured arithmetic.
+mass-retirement scenario the adversarial review worried about, run at scale against the measured
+arithmetic.
 
 ## What Phase D settles and what it does not
 

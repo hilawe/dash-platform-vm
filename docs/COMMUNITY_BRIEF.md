@@ -28,8 +28,8 @@ Tenderdash consensus, GroveDB authenticated state with light-client proofs, data
 tokens, identities and groups, masternode threshold signatures, and the credit fee unit.
 
 The effort ran a clean-room design process. The requirements were written down with no
-preferred solution named, then several independent designs were produced from that packet, then the
-synthesized design was attacked over twelve adversarial review rounds by reviewers drawn from
+preferred solution named, then several independent designs were produced from those requirements, then
+the synthesized design was attacked over repeated rounds of adversarial review by reviewers drawn from
 different independent sources, with each round's verified findings folded into the next version. Between the
 early and late rounds, a measurement phase checked the design's assumptions against the real platform at
 a frozen revision. The review loop closed when a fresh full pass found nothing left to fix.
@@ -85,7 +85,7 @@ and was proven. Several properties make the route reachable rather than hand-wav
 - The signature primitive is native, because Dash is a secp256k1 chain, so the one precompile that
   everything depends on, ecrecover, maps onto a host function rather than a reimplementation.
 - No consensus change is required, because a guest interpreter is Wasm plus host calls, so it touches
-  none of the trust model the review rounds hardened.
+  none of the trust model the adversarial review hardened.
 
 Three things would not come for free, and a community discussion should name them plainly:
 

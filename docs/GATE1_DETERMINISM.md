@@ -113,14 +113,14 @@ longer separates the engines as an earlier version of this paragraph said. The f
 determinism argument for CosmWasm has to be made in terms of compiler configuration and version pinning
 rather than in terms of absent operations, and that pinning is exactly gate 5.
 
-## The design round, three instruments returned
+## The design round, three independent readings returned
 
-The clean-room round is dispatched. Its packet asks for the divergence enumeration and the evidence
+The clean-room round is dispatched. Its brief asks for the divergence enumeration and the evidence
 standard FIRST, committed before the reader sees any of this system's configuration, and then presents
-the configuration as raw excerpts with no interpretation attached. The packet does not contain the
+the configuration as raw excerpts with no interpretation attached. The brief does not contain the
 findings above, so a reader reaching them reaches them independently.
 
-Three instruments have now returned, each reasoning from the packet alone with no repository access.
+Three independent readings have now returned, each reasoning from the brief alone.
 They come from three different sources, so their agreement is corroboration in the plural sense rather
 than one voice repeated. A fourth is outstanding and shares a source with one that has returned, so
 when it arrives its agreement adds confidence but not independence.
@@ -129,9 +129,9 @@ ALL THREE independently reached all three findings above. Each identified that t
 permits floats while the adjacent documentation claims otherwise, that the `deterministic_only` check
 is compiled out and therefore dead, and that the compiler is selected by a compile-time feature and is
 a build-configuration divergence surface rather than a fixed property. None of those was stated in the
-packet, which presented the excerpts without interpretation.
+brief, which presented the excerpts without interpretation.
 
-One caveat on weight. Part A4 of the packet asks the reader to enumerate failure shapes where a control
+One caveat on weight. Part A4 of the brief asks the reader to enumerate failure shapes where a control
 is present but inert, before showing any code. That primes the category, so locating the
 `deterministic_only` instance is evidence of detection rather than of independently generating the
 category. The float and compiler findings were not primed in the same way.
@@ -178,7 +178,7 @@ practical consequence is the same either way. A host that calls `Gatekeeper::def
 Cranelift feature reachable, and has no cross-architecture float evidence has not made the determinism
 argument, whatever one concludes about the crate.
 
-### Two divergence sources the first instrument raised
+### Two divergence sources the first reading raised
 
 Both from the same excerpts, and both still open.
 
@@ -201,7 +201,7 @@ The reading above settles which controls exist. It does not settle whether they 
 that is the question the gate actually asks. Three items remain, and the first is the one the build
 plan calls for.
 
-1. The remaining instrument of the design round, which shares a source with one already returned.
+1. The remaining reading of the design round, which shares a source with one already returned.
    The round itself has run and its results are folded above.
 2. The float question is now the round's clearest recommendation and it needs an owner decision.
    Every source that addressed it preferred forbidding floats over canonicalizing them, on the grounds

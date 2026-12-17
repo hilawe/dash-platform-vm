@@ -676,7 +676,7 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       SYNTHESIS 2026-08-12 (docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md): the adopt-vs-build decision is now
       written and RECOMMENDS ADOPTING CosmWasm backed by GroveDB, treating EVM compatibility as a later
       guest-shape layer. The storage and module-binding path is demonstrated at every layer, and the
-      metering prototype and spikes were themselves put through a fifteen-round adversarial review that
+      metering prototype and spikes were themselves put through an extended adversarial review that
       closed with the spikes' scope boundary written down (metering-prototype/SCOPE_AND_LIMITATIONS.md).
       Five conditions must be VERIFIED before committing, each mapped to a high-weight evaluation
       dimension and each a place where a wrong call presents as a consensus fork or a lost platform
@@ -686,8 +686,8 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
 
 - [ ] P1 DEFECT, SCHEDULABILITY. A terminal-work item larger than the per-block drain rate R is never
       drained and blocks every item behind it, because the queue drains only a complete front item and
-      breaks on the first that does not fit. Confirmed 2026-08-30 by an independent review with
-      repository access, and confirmed here against meter-core's drain loop. The admission path would
+      breaks on the first that does not fit. Confirmed 2026-08-30 by an independent review of
+      the code, and confirmed here against meter-core's drain loop. The admission path would
       reject such a vector outright, but incremental growth, reclassification, cost recalibration, and a
       future decrease in R can each produce the state. docs/METERING_RESULTS.md already contained the
       evidence (fan-out 64 at 63,576 units against an R of 40,730) and asserted it could be serviced

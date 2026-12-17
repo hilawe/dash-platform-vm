@@ -15,8 +15,8 @@ version
 of everything here lives in `DESIGN.md`, the review evidence in the project's review record, and the measurement
 work in `docs/PHASE0_FINDINGS.md`. This file is the friendly companion to those, not a replacement.
 
-Written 2026-08-09 at version 9. Updated 2026-08-10 when the review loop CLOSED at version 12 (round 12
-returned a clean approval from every reviewing family). Updated 2026-08-11 with Part 7 (the metering
+Written 2026-08-09 at version 9. Updated 2026-08-10 when the review CLOSED at version 12 (the final
+round returned no findings from any reviewer). Updated 2026-08-11 with Part 7 (the metering
 prototype that measured the design's open numbers) and the Ethereum part. Updated 2026-08-12 with a new
 Part 8 (adopting the CosmWasm program-runner instead of building one, now shown by running spikes) and a
 revised Part 9 (the Ethereum-as-a-guest shape, now demonstrated by a running spike rather than only
@@ -126,14 +126,13 @@ Where the independent designs AGREED, that shared core is treated as forced by t
 answer any competent designer arrives at. Where they DIVERGED, each disagreement is treated as a real
 decision to make deliberately, with reasons recorded.
 
-### Adversarial review rounds, and "folding"
+### Adversarial review, and "folding"
 
 After the first design was synthesized, ADVERSARIAL REVIEW began. Adversarial means the reviewers are
 told to attack, to hunt for the case that breaks the design, not to praise it. Each round, the current
 design goes to the reviewer pool, their findings are collected, and the real ones are FOLDED back in,
-meaning the design is revised to fix them and the version number bumped. I have done this nine times.
-Version 1 came
-from the clean-room round, and versions 2 through 9 each folded one review round.
+meaning the design is revised to fix them and the version number bumped. Version 1 came from the
+clean-room round, and each later version folded in one round of review.
 
 Two habits keep this honest:
 
@@ -151,23 +150,15 @@ Two habits keep this honest:
   This
   is exactly what happened with the hard problem described next.
 
-### The reviewer pool, and a small experiment just closed
+### The reviewer pool
 
-The standard pool is three independent sources. One of them runs with direct read access to the actual
-project
-files, which lets it catch contradictions between documents, not just reason about a pasted summary. The
-other two receive a self-contained packet and reason from that. A second reviewer was recently given
-full file access too, over two rounds, to see if it added value. It did not, in the sense that
-matters, since it kept agreeing with the file-access reviewer it shares an origin with, and only ever
-turned up
-minor housekeeping issues, while the deepest new problems kept coming from the reviewers reasoning from
-a
-packet. So that extra full-access pass was retired. This is the kind of small process decision made and
-recorded as the work goes.
+The reviewers come from three independent sources, and at least one of them checks the design against
+the project's own files in every round. That check catches contradictions between documents, which a
+reading of the design alone can miss.
 
 ## Part 3. The parts of the design that were settled early
 
-Several big choices were agreed by the independent designs and have survived every review round. In
+Several big choices were agreed by the independent designs and have survived every round of review. In
 plain
 terms:
 
@@ -204,7 +195,8 @@ terms:
 
 ## Part 4. The hard problem, in plain terms
 
-The last several review rounds have all circled one issue, and it is worth understanding because it is
+The last several rounds of review have all circled one issue, and it is worth understanding because it
+is
 where blockchains are genuinely harder than ordinary software. The issue is what happens to
 leftover
 work and leftover obligations when something ENDS.
@@ -372,9 +364,9 @@ a bank cannot help you if you lose the only key to your safe-deposit box and tel
 
 ## Part 6. How the story ended, and what "finished" means here
 
-This section replaces the mid-flight snapshot that stood here at version 9. The review ran twelve rounds
-in all, and on 2026-08-10 it ENDED: round 12 came back with a clean approval, no findings, from every
-reviewing family, including the reviewer that reads the actual project files. By the rule set at the
+This section replaces the mid-flight snapshot that stood here at version 9. The review ended on
+2026-08-10, when round 12 came back with no findings from any reviewer, including the one that checks
+the project's files. By the rule set at the
 start (the review only ends when a full fresh attack finds nothing real to fix), that was the finish
 line, and the design is now called REVIEW-COMPLETE at version 12.
 
@@ -402,10 +394,11 @@ That shrinking pattern (eight findings, then four, then three, then one, then a 
 none) is what convergence looks like from the inside, and it is why the clean pass at the end means
 something. It was earned against reviewers who had found real problems in every earlier version.
 
-### What "review-complete" honestly means
+### What "review-complete" means
 
-It means three independent review sources, one of them reading the real files, attacked the full
-design and found nothing left to fix in the TEXT. It is a strong statement about the design on paper
+It means reviewers from three independent sources, one of them checking the real files, attacked the
+full design and found nothing left to fix in the TEXT. It is a strong statement about the design on
+paper
 and deliberately nothing more. Nothing has been built, so nothing has been tested by running it, and
 by this project's own evidence rules no part of the design is "closed" in the strong sense until an
 implementation exists and independent review confirms the behavior against it. Think of it as a
@@ -666,8 +659,8 @@ rather than bolted onto the base design as an afterthought.
   share blind spots, so they count as one voice rather than two.
 - Flow ceiling: a limit that keeps new cleanup work from entering faster than the cleanup crew can
   clear it, which is what keeps the backlog bounded.
-- Folding: revising the design to incorporate a review round's confirmed findings, and bumping the
-  version.
+- Folding: revising the design to incorporate the confirmed findings of a round of review, and bumping
+  the version.
 - Fuel: a deterministic count of the operations a program runs, used to price computation in a way every
   computer agrees on, since clock time would not.
 - Host function: a specific pre-approved operation the surrounding system offers to a program.

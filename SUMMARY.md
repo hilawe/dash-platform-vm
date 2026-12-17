@@ -9,11 +9,10 @@ earlier study, and any engine direction or next step it recommends is SUPERSEDED
 
 Dated 2026-08-10 and updated 2026-08-11, superseding the 2026-07-20 edition. This document records what
 the design research produced, what it established, and what it recommends going forward. It is written
-to
-be shareable, so the independent reviewers are described generically rather than by product name. Since
-the July edition, the design record completed a ground-truth measurement phase against the real platform
-and eight further adversarial review rounds, and the review loop CLOSED on 2026-08-10, with the final
-round returning a clean approval and no findings from every independent review source. After the close, a
+to be shared. Since the July edition, the design record completed a ground-truth measurement phase
+against the real platform and further rounds of adversarial review, and the review CLOSED on
+2026-08-10, when a final full pass by every independent reviewer returned no findings. After the close,
+a
 metering prototype measured the design's open cost numbers against the real storage engine (2026-08-11),
 and a running spike confirmed that CosmWasm's storage layer can be backed by GroveDB with provability
 preserved. Both are summarized below and detailed in `docs/METERING_RESULTS.md` and
@@ -39,19 +38,19 @@ justified across use cases rather than by any single application.
 
 ## Method
 
-The work followed a clean-room design process. Requirements were elicited and packaged into
-an architecture-free packet that stated Platform's facts and the required properties without naming any
+The work followed a clean-room design process. Requirements were elicited and written into
+an architecture-free brief that stated Platform's facts and the required properties without naming any
 candidate solution, then leak-checked to keep candidate-solution vocabulary out. Five independent
-designs were produced from that packet, four from sources independent of the author,
+designs were produced from that brief, four from sources independent of the author,
 plus the author's own design, which was committed to version control before any external
 design was read so the independence was auditable.
 
-The synthesized architecture then went through twelve adversarial review rounds across three independent
-review sources, at least one reviewer per round reading the actual repository rather than a prepared
-packet. Each round put the current design to reviewers charged with attacking its seams, each round's
-verified findings were folded into the next version, and, by standing rule, the loop could close only
-when a fresh full pass returned approval with nothing real left to fold. Round 12 was that pass. The
-full evidence, every packet, every verbatim review, and a per-round adjudication weighing agreement by
+The synthesized architecture then went through repeated rounds of adversarial review by reviewers from
+three independent sources, with at least one reviewer in each round checking the design against the
+repository's own files. Each round put the current design to reviewers charged with attacking its seams,
+each round's verified findings were folded into the next version, and, by standing rule, the review
+could close only when a fresh full pass found nothing real left to fold. Round 12 was that pass. The
+full evidence, every brief, every verbatim review, and a per-round adjudication weighing agreement by
 independent source rather than by reviewer count, is retained in the project's review record.
 
 Between rounds 4 and 5 the work ran Phase 0, a ground-truth measurement phase against the real platform
@@ -75,8 +74,8 @@ with the overstatements left visible.
 - `TODO.md`: the phased plan, now centered on the remaining measurement items.
 - `docs/REQUIREMENTS.md`, `docs/EVALUATION_DIMENSIONS.md`: the requirements record and the
   pre-registered scoring rubric.
-- The review record (the requirements packet, the five clean-room designs, and all twelve review rounds
-  with every reviewer's verbatim output and a written adjudication per round) is retained with the
+- The review record (the requirements brief, the five clean-room designs, and every round of review
+  with each reviewer's verbatim output and a written adjudication per round) is retained with the
   project rather than published, since it carries the reviewers' raw output.
 - `metering-prototype/` with `docs/METERING_RESULTS.md`, `docs/METERING_PROTOTYPE_SPEC.md`, and
   `docs/PHASE0_VERIFY_ESTIMATES.md`: the prototype that measured the design's open cost numbers against
@@ -114,10 +113,10 @@ already shipped in the store.
 **The review loop converged and closed.** The trajectory is documented round by round. Early rounds
 found contradictions between decisions, middle rounds found incompleteness inside individual decisions,
 and the final rounds narrowed to single sentences. The last four rounds in particular drove one hard
-problem to ground (below), with each round's surface smaller than the last, until round 12 returned
-approval with no findings from every source. Review-complete means exactly that and no more, namely that
-three
-independent review sources, one reading the repository, found nothing left to fix in the text. The
+problem to ground (below), with each round's surface smaller than the last, until the final round
+returned no findings from any reviewer. Review-complete means exactly that and no more, namely that
+reviewers from three independent sources, one of them checking the repository's files, found nothing
+left to fix in the text. The
 execution layer itself remains unimplemented, so the design as a whole is not closed in the assurance
 sense. What has since gained execution-produced evidence is narrower and specific, namely the cost model
 and the CosmWasm storage-backing question, both through the prototype described in the next finding.

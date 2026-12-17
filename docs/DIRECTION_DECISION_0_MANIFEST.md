@@ -10,7 +10,7 @@ earlier study, and any engine direction or next step it recommends is SUPERSEDED
 Dated 2026-09-01. Companion to `docs/DIRECTION_DECISION_0_METHOD.md` version 10. This names WHERE to
 search, WITH WHAT, HOW, and WHAT COUNTS AS ENOUGH, before any searching happens.
 
-Version 6 folds the four-review round on version 9 and the owner amendments. A1 is the permanent
+Version 6 folds the review of version 9 and the owner amendments. A1 is the permanent
 baseline, so the relationship axis is split into RESEARCH CONFLICT and ECOSYSTEM ROLE, matching the
 amended executable `need_establishes_demand`, and the Freeze One materials still outstanding are named
 in the method's final section.

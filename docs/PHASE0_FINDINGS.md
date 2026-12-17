@@ -195,8 +195,7 @@ Any design in which programs originate withdrawals is competing for four slots p
 Four of the six are answered or partly answered below. Two were not reached, and they are named as not
 reached rather than left to look covered. Same frozen candidate as above.
 
-### Secondary indices are schema-derived, never program-supplied. ANSWERED, and the pattern D9 needs
-### already exists
+### Secondary indices are schema-derived, never program-supplied. ANSWERED, and the pattern D9 needs already exists
 
 The question was whether the native store can maintain program-declared secondary indices from a schema
 without trusting index entries supplied by the program. It can, and that is how it already works for

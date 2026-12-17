@@ -145,8 +145,7 @@ to
 just by construction. The starvation question (whether the ceiling delays legitimate creation) remains
 the item-3 workload model.
 
-## 5. The creation budget peak velocity and surcharge curve (D6), classification A for bounds and C for
-the curve
+## 5. The creation budget peak velocity and surcharge curve (D6), classification A for bounds and C for the curve
 
 ESTIMATE, an upper bound on adversarial creation velocity and its floor cost. At the measured under-load
 cadence of about 0.5 s per block, a year is on the order of 63 million blocks. An adversary filling a

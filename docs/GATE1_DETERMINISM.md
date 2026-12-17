@@ -43,9 +43,9 @@ wasmer-compiler-singlepass 4.2.2, and wasmparser 0.95 as re-exported by wasmer.
 
 ## The correction, stated plainly
 
-CORRECTED 2026-08-27. Two documents in this repository stated that CosmWasm achieves determinism partly through the ABSENCE
-of floating point, by rejecting float opcodes during Wasm validation. That is wrong for cosmwasm-vm
-1.5.11, and the corrected account is as follows.
+CORRECTED 2026-08-27. Two documents in this repository stated that CosmWasm achieves determinism partly
+through the ABSENCE of floating point, by rejecting float opcodes during Wasm validation. That is wrong
+for cosmwasm-vm 1.5.11, and the corrected account is as follows.
 
 Floating-point operations are explicitly ALLOWED. The Gatekeeper middleware, which is the component
 that filters non-deterministic operations, ships a default configuration with `allow_floats: true`
@@ -57,19 +57,19 @@ decision by the CosmWasm authors, not an oversight.
 Determinism for floats is instead obtained downstream, in the compiler. Wasm floating-point arithmetic
 is fully specified except for NaN payload bits, and the singlepass compiler canonicalizes NaNs with
 `enable_nan_canonicalization` defaulting to true, with architecture support present for both x86-64 and
-aarch64. The engine builder pushes the Gatekeeper and the metering middleware onto the compiler and calls
-`canonicalize_nans(true)` explicitly rather than relying on the default, so the canonicalization is in
-force on the path a contract actually takes.
+aarch64. The engine builder pushes the Gatekeeper and the metering middleware onto the compiler and
+calls `canonicalize_nans(true)` explicitly rather than relying on the default, so the canonicalization
+is in force on the path a contract actually takes.
 
-The compiler is selected at BUILD TIME, not fixed. CORRECTED. An earlier draft of this note said singlepass was
-fixed rather than configurable. Re-reading `make_compiling_engine` disproved that. The function carries
-a `#[cfg(feature = "cranelift")]` branch selecting Cranelift and a `#[cfg(not(feature = "cranelift"))]`
-branch selecting singlepass, so which compiler a validator runs is a property of how its binary was
-compiled. Two validators running the same cosmwasm-vm version with different cargo features would run
-different compilers over the same contract. Both canonicalize NaNs here, so the float story survives,
-but the general hazard does not depend on floats. This makes the version-pinning duty in gate 5 wider
-than pinning version numbers, since it has to pin build configuration as well, and build configuration
-is considerably easier to get wrong quietly.
+The compiler is selected at BUILD TIME, not fixed. CORRECTED. An earlier draft of this note said
+singlepass was fixed rather than configurable. Re-reading `make_compiling_engine` disproved that. The
+function carries a `#[cfg(feature = "cranelift")]` branch selecting Cranelift and a `#[cfg(not(feature =
+"cranelift"))]` branch selecting singlepass, so which compiler a validator runs is a property of how its
+binary was compiled. Two validators running the same cosmwasm-vm version with different cargo features
+would run different compilers over the same contract. Both canonicalize NaNs here, so the float story
+survives, but the general hazard does not depend on floats. This makes the version-pinning duty in gate
+5 wider than pinning version numbers, since it has to pin build configuration as well, and build
+configuration is considerably easier to get wrong quietly.
 
 Two smaller observations came out of the same reading, both worth carrying into the design round.
 

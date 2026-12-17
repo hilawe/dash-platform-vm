@@ -7,10 +7,10 @@ evidence for that plan (decision D-38), which also shelved Direction Decision 0,
 `docs/DASHVM_CROSSWALK.md` maps its findings onto the plan. This document is kept as the record of the
 earlier study, and any engine direction or next step it recommends is SUPERSEDED by the plan.
 
-Dated 2026-08-27. Prompted by a question from the Dash community, relayed through @hilawe, asking how the
-recommended direction in `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md` compares with MoveVM. The question is
-worth more than a one-engine answer, so this note screens the field of candidate engines against the
-recorded requirements first, then runs the head-to-head that survives the screen.
+Dated 2026-08-27. Prompted by a question from the Dash community, relayed through @hilawe, asking how
+the recommended direction in `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md` compares with MoveVM. The
+question is worth more than a one-engine answer, so this note screens the field of candidate engines
+against the recorded requirements first, then runs the head-to-head that survives the screen.
 
 ## REOPENED 2026-08-30. Read this first
 
@@ -33,12 +33,12 @@ superseded on both points. The Ethereum-as-guest result still stands as evidence
 prototype, and the gate 1 findings moved the determinism comparison further in Move's favor.
 
 Evidence grades follow the project convention. Every claim about CosmWasm and GroveDB below is
-EXECUTION-PRODUCED or REPOSITORY-RESOLVED and traceable to the spikes. Every claim about MoveVM, PolkaVM,
-the Solana bytecode format, and the rest is ASSERTED, meaning stated from knowledge of an external system
-that is not checked out here and has not been run against GroveDB. The asymmetry is the point rather than
-a flaw in the comparison. CosmWasm has been through the gating test and none of the others has, so the
-verdict below is a ranking of which engine deserves the next spike, not a claim that the ranking has
-been measured.
+EXECUTION-PRODUCED or REPOSITORY-RESOLVED and traceable to the spikes. Every claim about MoveVM,
+PolkaVM, the Solana bytecode format, and the rest is ASSERTED, meaning stated from knowledge of an
+external system that is not checked out here and has not been run against GroveDB. The asymmetry is the
+point rather than a flaw in the comparison. CosmWasm has been through the gating test and none of the
+others has, so the verdict below is a ranking of which engine deserves the next spike, not a claim that
+the ranking has been measured.
 
 ## The screen
 
@@ -70,10 +70,10 @@ Screened against those, the field falls out as follows.
 | FuelVM | UTXO-centric state, no ordered contract keyspace fit | Yes | Fails filter 1 and filter 3 |
 | zkVMs (RISC Zero, Cairo, Miden) | Different class, proving execution rather than storing state | Yes | Out of scope for this question |
 
-So the answer to "is it MoveVM or another one" is that MoveVM is the right comparator, and it is the only
-mature engine outside the incumbent that clears the screen. The other genuinely informative arm is not
-another product at all. It is the raw-runtime build arm the adopt-versus-build note already costed, which
-is why that note remains the decision document and this one is a supplement to it.
+So the answer to "is it MoveVM or another one" is that MoveVM is the right comparator, and it is the
+only mature engine outside the incumbent that clears the screen. The other genuinely informative arm is
+not another product at all. It is the raw-runtime build arm the adopt-versus-build note already costed,
+which is why that note remains the decision document and this one is a supplement to it.
 
 ## Why MoveVM clears the screen when the EVM did not
 
@@ -96,8 +96,8 @@ dimension the adopt-versus-build note named as the assumption whose failure woul
   instruction as its interpreter executes, so there is no compiler in the trusted path. CosmWasm's
   determinism argument depends on pinning both cosmwasm-vm and the wasmer singlepass compiler across the
   validator set, and the spike's own build constraints (Rust 1.86 to predate the wasm32 bulk-memory
-  default that the cosmwasm-vm 1.5 validator rejects) are a concrete demonstration that toolchain skew is
-  a live operational hazard in a deterministic Wasm VM. Move removes the compiler from that surface.
+  default that the cosmwasm-vm 1.5 validator rejects) are a concrete demonstration that toolchain skew
+  is a live operational hazard in a deterministic Wasm VM. Move removes the compiler from that surface.
 
 A third property is worth naming even though it sits lower in the weighting. Move's linear resource type
 system, enforced by a bytecode verifier before execution, makes it structurally impossible for a program
@@ -119,9 +119,9 @@ consequence is not that the state cannot be proven. A membership proof for a res
 straightforward on GroveDB. The consequence is that the property GroveDB exists to provide, which is
 ordered secondary-index queries with range and non-membership proofs to light clients, has no expression
 in the engine's storage interface at all. CosmWasm's `Storage` trait asks for exactly that ordered
-iteration, which is why the substitution of GroveDB for IAVL was a swap between two authenticated ordered
-stores rather than a graft, and why the spike could demonstrate bounded ordered range iteration with
-read-your-writes and then prove the result against the live root.
+iteration, which is why the substitution of GroveDB for IAVL was a swap between two authenticated
+ordered stores rather than a graft, and why the spike could demonstrate bounded ordered range iteration
+with read-your-writes and then prove the result against the live root.
 
 **Restoring the missing capability means adopting a specific chain's framework, not a neutral VM.** Both
 major Move lineages solved the unordered-storage problem above the VM, and they solved it differently.

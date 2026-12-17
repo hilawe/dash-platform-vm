@@ -34,9 +34,9 @@ blocked on analysis.
       native modules. Effectively a gate 0, and candidate-neutral. It is recommended ahead of the engine
       work because every engine option below is an answer to a question this one asks first, and because
       the requirements register already names it the largest unexamined assumption. It also feeds H1 and
-      H2, which the metering numbers depend on, and P3, since which terminal actions may be split depends
-      on what applications actually do. Cheap relative to the spike, and it can change what the spike is
-      for.
+      H2, which the metering numbers depend on, and P3, since which terminal actions may be split
+      depends on what applications actually do. Cheap relative to the spike, and it can change what the
+      spike is for.
 
 - [ ] **OPTION A2, the PolkaVM spike. SPECIFIED 2026-09-10, not built.**
       `docs/POLKAVM_SPIKE_SPEC.md`. Raised because the platform lead asked about PolkaVM and NEAR as
@@ -66,20 +66,21 @@ blocked on analysis.
       docs/EXECUTION_ENGINE_VM_COMPARISON.md: a Move resource resolver over a GroveDB subtree with a
       resource written by a real compiled module and proven against the live root; an ordered-query
       demonstration or a recorded finding that there is none; a gas-meter binding deriving Move gas from
-      GroveDB's measured OperationCost so both engines are priced on the same evidence; and a cross-block
-      request-and-resolve sketch for a masternode threshold signature. Items 1 and 3 are the ones that
-      move the comparison. COST: this is the largest single piece of work outstanding. New toolchain, new
-      crates, a resolver written from scratch, and a slow first cold build on this machine, where RocksDB
-      alone took 105 minutes.
+      GroveDB's measured OperationCost so both engines are priced on the same evidence; and a
+      cross-block request-and-resolve sketch for a masternode threshold signature. Items 1 and 3 are the
+      ones that move the comparison. COST: this is the largest single piece of work outstanding. New
+      toolchain, new crates, a resolver written from scratch, and a slow first cold build on this
+      machine, where RocksDB alone took 105 minutes.
 
-- [ ] **OPTION B, decide P2, the float policy.** One answer closes a proposed decision. Every determinism
+- [ ] **OPTION B, decide P2, the float policy.** One answer closes a proposed decision. Every
+  determinism
       source that addressed it recommended forbidding float-bearing program code at deployment over
       relying on canonicalization, since forbidding is checked once while canonicalization must be
       re-established on every backend and every engine upgrade. Cheapest item on the board.
 
 - [ ] **OPTION C, decide P10, the B7 authority model.** Raised by the B7 check. Whose identity does a
-      program write under, and what confines it to document types it should touch. Engine-agnostic, so it
-      must be answered whichever engine wins, and it is better answered before the host operation is
+      program write under, and what confines it to document types it should touch. Engine-agnostic, so
+      it must be answered whichever engine wins, and it is better answered before the host operation is
       built than discovered during it.
 
 Deliberately NOT recommended yet, and why. The range-scan fix (D-13) and the port to a supported line
@@ -594,8 +595,8 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       CosmWasm is ONE IMPLEMENTATION of the architecture class the clean-room designs converged on
       (deterministic, gas-metered, sandboxed Wasm, Rust-first, host-function interface). CORRECTED
       2026-08-30 on two counts. It previously said CosmWasm WAS that class, which claims more identity
-      than the evidence supports, and it listed integer-only among its properties, which gate 1 disproved
-      by reading the source. So the question
+      than the evidence supports, and it listed integer-only among its properties, which gate 1
+      disproved by reading the source. So the question
       is not CosmWasm versus the design but whether to ADOPT a hardened engine and its ecosystem instead
       of building a bespoke runtime. The gating question, to answer FIRST, is whether CosmWasm's generic
       key-value storage interface can be backed by GroveDB with light-client provability preserved (more
@@ -731,18 +732,19 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       2025-04-30, confirmed against the upstream support schedule. The published windows are 2.2.x until
       2026-05-31, 2.3.x until 2026-09-30, and 3.0.x until 2026-12-31, latest stable 3.0.9. Read against
       today, 2.2.x has ALREADY expired and 2.3.x expires within a month. So 3.0.x is the current stable
-      port target, but it is a BRIDGE rather than a destination, with support to 2026-12-31, roughly four
-      months. 3.1.x is release-candidate only and marked unsuitable for production. Expect a further port
-      once 3.1.x stabilizes, and structure the harness so repeating the port is cheap.
+      port target, but it is a BRIDGE rather than a destination, with support to 2026-12-31, roughly
+      four months. 3.1.x is release-candidate only and marked unsuitable for production. Expect a
+      further port once 3.1.x stabilizes, and structure the harness so repeating the port is cheap.
       DECIDE FIRST, as policy rather than per-port improvisation: how much support runway a candidate
       must have when integration begins, whether the gates must be repeated for every major line, how
       quickly Dash must upgrade after an upstream release, whether two runtime versions may coexist
-      during activation, and what happens if the evaluated line expires before the evaluation closes. The storage and provability results remain valid feasibility evidence, since they
-      turn on the shape of the storage interface rather than a patch version, but they cannot carry a
-      current adoption recommendation. Select a supported line and record why, port the storage,
-      querier, write and EVM-guest spikes without weakening their assertions, repeat the source-resolved
-      determinism reading against the new lockfile, and add a dependency-support policy so an expired
-      runtime cannot silently remain the adoption basis.
+      during activation, and what happens if the evaluated line expires before the evaluation closes.
+      The storage and provability results remain valid feasibility evidence, since they turn on the
+      shape of the storage interface rather than a patch version, but they cannot carry a current
+      adoption recommendation. Select a supported line and record why, port the storage, querier, write
+      and EVM-guest spikes without weakening their assertions, repeat the source-resolved determinism
+      reading against the new lockfile, and add a dependency-support policy so an expired runtime cannot
+      silently remain the adoption basis.
 
 - [ ] P2, CI DOES NOT RUN THE EVIDENCE. Most spike binaries assert in main and CI only compiles them, so
       the assertions never execute in continuous integration. Promote every claim-bearing binary into a
@@ -759,20 +761,20 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       Full findings in the project review record.
 
   - [ ] GATE 1, DETERMINISM (evaluation dimension 1, goes first). STARTED 2026-08-27, findings in
-        docs/GATE1_DETERMINISM.md. Reframed engine-general rather than as a CosmWasm confirmation, since a
-        question phrased to be confirmed usually is. Establish what ANY candidate engine must satisfy to
-        execute identically on every validator, and which candidates satisfy it. This is the failure that
-        presents as consensus forks.
+        docs/GATE1_DETERMINISM.md. Reframed engine-general rather than as a CosmWasm confirmation, since
+        a question phrased to be confirmed usually is. Establish what ANY candidate engine must satisfy
+        to execute identically on every validator, and which candidates satisfy it. This is the failure
+        that presents as consensus forks.
         DONE so far, at REPOSITORY-RESOLVED grade by reading cosmwasm-vm 1.5.11, wasmer 4.2.2 and
         singlepass 4.2.2. SIMD, threads, bulk memory, reference types and exception handling are each
-        rejected at two layers. Metering is a compiler middleware and the compiler is selected by cargo feature rather than fixed, not
-        configurable.
+        rejected at two layers. Metering is a compiler middleware and the compiler is selected by cargo
+        feature rather than fixed, not configurable.
         CORRECTED a claim this repository had published. Floating point is NOT rejected. The Gatekeeper
         middleware ships allow_floats: true by default and the crate tests that a float-bearing contract
-        compiles, so determinism for floats rests on singlepass canonicalizing NaN payloads rather than on
-        the operation being absent. Two documents were fixed. Also noted, cosmwasm-vm's deterministic_only
-        validator flag appears inert, because the wasmparser check behind it is compiled out unless a
-        cargo feature wasmer does not select is enabled.
+        compiles, so determinism for floats rests on singlepass canonicalizing NaN payloads rather than
+        on the operation being absent. Two documents were fixed. Also noted, cosmwasm-vm's
+        deterministic_only validator flag appears inert, because the wasmparser check behind it is
+        compiled out unless a cargo feature wasmer does not select is enabled.
         ROUND RUN 2026-08-27, three independent sources returned, all three reaching the float,
         inert-flag and compiler-selection findings independently. Results folded into
         docs/GATE1_DETERMINISM.md.
@@ -781,40 +783,43 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
         program code at deployment regardless of what the VM permits, which every source that addressed
         it recommended. Read limiting_tunables.rs for the non-Wasm divergence sources. Determine whether
         the host floating-point control registers are saved and restored around engine entry.
-  - [ ] GATE 2, WORST-CASE BLOCK BOUND (dimension 3). Confirm VM execution plus GroveDB writes plus proof
-        generation stays inside the ~0.5 s under-load block cadence measured in Phase 0, under adversarial
-        load and not just typical load. The metering prototype measured the storage and compute dials
-        that feed this.
+  - [ ] GATE 2, WORST-CASE BLOCK BOUND (dimension 3). Confirm VM execution plus GroveDB writes plus
+    proof
+        generation stays inside the ~0.5 s under-load block cadence measured in Phase 0, under
+        adversarial load and not just typical load. The metering prototype measured the storage and
+        compute dials that feed this.
   - [ ] GATE 3, SHIELDED / ZERO-KNOWLEDGE COMPATIBILITY (stated first-class goal). SCREENED 2026-08-30,
         docs/GATE3_ZK_SCREEN.md. It does NOT discriminate between engines, since every candidate reaches
         proof verification through a host primitive, so the CosmWasm-specific wording below is stale.
-        Its evidence is engine-independent and can be produced once. Original wording: confirm a CosmWasm
-        contract can verify a zero-knowledge proof on-chain within the gas and block bound, whether via a
-        precompile or in-Wasm, since gating an action on a proof without revealing its witness is a named
-        requirement.
+        Its evidence is engine-independent and can be produced once. Original wording: confirm a
+        CosmWasm contract can verify a zero-knowledge proof on-chain within the gas and block bound,
+        whether via a precompile or in-Wasm, since gating an action on a proof without revealing its
+        witness is a named requirement.
   - [ ] GATE 4, ASYNCHRONOUS NATIVE CAPABILITIES (dimension 5). Confirm the request-now,
-        resolve-in-a-later-block pattern maps onto CosmWasm's message and reply model for operations that
-        cannot complete synchronously in one block (masternode threshold signatures, bridge operations).
+        resolve-in-a-later-block pattern maps onto CosmWasm's message and reply model for operations
+        that cannot complete synchronously in one block (masternode threshold signatures, bridge
+        operations).
   - [ ] GATE 5, VERSION-PINNING GOVERNANCE. POLICY DECIDED 2026-08-30 as P4 through P7, so the framing
         below is stale on the deciding, though the gate itself still FAILS on the expired line and the
-        build-selectable compiler. Original wording: decide how the VM and toolchain versions are pinned and
-        upgraded under consensus governance, since a version skew in a deterministic VM is itself a fork,
-        and the spike's build constraints (edition-2024, the pre-bulk-memory Rust pin, singlepass) show
-        this is a standing operational duty rather than a one-time setup.
+        build-selectable compiler. Original wording: decide how the VM and toolchain versions are pinned
+        and upgraded under consensus governance, since a version skew in a deterministic VM is itself a
+        fork, and the spike's build constraints (edition-2024, the pre-bulk-memory Rust pin, singlepass)
+        show this is a standing operational duty rather than a one-time setup.
 
 - [x] COMPARE the leading candidate against alternative execution engines. SUPERSEDED by the re-run in
-      docs/ENGINE_SCREEN.md, which admitted MoveVM after the P1 split changed the first filter. The entry
-      below is the original and its MoveVM rejection no longer holds.
+      docs/ENGINE_SCREEN.md, which admitted MoveVM after the P1 split changed the first filter. The
+      entry below is the original and its MoveVM rejection no longer holds.
       Requested 2026-08-15 by a Dash community member (relayed via @hilawe), naming MoveVM. Screen run
       2026-08-27, written up in docs/EXECUTION_ENGINE_VM_COMPARISON.md. MoveVM is the only mature engine
-      outside the incumbent that clears the screen, and it beats CosmWasm on the first-weighted dimension
-      (no floating point in the language at all, and metering in the interpreter rather than in
-      compiler-injected gas points, so no compiler in the trusted path). It loses on the second-weighted
-      dimension and on binding owner decision 1, because Move's global storage resolves a resource by an
-      exact address and type tag with no ordered range or prefix iteration, so ordered secondary-index
-      queries with range and non-membership proofs have no expression in the engine's storage interface.
-      Recommendation in docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md stands. All MoveVM claims are ASSERTED
-      grade. Follow-on below is optional and only worth doing if the screen is contested.
+      outside the incumbent that clears the screen, and it beats CosmWasm on the first-weighted
+      dimension (no floating point in the language at all, and metering in the interpreter rather than
+      in compiler-injected gas points, so no compiler in the trusted path). It loses on the
+      second-weighted dimension and on binding owner decision 1, because Move's global storage resolves
+      a resource by an exact address and type tag with no ordered range or prefix iteration, so ordered
+      secondary-index queries with range and non-membership proofs have no expression in the engine's
+      storage interface. Recommendation in docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md stands. All MoveVM
+      claims are ASSERTED grade. Follow-on below is optional and only worth doing if the screen is
+      contested.
 
 - [ ] OPTIONAL MoveVM spike, only if the screen above is contested or if ordered secondary-index queries
       over program state turn out not to be a real requirement (the one finding that would overturn the

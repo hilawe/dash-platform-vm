@@ -331,7 +331,8 @@ fn exercise_semantics() {
     //       writes (its outer-error branch discarded), and
     //   (b) stepped through on instance b's single overlay: the SSTORE wrote slot 7 to the overlay
     //       BEFORE the trap (inspected directly), the boundary's discard clears it, and a later commit
-    //       through THAT SAME storage makes slot 7 provably absent while a witness write (slot 9) lands.
+    //       through THAT SAME storage makes slot 7 provably absent while a witness write (slot 9)
+    //       lands.
     // Gas budget sized from a measured probe: after instantiate (~7.7e9) ~14.3e9 remains, the SSTORE
     // costs ~9.9e9 (so it runs, leaving ~4.4e9), and each ~1.95e8 PUSH/POP pair then eats the rest.
     // A 40-pair tail lands deterministically in the measured window [25,50] where the call traps with
@@ -377,7 +378,8 @@ fn exercise_semantics() {
     let pending_after_apply = b_apply.with_storage::<_, usize>(|s| Ok(s.pending_writes())).expect("with_storage");
     assert_eq!(pending_after_apply, 0, "apply's outer-error branch discarded the failed write (none pending)");
 
-    // (b) Stepped through on one storage: write lands, discard clears, later same-storage commit omits it.
+    // (b) Stepped through on one storage: write lands, discard clears, later same-storage commit
+    // omits it.
     let mut b = gas_limited_instance(&db4);
     let outer = call_execute::<_, _, _, Empty>(&mut b, &mock_env(), &mock_info("c", &[]), bomb_msg.as_bytes());
     assert!(outer.is_err(), "the gas-depleting call returns an OUTER VM error (not an inner contract error)");

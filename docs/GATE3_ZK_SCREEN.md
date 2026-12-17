@@ -33,15 +33,15 @@ shielded subsystem of its own for the latter.
 
 ## The finding: gate 3 does not discriminate between engines
 
-Every candidate that clears the engine screen can satisfy gate 3 the same way, by calling a host-provided
-verification primitive. CosmWasm reaches it through its custom query and message types. Move reaches it
-through host-registered native functions. The Ethereum Virtual Machine reaches it through precompiles,
-which is how every Ethereum-family chain has done pairing checks for years.
+Every candidate that clears the engine screen can satisfy gate 3 the same way, by calling a
+host-provided verification primitive. CosmWasm reaches it through its custom query and message types.
+Move reaches it through host-registered native functions. The Ethereum Virtual Machine reaches it
+through precompiles, which is how every Ethereum-family chain has done pairing checks for years.
 
 The cost and the bound are properties of the host implementation and the proof system, not of the engine
-running above them. The one engine-specific part is the metering binding, meaning how the host's measured
-verification cost is charged against the program's budget, and that is a small integration surface rather
-than a selection criterion.
+running above them. The one engine-specific part is the metering binding, meaning how the host's
+measured verification cost is charged against the program's budget, and that is a small integration
+surface rather than a selection criterion.
 
 The practical consequence is that gate 3 should not be expected to rank candidates. It gates the
 PLATFORM, and it gates every candidate identically.
@@ -87,16 +87,16 @@ transaction model, the latency profile, and who does the work.
 
 It introduces a prover role that does not exist today. Someone runs the proving infrastructure, which is
 a new participant with cost and centralization consequences, and the fee model has to pay for proving
-somewhere. This is precisely the class of new trusted role the evaluation rubric asks designs to confront
-rather than assume away.
+somewhere. This is precisely the class of new trusted role the evaluation rubric asks designs to
+confront rather than assume away.
 
 Coexistence is unknown and probably poor. Platform's existing state, contracts, identities and documents
 assume re-execution.
 
 One further observation, worth stating because it looks like a shortcut and is not. A zero-knowledge VM
 can be used as a plain deterministic interpreter with the proving turned off, which would make it merely
-another engine with an unusual instruction set and a small ecosystem. Doing that discards the only reason
-to have chosen it.
+another engine with an unusual instruction set and a small ecosystem. Doing that discards the only
+reason to have chosen it.
 
 ## Gate 3's actual state
 
@@ -105,8 +105,9 @@ settled. What is missing is execution-produced evidence, meaning a running verif
 cost against the block budget, on a registered proof system with real parameters.
 
 That evidence is largely ENGINE-INDEPENDENT and can be produced once. Under the per-line gate policy it
-would still need its metering binding re-confirmed per engine and per major line, but the expensive part,
-establishing that verification fits the budget at all, does not have to be repeated for each candidate.
+would still need its metering binding re-confirmed per engine and per major line, but the expensive
+part, establishing that verification fits the budget at all, does not have to be repeated for each
+candidate.
 
 That makes gate 3 cheaper to close than gate 1 or gate 2, and it is the only one of the five whose
 evidence transfers between candidates.

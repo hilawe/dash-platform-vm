@@ -111,11 +111,11 @@ none, which reflects where the work went rather than merit, and the gate specifi
 gate passes for CosmWasm today.
 
 The zero-knowledge row above is resolved, and not as expected. `docs/GATE3_ZK_SCREEN.md` records that
-listing those engines here was a category error. Gate 3 asks whether a program can verify a proof through
-a host primitive, which every candidate can do identically, so the gate ranks nobody. The engines that
-PROVE execution answer a different question, whether validators should re-execute at all, which is an
-architectural alternative rather than an engine choice. It now sits beside the no-general-VM baseline as
-a control arm.
+listing those engines here was a category error. Gate 3 asks whether a program can verify a proof
+through a host primitive, which every candidate can do identically, so the gate ranks nobody. The
+engines that PROVE execution answer a different question, whether validators should re-execute at all,
+which is an architectural alternative rather than an engine choice. It now sits beside the no-general-VM
+baseline as a control arm.
 
 It does not address the baseline arm. Whether a small set of native modules serves the applications
 Platform actually wants is hypothesis H4, and no engine screen can answer it.

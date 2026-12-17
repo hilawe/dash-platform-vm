@@ -9,9 +9,9 @@ earlier study, and any engine direction or next step it recommends is SUPERSEDED
 
 Written 2026-07-19. Sequencing note, recorded rather than smoothed over. One external design had
 already been received and read when this was written, and the other two had not returned. So this is
-genuinely pre-registered for two of the three external designs, and partially post-hoc for one. Recording that rather than backdating
-it, because the playbook's whole point is that the synthesizer is also an author and will otherwise
-favor the design resembling its own.
+genuinely pre-registered for two of the three external designs, and partially post-hoc for one.
+Recording that rather than backdating it, because the playbook's whole point is that the synthesizer is
+also an author and will otherwise favor the design resembling its own.
 
 The rubric exists to stop me scoring designs by resemblance to the author's own design. Where a
 design differs from the author's, the burden is on the author's design to justify itself, not the

@@ -30,9 +30,9 @@ tokens, identities and groups, masternode threshold signatures, and the credit f
 The effort ran a clean-room design process. The requirements were written down with no
 preferred solution named, then several independent designs were produced from those requirements, then
 the synthesized design was attacked over repeated rounds of adversarial review by reviewers drawn from
-different independent sources, with each round's verified findings folded into the next version. Between the
-early and late rounds, a measurement phase checked the design's assumptions against the real platform at
-a frozen revision. The review loop closed when a fresh full pass found nothing left to fix.
+different independent sources, with each round's verified findings folded into the next version. Between
+the early and late rounds, a measurement phase checked the design's assumptions against the real
+platform at a frozen revision. The review loop closed when a fresh full pass found nothing left to fix.
 
 Two boundaries on that status matter for a community reader. The design is review-complete on paper,
 which means independent reviewers found nothing left to correct in the text, and it is measured where a
@@ -127,30 +127,31 @@ not a bolt-on to the base layer.
 A separate and more promising option than EVM compatibility is to adopt an existing, hardened
 WebAssembly execution layer. CORRECTED 2026-08-30, this previously framed that as preferable to building
 a bespoke one, which prejudges a question that is open. Adopting versus building is unresolved. The
-candidate with the most evidence behind it is CosmWasm, the smart-contract framework used across the Cosmos ecosystem. Two facts make it more relevant
-here than the EVM. First, the consensus lineage aligns, because Dash Platform runs on Tenderdash, which
-is a fork of Tendermint (now CometBFT), the same Byzantine-fault-tolerant engine the Cosmos ecosystem is
-built on. Second, and more important, CosmWasm is ONE IMPLEMENTATION of the architecture class the clean-room
-designs converged on independently, which is a weaker claim than being that class. It is a gas-metered,
-sandboxed Wasm runtime whose contracts are written in Rust and reach the chain only through a defined
-host-function interface. It is NOT integer-only. It permits floating-point operations and obtains
-determinism through NaN canonicalization in the compiler instead, which the determinism gate established
-by reading the source. Both of those claims are CORRECTED here, since this document previously described
-it as the architecture class itself and as integer-only.
-In other words, CosmWasm is a mature implementation of the same architecture FAMILY this research arrived
-at from first principles. CORRECTED 2026-08-30, this previously called it an implementation of the
-architecture, which claimed more identity between the two than the evidence supports.
+candidate with the most evidence behind it is CosmWasm, the smart-contract framework used across the
+Cosmos ecosystem. Two facts make it more relevant here than the EVM. First, the consensus lineage
+aligns, because Dash Platform runs on Tenderdash, which is a fork of Tendermint (now CometBFT), the same
+Byzantine-fault-tolerant engine the Cosmos ecosystem is built on. Second, and more important, CosmWasm
+is ONE IMPLEMENTATION of the architecture class the clean-room designs converged on independently, which
+is a weaker claim than being that class. It is a gas-metered, sandboxed Wasm runtime whose contracts are
+written in Rust and reach the chain only through a defined host-function interface. It is NOT
+integer-only. It permits floating-point operations and obtains determinism through NaN canonicalization
+in the compiler instead, which the determinism gate established by reading the source. Both of those
+claims are CORRECTED here, since this document previously described it as the architecture class itself
+and as integer-only. In other words, CosmWasm is a mature implementation of the same architecture FAMILY
+this research arrived at from first principles. CORRECTED 2026-08-30, this previously called it an
+implementation of the architecture, which claimed more identity between the two than the evidence
+supports.
 
 That reframes the question. CORRECTED 2026-08-30, this previously said the two are largely the same
 design, which claims more identity than the evidence supports. They share an architecture FAMILY, and a
-family is not a design. The question is whether to ADOPT a hardened engine and its contract ecosystem instead of writing
-a runtime, which could shorten the path to a working system and inherit years of security review and
-tooling. The deciding factor is the same provability constraint that ruled out the EVM, but the answer
-is far more likely to be favorable. CosmWasm's storage interface is a generic key-value abstraction
-(contracts read and write bytes by key and range over them), not the EVM's rigid fixed-slot model, and a
-generic key-value interface is much more plausibly backed by GroveDB while keeping Platform's
-light-client proofs intact. Whether that backing preserves provability is the first question to answer,
-and unlike the EVM case it is answerable.
+family is not a design. The question is whether to ADOPT a hardened engine and its contract ecosystem
+instead of writing a runtime, which could shorten the path to a working system and inherit years of
+security review and tooling. The deciding factor is the same provability constraint that ruled out the
+EVM, but the answer is far more likely to be favorable. CosmWasm's storage interface is a generic
+key-value abstraction (contracts read and write bytes by key and range over them), not the EVM's rigid
+fixed-slot model, and a generic key-value interface is much more plausibly backed by GroveDB while
+keeping Platform's light-client proofs intact. Whether that backing preserves provability is the first
+question to answer, and unlike the EVM case it is answerable.
 
 That first question has now been checked and comes back favorable, and confirmed by a running spike
 (`docs/COSMWASM_STORAGE_ASSESSMENT.md`), not only by an interface read. Every storage primitive CosmWasm
@@ -251,12 +252,12 @@ Concrete next steps, for whoever picks this up:
 - Treat CosmWasm as the candidate with the MOST EVIDENCE behind it rather than as the chosen engine
   (`docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md`). CORRECTED 2026-08-30, this previously said to prefer it
   over building a bespoke runtime, which settles an open question by wording. A second engine clears the
-  same screen with no evidence either way, and whether to adopt or build is undecided. The gating storage question is now answered by running spikes
-  (`docs/COSMWASM_STORAGE_ASSESSMENT.md`, favorable), covering both the contract-facing storage over a
-  GroveDB subtree with provability confirmed, and the host-side cosmwasm-vm backend with a
-  GroveDB-cost-to-gas adapter and iterator management. A compiled contract has now been run
-  through the VM end to end over the GroveDB backend with its state proven, so the remaining step there
-  is
+  same screen with no evidence either way, and whether to adopt or build is undecided. The gating
+  storage question is now answered by running spikes (`docs/COSMWASM_STORAGE_ASSESSMENT.md`, favorable),
+  covering both the contract-facing storage over a GroveDB subtree with provability confirmed, and the
+  host-side cosmwasm-vm backend with a GroveDB-cost-to-gas adapter and iterator management. A compiled
+  contract has now been run through the VM end to end over the GroveDB backend with its state proven, so
+  the remaining step there is
   the Dash-native module bindings (bank/staking/IBC replaced by host functions to Dash tokens,
   identities,
   and groups), which is no longer a storage question and is now started, with both its read path (the

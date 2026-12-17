@@ -10,15 +10,16 @@ earlier study, and any engine direction or next step it recommends is SUPERSEDED
 v12 synthesized 2026-08-10. Lineage: v1 came from a clean-room round of five independent designs, v2
 folded review round 1, v3 folded round 2, v4 folded round 3, v5 folded the architecture-level items of
 round 4, v6 folded round 5, v7 folded round 6, v8 folded round 7, v9 folded round 8, v10 folded round 9,
-v11 folded round 10, and v12 folds round 11. Each review round drew reviewers from three independent review sources,
-with the verbatim
+v11 folded round 10, and v12 folds round 11. Each review round drew reviewers from three independent
+review sources, with the verbatim
 output of every round
-retained in the project's review record. FORCED marks clean-room consensus. CHOSEN marks deliberate picks. VERIFY
-marks facts to confirm against the real codebase. Purpose is exploration, so nothing is a commitment.
+retained in the project's review record. FORCED marks clean-room consensus. CHOSEN marks deliberate
+picks. VERIFY marks facts to confirm against the real codebase. Purpose is exploration, so nothing is a
+commitment.
 
 **What v12 folds (round 11, four samples across three sources, two sources returning a clean
-approval, with the adjudication retained in the project's review record).** Round 11 certified every v11 edit in detail
-across
+approval, with the adjudication retained in the project's review record).** Round 11 certified every v11
+edit in detail across
 sources (the accounting handoff, the bidirectional reclassification rule, the narrowed concentration
 claim) and produced exactly one finding, adjudicated as follows: the claimed lane-attribution mechanism
 defect was REFUTED (the marginal rule's own distribution-fan-out example shows the vector is

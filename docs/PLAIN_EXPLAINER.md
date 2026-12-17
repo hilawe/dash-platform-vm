@@ -12,8 +12,9 @@ and what the design currently says. It is written for a reader who is not a bloc
 It
 defines each technical term the first time it appears and leans on analogies. The precise, formal
 version
-of everything here lives in `DESIGN.md`, the review evidence in the project's review record, and the measurement
-work in `docs/PHASE0_FINDINGS.md`. This file is the friendly companion to those, not a replacement.
+of everything here lives in `DESIGN.md`, the review evidence in the project's review record, and the
+measurement work in `docs/PHASE0_FINDINGS.md`. This file is the friendly companion to those, not a
+replacement.
 
 Written 2026-08-09 at version 9. Updated 2026-08-10 when the review CLOSED at version 12 (the final
 round returned no findings from any reviewer). Updated 2026-08-11 with Part 7 (the metering
@@ -468,8 +469,8 @@ rather than claims.
   it, the safety valve (the flow ceiling from Part 5) held the backlog at zero by throttling intake,
   while a version with the valve removed piled up without bound. That contrast is the valve's value,
   measured rather than asserted. This stage also turned a chosen crew speed into a real throughput
-  figure, and it surfaced a genuine DEFECT, though it was not read as one at the time. One automatic payout
-  fanning out to sixty-four recipients costs more than an entire block's cleanup budget. This was
+  figure, and it surfaced a genuine DEFECT, though it was not read as one at the time. One automatic
+  payout fanning out to sixty-four recipients costs more than an entire block's cleanup budget. This was
   originally written up here as a constraint the design anticipates, on the grounds that the work would
   be spread across several blocks. CORRECTED 2026-08-30. The model has no way to do that. The queue
   takes one whole item at a time and stops at the first item too big to fit, so an item larger than a
@@ -545,10 +546,10 @@ storage scan that does unbounded work before it is charged for it, and a cleanup
 large to ever be processed and then blocks everything queued behind it. The evidence also sits on a
 software line whose security support ended in April 2025. A second engine, MoveVM, has since cleared the
 same screen and has no evidence against it either way. None of the five conditions has been met and two
-have failed outright. CORRECTED 2026-08-30. This previously said building a bespoke runner would be justified only if some
-need proved unmeetable within CosmWasm. That put the burden of proof on every alternative and let the
-leader win by default. CosmWasm has been examined far more than any alternative, and that is the
-whole of the difference. Which engine is best, and
+have failed outright. CORRECTED 2026-08-30. This previously said building a bespoke runner would be
+justified only if some need proved unmeetable within CosmWasm. That put the burden of proof on every
+alternative and let the leader win by default. CosmWasm has been examined far more than any alternative,
+and that is the whole of the difference. Which engine is best, and
 whether to adopt one at all rather than build, are both unresolved, and the second engine that clears
 the same screen has had no work done against it in either direction.
 

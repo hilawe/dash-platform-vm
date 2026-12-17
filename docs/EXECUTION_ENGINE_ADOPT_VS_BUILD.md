@@ -15,8 +15,8 @@ what was concluded at the time and does not settle current-facing requirements o
 remain open. The open question it left is
 the execution engine itself, whether to adopt CosmWasm, backed by GroveDB, as the runtime that gives
 Dash Platform general programmability, or to build a bespoke virtual machine (VM). The spikes under
-`metering-prototype/` now supply running evidence for that choice. This note reads that evidence, states the recommendation,
-and names the conditions that must close before the choice is committed.
+`metering-prototype/` now supply running evidence for that choice. This note reads that evidence, states
+the recommendation, and names the conditions that must close before the choice is committed.
 
 Evidence grades follow the project convention. EXECUTION-PRODUCED means demonstrated by running code
 against GroveDB at the frozen revision. REPOSITORY-RESOLVED means read from the checked-out GroveDB
@@ -35,13 +35,13 @@ ALREADY expired and 2.3.x expires within a month, so the only line with meaningf
 A port to 2.3.x would buy weeks. This makes the target version a decision rather than a default, and
 it makes a dependency-support policy part of the adoption commitment rather than an afterthought.
 
-VERIFIED 2026-08-30 against the upstream schedule. It holds. The consequence is specific rather than fatal. The storage and provability results remain
-valid feasibility evidence, since they turn on the shape of the storage interface rather than on a
-patch version. They cannot carry a current adoption recommendation, because interface changes, gas
-rules, host functions, compiler behavior, and supported toolchains all have to be re-established on a
-supported line, and the gate 1 findings are tied to the old dependency graph specifically. Read the
-recommendation below as being about an architecture on evidence from a version that may no longer be
-supported.
+VERIFIED 2026-08-30 against the upstream schedule. It holds. The consequence is specific rather than
+fatal. The storage and provability results remain valid feasibility evidence, since they turn on the
+shape of the storage interface rather than on a patch version. They cannot carry a current adoption
+recommendation, because interface changes, gas rules, host functions, compiler behavior, and supported
+toolchains all have to be re-established on a supported line, and the gate 1 findings are tied to the
+old dependency graph specifically. Read the recommendation below as being about an architecture on
+evidence from a version that may no longer be supported.
 
 ## Recommendation
 
@@ -119,11 +119,11 @@ integration work, which is real but is no longer the whole of it.
   which is a proof-translation problem of the same shape the EVM faced, and is a separate later
   question.
 - The metering integration. The terminal-work meter is demonstrated and reviewed to
-  prototype-completeness, with its boundary written down in `metering-prototype/SCOPE_AND_LIMITATIONS.md`.
-  Its four non-goals (a consensus block coordinator, a host and contract sandbox privilege boundary, a
-  byte-complete production gas schedule, and serializable isolation beyond GroveDB's optimistic
-  transaction) are execution-layer design questions, not spike patches, and they land on the adoption
-  side as real work.
+  prototype-completeness, with its boundary written down in
+  `metering-prototype/SCOPE_AND_LIMITATIONS.md`. Its four non-goals (a consensus block coordinator, a
+  host and contract sandbox privilege boundary, a byte-complete production gas schedule, and
+  serializable isolation beyond GroveDB's optimistic transaction) are execution-layer design questions,
+  not spike patches, and they land on the adoption side as real work.
 
 ## The tradeoff, stated plainly
 

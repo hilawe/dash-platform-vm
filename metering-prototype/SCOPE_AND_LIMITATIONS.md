@@ -78,9 +78,9 @@ appear production-ready while it is not.
    no limit, materializes the full result and the merged overlay, and returns the gas charge only after
    that work has been done, so the charge is accounting rather than admission control. Tracked as a P1
    defect. The prototype therefore bounds the CHARGE but not the WORK on that path, and a production
-   implementation needs the limit derived from remaining gas before execution rather than after. Some minor input paths (for example an address or denomination
-   string's length, or note-string construction) are folded into base and per-operation charges rather
-   than priced individually.
+   implementation needs the limit derived from remaining gas before execution rather than after. Some
+   minor input paths (for example an address or denomination string's length, or note-string
+   construction) are folded into base and per-operation charges rather than priced individually.
 3. Multi-threaded serializable isolation beyond GroveDB's optimistic transaction. The router's
    single-transaction structure gives write-conflict detection for concurrent sends, and the demos are
    single-threaded. Full serializable isolation under arbitrary concurrent callers (for example

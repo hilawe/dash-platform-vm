@@ -3,8 +3,8 @@
 # recorded in vectors.sha256, select the vectors the hosts use, check the hashes of the selection
 # (vectors.txt) and of its gas prices (vectors_gas.txt) too, and only then put them in place. Earlier
 # copies are removed first, and the new ones arrive by renames within this directory, so a failed or
-# interrupted run leaves nothing a later build could use. go-ethereum's library code and test data are LGPL-3.0, so the files are fetched at
-# build time and not kept in this Apache-2.0 repository.
+# interrupted run leaves nothing a later build could use. go-ethereum's library code and test data are
+# LGPL-3.0, so the files are fetched at build time and not kept in this Apache-2.0 repository.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 commit=6d3db943b561b39ee09c654c0d3c877d68a796b1

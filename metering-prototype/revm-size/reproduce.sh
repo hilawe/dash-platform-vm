@@ -4,8 +4,9 @@
 # The copy goes under ~/.cache because Colima on macOS shares only paths under the home directory.
 # It fetches and checks the go-ethereum test vectors, builds in the pinned image, checks both module
 # hashes, and counts both modules with the independent decoder, whose output must equal the committed
-# counts. The run-time logs, which hold only deterministic counts, must equal the committed logs. It needs Docker, curl, Python 3 and shasum. On Linux the container writes as root, so
-# removing the copy afterward may need sudo.
+# counts. The run-time logs, which hold only deterministic counts, must equal the committed logs.
+# It needs Docker, curl, Python 3 and shasum. On Linux the container writes as root, so removing the
+# copy afterward may need sudo.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$HOME/.cache"

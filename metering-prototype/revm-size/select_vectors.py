@@ -6,9 +6,10 @@ of vectors does not depend on the results. From each file, take the first three 
 nonempty expected output and an input of at most 4,096 bytes, and, where the file has one, the first
 entry whose expected output is empty (an input the precompile answers with no output).
 
-Usage: python3 -I select_vectors.py VECTOR_DIR OUTPUT
+Usage: python3 -I select_vectors.py VECTOR_DIR OUTPUT [GAS_OUTPUT]
 VECTOR_DIR holds the JSON files from core/vm/testdata/precompiles at the commit named in its
-SOURCE_COMMIT file.
+SOURCE_COMMIT file. GAS_OUTPUT, when given, receives go-ethereum's gas price for each selected
+vector, one line per vector in the same order as OUTPUT.
 """
 
 import json
@@ -34,11 +35,15 @@ ADDRESSES = [
 ]
 
 
-def main(vector_dir, output):
+def main(vector_dir, output, gas_output=None):
     commit = open(os.path.join(vector_dir, "SOURCE_COMMIT")).read().strip()
     lines = [
         f"# go-ethereum {commit}, core/vm/testdata/precompiles, selected by select_vectors.py",
         "# address file name expected-output-hex input-hex, with - for empty",
+    ]
+    gas_lines = [
+        f"# go-ethereum {commit}, the gas price of each vector in vectors.txt, in the same order",
+        "# address file name gas",
     ]
     for name, address in ADDRESSES:
         entries = json.load(open(os.path.join(vector_dir, name + ".json")))
@@ -49,10 +54,17 @@ def main(vector_dir, output):
         for e in valid + empty:
             label = e["Name"].replace(" ", "_")
             lines.append(f"{address:#x} {name} {label} {e['Expected'] or '-'} {e['Input'] or '-'}")
+            gas_lines.append(f"{address:#x} {name} {label} {int(e['Gas'])}")
     with open(output, "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"{len(lines) - 2} vectors written to {output}")
+    if gas_output is not None:
+        with open(gas_output, "w") as f:
+            f.write("\n".join(gas_lines) + "\n")
+        print(f"{len(gas_lines) - 2} gas prices written to {gas_output}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit("usage: select_vectors.py VECTOR_DIR OUTPUT [GAS_OUTPUT]")
+    main(*sys.argv[1:])

@@ -122,12 +122,13 @@ right. The expected values carry that.
 - The 64 MiB cap on instrumented bytes applies to DashVM's own instrumentation, which does not exist
   yet. Wasmtime's compiled output for the speed build was 2.46 MiB, and 2.84 MiB with its fuel
   instrumentation. That is a related figure, not the same one.
-- Run-time limits were not tested (128 MiB of memory, a 1 MiB logical stack and 512 frames, 25 million
-  compute units per invocation).
+- This file covers limits checked before a module runs. The run-time limits (25 million compute units
+  per invocation, 128 MiB of memory, a 1 MiB logical stack and 512 frames) are measured in
+  `RUNTIME.md`.
 - State lives in an in-memory database. A DashVM EVM guest would read and write GroveDB through host
   calls, as D-03 did on CosmWasm, under an ABI the plan has not fixed (A07).
 - Wasmtime 51.0.1 is a current release, not DashVM's pin, which is open (A04). Compile times in the
-  final log (0.32 s and 0.20 s without fuel, on a four-core Linux VM) differ from run to run and are
+  final log (0.59 s and 0.34 s without fuel, on a four-core Linux VM) differ from run to run and are
   indicative only.
 
 ## Inputs

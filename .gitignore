@@ -8,3 +8,5 @@ metering-prototype/revm-size/vectors.txt
 metering-prototype/revm-size/out/
 metering-prototype/revm-size/cargo-home/
 metering-prototype/revm-size/vectors.txt.tmp
+metering-prototype/revm-size/vectors_gas.txt
+metering-prototype/revm-size/vectors_gas.txt.tmp

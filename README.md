@@ -22,8 +22,10 @@ for DashVM (decision D-38).
 Start with the [DashVM evidence crosswalk](docs/DASHVM_CROSSWALK.md), which maps twelve findings to the
 plan, identifies two gaps and proposes three priority tests. The direction study is shelved, and the
 engine comparison below records the earlier work. Decision D-39 proposes that an Ethereum Virtual
-Machine interpreter could later run as an ordinary DashVM contract. A full interpreter's size has been
-measured within DashVM's provisional limits, and the rest of the proposal is reasoned from a guest
+Machine interpreter could later run as an ordinary DashVM contract. A full interpreter fits DashVM's
+provisional size limits. Measured against the provisional run-time limits on synthetic workloads, one
+call projects to about 427,000 gas of plain EVM arithmetic in the faster of two builds, and the heaviest
+cryptographic precompiles exceed a call on their own. The rest of the proposal is reasoned from a guest
 demonstration that ran on CosmWasm and not on DashVM.
 
 ## The control package
@@ -160,7 +162,7 @@ names four things it deliberately does not do. Read that before drawing conclusi
 | `cosmwasm-host` | CosmWasm's host and contract storage traits running over GroveDB, with a cost adapter deriving gas from GroveDB's measured operation cost |
 | `cosmwasm-spike` | The contract-facing storage trait through the real `cw-storage-plus` map |
 | `evm-guest-contract` | A minimal Ethereum interpreter compiled to WebAssembly as a CosmWasm contract |
-| `revm-size` | revm, a full Ethereum interpreter, built for WebAssembly and measured against DashVM's provisional admission limits, then run under Wasmtime against a fixed selection of go-ethereum's test vectors |
+| `revm-size` | revm, a full Ethereum interpreter, built for WebAssembly, checked against DashVM's provisional size limits, and run under Wasmtime on synthetic workloads and a fixed selection of go-ethereum's test vectors to measure it against the provisional run-time limits |
 | `compute-bench` | The compute-cost measurements |
 
 `meter-core` is self-contained and needs nothing but a Rust toolchain.
@@ -184,8 +186,8 @@ Continuous integration uses this GroveDB revision, adds `--locked` to both test 
 the Phase D scenario, so it is the reference for a working setup.
 
 `revm-size` builds and measures inside a pinned container and needs Docker, curl, Python 3 and
-shasum. Its results and limits are in `metering-prototype/revm-size/RESULTS.md`, and continuous
-integration runs the same script.
+shasum. Its results are in `metering-prototype/revm-size/RESULTS.md` for size and
+`metering-prototype/revm-size/RUNTIME.md` for run time, and continuous integration runs the same script.
 
 ```bash
 bash metering-prototype/revm-size/reproduce.sh

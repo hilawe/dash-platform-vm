@@ -26,9 +26,9 @@ The prototype answers four exploratory questions, not a production-readiness que
    light-client proofs.
 3. What do the design's open cost dials measure? Phases A, C, D, and E turn the storage and compute
    cost dimensions into measured numbers.
-4. Does a full EVM interpreter fit DashVM's provisional admission limits? `revm-size` builds revm for
-   WebAssembly, measures it against the limits proposed in dashpay/platform#4626 and runs it under
-   Wasmtime. What that leaves untested is listed in its RESULTS.md.
+4. Does a full EVM interpreter fit DashVM's provisional limits? `revm-size` builds revm for
+   WebAssembly, measures it against the size and run-time limits proposed in dashpay/platform#4626, and
+   runs it under Wasmtime. What that leaves untested is listed in its RESULTS.md and RUNTIME.md.
 
 ## What the prototype models and charges
 

@@ -13,18 +13,20 @@ blsPairing.json: OK
 blsMapG1.json: OK
 blsMapG2.json: OK
 p256Verify.json: OK
-43 vectors written to /var/folders/61/zyh_p95x6k5clxqqh0z0ymj80002kr/T/tmp.vmVLEN3WVW/vectors.txt
+43 vectors written to /var/folders/61/zyh_p95x6k5clxqqh0z0ymj80002kr/T/tmp.KurCv6ca3N/vectors.txt
+43 gas prices written to /var/folders/61/zyh_p95x6k5clxqqh0z0ymj80002kr/T/tmp.KurCv6ca3N/vectors_gas.txt
 vectors.txt: OK
+vectors_gas.txt: OK
 DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
             Install the buildx component to build images with BuildKit:
             https://docs.docker.com/go/buildx/
 
 sha256:9abfe8b1c6f4e363473228907e665b4232b30dd4f78773978c384e8f03e3be87
     Updating crates.io index
-    Finished `release` profile [optimized] target(s) in 14.87s
-    Finished `release` profile [optimized] target(s) in 2.98s
+    Finished `release` profile [optimized] target(s) in 20.29s
+    Finished `release` profile [optimized] target(s) in 2.87s
     Updating crates.io index
-    Finished `release` profile [optimized] target(s) in 22.08s
+    Finished `release` profile [optimized] target(s) in 6m 45s
 === revm_guest_O3.wasm
 MODULE bytes 1287351 (custom sections 0), data segments 47711 bytes
 --- canonical code and compilation complexity
@@ -59,8 +61,8 @@ INFO  reference-type operators 0
 INFO  multi-value blocks with a type index 0
 INFO  provisional deployment validation price 28577655 credits = 0.00028578 DASH
 --- Wasmtime 51.0.1 with Cranelift, SIMD off, NaN canonicalization on
-INFO  compiled with fuel false: 0.32 s, artifact 2584664 bytes (2.46 MiB)
-INFO  compiled with fuel true: 0.36 s, artifact 2978144 bytes (2.84 MiB)
+INFO  compiled with fuel false: 0.59 s, artifact 2584664 bytes (2.46 MiB)
+INFO  compiled with fuel true: 0.34 s, artifact 2978144 bytes (2.84 MiB)
 --- execution, every result checked against its expected value and revm built natively
 CHECK anchor program under FRONTIER                        holds  status Some(0), gas 44936, fuel 215673, same as native true
 CHECK anchor program under CANCUN                          holds  status Some(0), gas 47086, fuel 232377, same as native true
@@ -153,8 +155,8 @@ INFO  reference-type operators 0
 INFO  multi-value blocks with a type index 0
 INFO  provisional deployment validation price 15041155 credits = 0.00015041 DASH
 --- Wasmtime 51.0.1 with Cranelift, SIMD off, NaN canonicalization on
-INFO  compiled with fuel false: 0.20 s, artifact 2179424 bytes (2.08 MiB)
-INFO  compiled with fuel true: 0.21 s, artifact 2639352 bytes (2.52 MiB)
+INFO  compiled with fuel false: 0.34 s, artifact 2179424 bytes (2.08 MiB)
+INFO  compiled with fuel true: 0.25 s, artifact 2639352 bytes (2.52 MiB)
 --- execution, every result checked against its expected value and revm built natively
 CHECK anchor program under FRONTIER                        holds  status Some(0), gas 44936, fuel 463858, same as native true
 CHECK anchor program under CANCUN                          holds  status Some(0), gas 47086, fuel 504429, same as native true
@@ -213,6 +215,360 @@ CHECK precompile 0xa kzg valid proof under CANCUN, present holds  flag 1 (expect
 CHECK precompile 0xa kzg proof with y altered, refused     holds  flag 0 (expected 0), 0 output bytes (expected 0), same as native true
 CHECK precompile 0x100 p256 valid signature under PRAGUE, absen holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
 RESULT all checks hold
+=== run time, revm_guest_O3.wasm
+--- the cost table and the instrumentation
+CHECK an empty function costs exactly the entry charge               holds  fuel 1
+CHECK each weighted family costs its register weight, bytes priced when asked holds  30 probes
+CHECK cost table on the worked loop, n=1000, bytes charged 0         holds  fuel 31009, worked out 31009
+CHECK cost table on the worked loop, n=1000, bytes charged 1         holds  fuel 31109, worked out 31109
+CHECK cost table on the worked loop, n=1, bytes charged 0            holds  fuel 40, worked out 40
+CHECK fixture frame sizes worked out by hand                         holds  [(3, 0), (6, 0), (12, 0), (9, 1)]
+CHECK fixture depth, logical bytes and entries for leaf, c, b and top twice holds  (value, depth, bytes, entries) [(1, 1, 24, 1), (2, 1, 96, 1), (2, 2, 72, 3), (4, 3, 168, 5), (4, 3, 168, 5)]
+CHECK every operator in the module is listed and charged its listed weight holds  94 kinds used, problems []
+INFO  1005 functions, largest frame 159 slots (1272 bytes at 8 per slot)
+--- workloads under OSAKA with a 16 million gas limit, each in fresh instances
+workload                                                 status    EVM gas         units    entries     bytes      memory  depth   stack
+STOP only                                                     0      21000        133306        713     26932     1441792     11    1904
+arithmetic loop x1000                                         0      66005       2756926      19715     27003     1441792     11    1904
+arithmetic loop x10000                                        0     471005      26363926     190715     27003     1441792     11    1904
+arithmetic loop x100000                                       0    4521005     262433926    1900715     27003     1441792     11    1904
+SSTORE to fresh slots x10                                     0     242325        219033       1282     30126     1507328     13    2424
+SSTORE to fresh slots x100                                    0    2234205        947581       5837     78538     1507328     13    2424
+SSTORE to fresh slots x500                                    0   11087005       4792549      31280    311298     1900544     13    2424
+KECCAK256 of 32 KiB x10                                       0      88214      26788336       5693     74549     1507328     12    1904
+KECCAK256 of 32 KiB x100                                      0     646934     266653726      50333    170309     1507328     12    1904
+KECCAK256 of 32 KiB x250                                      0    1578134     666429376     124733    329909     1507328     12    1904
+EVM memory expanded to 256 KiB                                0     176657        136117        731    293228     1769472     12    1904
+EVM memory expanded to 1024 KiB                               0    2216465        136117        731   1079660     2555904     12    1904
+EVM memory expanded to 2048 KiB                               0    8606225        136214        731   2128236     3604480     12    1904
+self-call, 256 levels asked for                               0      63150       3103857      17445    395973    10027008     12    1976
+self-call, 512 levels asked for                               0      97780       5546114      31233    531676    16842752     12    1976
+self-call, 1024 levels asked for                              0      97780       5546114      31233    531676    16842752     12    1976
+self-call, 64 KiB of EVM memory per level                     0    2708102       2432397      13589  29014895    35323904     12    1984
+self-call, 256 KiB of EVM memory per level                    0    9580058        898741       4993  32594131    35192832     12    1984
+precompile 0x1 ecRecover ValidKey                             0      26010      10628125      17328    449162     1441792     13    4216
+  empty-account baseline                                      0      25540        156054        842     28803     1441792     11    1992
+precompile 0x1 ecRecover CallEcrecoverUnrecoverableKey        0      26790        359232       1167     29055     1441792     11    2808
+  empty-account baseline                                      0      26790        156875        842     28899     1441792     11    1992
+precompile 0x5 modexp_eip7883 nagydani-1-square               0      27560        242391       1433     30566     1441792     13    3360
+  empty-account baseline                                      0      27560        158307        841     29125     1441792     11    1992
+precompile 0x5 modexp_eip7883 nagydani-1-qube                 0      27560        262257       1562     30766     1441792     13    3360
+  empty-account baseline                                      0      27560        158307        841     29125     1441792     11    1992
+precompile 0x5 modexp_eip7883 nagydani-1-pow0x10001           0      27610        529850       3099     34732     1441792     13    3360
+  empty-account baseline                                      0      27610        158379        841     29129     1441792     11    1992
+precompile 0x6 bn256Add chfast1                               0      26470        306792        916     29131     1441792     11    2608
+  empty-account baseline                                      0      26470        156054        842     28803     1441792     11    1992
+precompile 0x6 bn256Add chfast2                               0      26470        309241        916     29131     1441792     11    2608
+  empty-account baseline                                      0      26470        156054        842     28803     1441792     11    1992
+precompile 0x6 bn256Add cdetrio1                              0      22630        162257        876     29067     1441792     11    2496
+  empty-account baseline                                      0      24343        156054        842     28803     1441792     11    1992
+precompile 0x7 bn256ScalarMul chfast1                         0      28579       1613585       1894     29227     1441792     11    3280
+  empty-account baseline                                      0      25073        155318        842     28707     1441792     11    1992
+precompile 0x7 bn256ScalarMul chfast2                         0      28867       3319734       3124     29227     1441792     11    3280
+  empty-account baseline                                      0      25361        155318        842     28707     1441792     11    1992
+precompile 0x7 bn256ScalarMul chfast3                         0      28867       5748422       4990     29227     1441792     11    3280
+  empty-account baseline                                      0      25361        155318        842     28707     1441792     11    1992
+precompile 0x8 bn256Pairing jeff1                             0     140502      77318480      38506    415923     1507328     15    4920
+  empty-account baseline                                      0      36650        161958        842     29571     1441792     11    1992
+precompile 0x8 bn256Pairing jeff2                             0     140478      77320416      38506    415923     1507328     15    4920
+  empty-account baseline                                      0      36590        161958        842     29571     1441792     11    1992
+precompile 0x8 bn256Pairing jeff3                             0     140502      77327404      38506    415923     1507328     15    4920
+  empty-account baseline                                      0      36650        161958        842     29571     1441792     11    1992
+precompile 0x9 blake2F vector_4                               0      25550        160355        864     29333     1441792     11    2152
+  empty-account baseline                                      0      25550        158036        841     29069     1441792     11    1992
+precompile 0x9 blake2F vector_5                               0      25580        164008        864     29333     1441792     11    2152
+  empty-account baseline                                      0      25580        158036        841     29069     1441792     11    1992
+precompile 0x9 blake2F vector_6                               0      25550        164006        864     29333     1441792     11    2152
+  empty-account baseline                                      0      25550        158036        841     29069     1441792     11    1992
+precompile 0xa pointEvaluation pointEvaluation1               0      74421     168395187      95201   3808742     1572864     17    4216
+  empty-account baseline                                      0      29030        157606        842     28995     1441792     11    1992
+precompile 0xb blsG1Add bls_g1add_(2*g1+3*g1=5*g1)            0      29670        489363        935     30619     1441792     11    2976
+  empty-account baseline                                      0      29670        159147        843     29187     1441792     11    1992
+precompile 0xb blsG1Add bls_g1add_(inf+g1=g1)                 0      26760        191125        909     30523     1441792     11    2960
+  empty-account baseline                                      0      26760        159147        843     29187     1441792     11    1992
+precompile 0xb blsG1Add bls_g1add_(inf+inf=inf)               0      23910        167193        877     30523     1441792     11    2864
+  empty-account baseline                                      0      24879        159147        843     29187     1441792     11    1992
+precompile 0xc blsG1MultiExp bls_g1multiexp_single            0      35141       4623235       3111     32825     1441792     16    4264
+  empty-account baseline                                      0      25830        156875        842     28899     1441792     11    1992
+precompile 0xc blsG1MultiExp bls_g1multiexp_multiple          0      57337      13422652       8225    152281     1507328     16    4448
+  empty-account baseline                                      0      34850        164150        842     29859     1441792     11    1992
+precompile 0xc blsG1MultiExp bls_g1multiexp_larger            0     263591     153982886      78103    956709     1507328     16    4320
+  empty-account baseline                                      0     141330        245557        846     40419     1507328     11    1992
+precompile 0xd blsG2Add bls_g2add_(2*g2+3*g2=5*g2)            0      37900        701796       1042     38555     1441792     11    3208
+  empty-account baseline                                      0      37900        164738        841     29955     1441792     11    1992
+precompile 0xd blsG2Add bls_g2add_(inf+g2=g2)                 0      32230        234336        950     34043     1441792     11    3128
+  empty-account baseline                                      0      32230        164738        841     29955     1441792     11    1992
+precompile 0xd blsG2Add bls_g2add_(inf+inf=inf)               0      26470        175446        879     33083     1441792     11    2888
+  empty-account baseline                                      0      26470        164738        841     29955     1441792     11    1992
+precompile 0xe blsG2MultiExp bls_g2multiexp_single            0      47353       6718439       4402    125760     1441792     11    4904
+  empty-account baseline                                      0      30020        159764        842     29283     1441792     11    1992
+precompile 0xe blsG2MultiExp bls_g2multiexp_multiple          0      94188      20476262      12295    573482     1507328     13    4904
+  empty-account baseline                                      0      47330        173194        844     31011     1441792     11    1992
+precompile 0xe blsG2MultiExp bls_g2multiexp_(g2+g2=2*g2)      0      47353       6341774       4230    119616     1441792     11    4904
+  empty-account baseline                                      0      30020        159764        842     29283     1441792     11    1992
+precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(6*G1,G2)      0     134339     119229175      75969   3316233     1572864     16    4488
+  empty-account baseline                                      0      46310        170980        844     30723     1441792     11    1992
+precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(5*G1,G2)      0     134327     119212953      75968   3316233     1572864     16    4488
+  empty-account baseline                                      0      46280        170980        844     30723     1441792     11    1992
+precompile 0xf blsPairing bls_pairing_10paircheckstrue        0     435594     403516243     217433   9477645     1900544     16    4488
+  empty-account baseline                                      0     145940        241877        846     39939     1507328     11    1992
+precompile 0x10 blsMapG1 matter_fp_to_g1_0                    0      27672       7538687       3249     33641     1441792     11    3272
+  empty-account baseline                                      0      24651        154422        841     28611     1441792     11    1992
+precompile 0x10 blsMapG1 matter_fp_to_g1_1                    0      27672       7532176       3249     33641     1441792     11    3272
+  empty-account baseline                                      0      24651        154422        841     28611     1441792     11    1992
+precompile 0x10 blsMapG1 matter_fp_to_g1_2                    0      27672       7534417       3250     33641     1441792     11    3272
+  empty-account baseline                                      0      24651        154422        841     28611     1441792     11    1992
+precompile 0x11 blsMapG2 matter_fp2_to_g2_0                   0      46834      22719741       9465    234561     1441792     11    3968
+  empty-account baseline                                      0      25510        156054        842     28803     1441792     11    1992
+precompile 0x11 blsMapG2 matter_fp2_to_g2_1                   0      46834      22730303       9465    234561     1441792     11    3968
+  empty-account baseline                                      0      25510        156054        842     28803     1441792     11    1992
+precompile 0x11 blsMapG2 matter_fp2_to_g2_2                   0      46834      22728767       9466    234561     1441792     11    3968
+  empty-account baseline                                      0      25510        156054        842     28803     1441792     11    1992
+precompile 0x100 p256Verify CallP256Verify                    0      30764      26423716     217331    256503     1441792     13    2808
+  empty-account baseline                                      0      27660        156875        842     28899     1441792     11    1992
+precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1      0      30776      26416307     217328    256503     1441792     13    2808
+  empty-account baseline                                      0      27690        156875        842     28899     1441792     11    1992
+precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1      0      30776      26413674     217334    256503     1441792     13    2808
+  empty-account baseline                                      0      27690        156875        842     28899     1441792     11    1992
+precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1      0      30773      26408163     217319    256407     1441792     13    2808
+  empty-account baseline                                      0      27690        156875        842     28899     1441792     11    1992
+CHECK every workload gave its expected result and matched native revm holds  104 workloads, failing []
+--- EVM work per call
+INFO  fixed cost of a call (STOP only): 133306 units, 713 function entries, 0.53% of the 25000000-unit budget
+MIX arithmetic loop: 58.29 units per EVM gas between 471005 and 4521005 gas (58.29 between the two smaller runs, 57.87 without the entry charge), 0.000 bytes moved per gas. Linear projection from that rate: about 426611 gas per call; the largest run measured used 4521005 gas and 262433926 units
+MIX SSTORE to fresh slots: 0.43 units per EVM gas between 2234205 and 11087005 gas (0.37 between the two smaller runs, 0.43 without the entry charge), 0.026 bytes moved per gas. The rate rises with size, so no projection is given; the largest run measured used 11087005 gas and 4792549 units
+MIX KECCAK256 of 32 KiB: 429.31 units per EVM gas between 646934 and 1578134 gas (429.31 between the two smaller runs, 429.23 without the entry charge), 0.171 bytes moved per gas. Linear projection from that rate: about 57922 gas per call; the largest run measured used 1578134 gas and 666429376 units
+CHECK every rate comes from rising gas and units, arithmetic and hashing agree at both sizes holds  
+precompile                                                 whole call  incremental  geth gas  incr./gas    call %         
+PRECOMPILE 0x1 ecRecover ValidKey                            10628125     10472071      3000     3490.7      42.5   within
+PRECOMPILE 0x1 ecRecover CallEcrecoverUnrecoverableKey         359232       202357      3000       67.5       1.4   within
+PRECOMPILE 0x5 modexp_eip7883 nagydani-1-square                242391        84084       500      168.2       1.0   within
+PRECOMPILE 0x5 modexp_eip7883 nagydani-1-qube                  262257       103950       500      207.9       1.0   within
+PRECOMPILE 0x5 modexp_eip7883 nagydani-1-pow0x10001            529850       371471      2048      181.4       2.1   within
+PRECOMPILE 0x6 bn256Add chfast1                                306792       150738       150     1004.9       1.2   within
+PRECOMPILE 0x6 bn256Add chfast2                                309241       153187       150     1021.2       1.2   within
+PRECOMPILE 0x6 bn256Add cdetrio1                               162257         6203       150       41.4       0.6   within
+PRECOMPILE 0x7 bn256ScalarMul chfast1                         1613585      1458267      6000      243.0       6.5   within
+PRECOMPILE 0x7 bn256ScalarMul chfast2                         3319734      3164416      6000      527.4      13.3   within
+PRECOMPILE 0x7 bn256ScalarMul chfast3                         5748422      5593104      6000      932.2      23.0   within
+PRECOMPILE 0x8 bn256Pairing jeff1                            77318480     77156522    113000      682.8     309.3  EXCEEDS
+PRECOMPILE 0x8 bn256Pairing jeff2                            77320416     77158458    113000      682.8     309.3  EXCEEDS
+PRECOMPILE 0x8 bn256Pairing jeff3                            77327404     77165446    113000      682.9     309.3  EXCEEDS
+PRECOMPILE 0x9 blake2F vector_4                                160355         2319         0        n/a       0.6   within
+PRECOMPILE 0x9 blake2F vector_5                                164008         5972        12      497.7       0.7   within
+PRECOMPILE 0x9 blake2F vector_6                                164006         5970        12      497.5       0.7   within
+PRECOMPILE 0xa pointEvaluation pointEvaluation1             168395187    168237581     50000     3364.8     673.6  EXCEEDS
+PRECOMPILE 0xb blsG1Add bls_g1add_(2*g1+3*g1=5*g1)             489363       330216       375      880.6       2.0   within
+PRECOMPILE 0xb blsG1Add bls_g1add_(inf+g1=g1)                  191125        31978       375       85.3       0.8   within
+PRECOMPILE 0xb blsG1Add bls_g1add_(inf+inf=inf)                167193         8046       375       21.5       0.7   within
+PRECOMPILE 0xc blsG1MultiExp bls_g1multiexp_single            4623235      4466360     12000      372.2      18.5   within
+PRECOMPILE 0xc blsG1MultiExp bls_g1multiexp_multiple         13422652     13258502     30528      434.3      53.7   within
+PRECOMPILE 0xc blsG1MultiExp bls_g1multiexp_larger          153982886    153737329    193500      794.5     615.9  EXCEEDS
+PRECOMPILE 0xd blsG2Add bls_g2add_(2*g2+3*g2=5*g2)             701796       537058       600      895.1       2.8   within
+PRECOMPILE 0xd blsG2Add bls_g2add_(inf+g2=g2)                  234336        69598       600      116.0       0.9   within
+PRECOMPILE 0xd blsG2Add bls_g2add_(inf+inf=inf)                175446        10708       600       17.8       0.7   within
+PRECOMPILE 0xe blsG2MultiExp bls_g2multiexp_single            6718439      6558675     22500      291.5      26.9   within
+PRECOMPILE 0xe blsG2MultiExp bls_g2multiexp_multiple         20476262     20303068     62302      325.9      81.9   within
+PRECOMPILE 0xe blsG2MultiExp bls_g2multiexp_(g2+g2=2*g2)      6341774      6182010     22500      274.8      25.4   within
+PRECOMPILE 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(6*G1,G2)    119229175    119058195    102900     1157.0     476.9  EXCEEDS
+PRECOMPILE 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(5*G1,G2)    119212953    119041973    102900     1156.9     476.9  EXCEEDS
+PRECOMPILE 0xf blsPairing bls_pairing_10paircheckstrue      403516243    403274366    363700     1108.8    1614.1  EXCEEDS
+PRECOMPILE 0x10 blsMapG1 matter_fp_to_g1_0                    7538687      7384265      5500     1342.6      30.2   within
+PRECOMPILE 0x10 blsMapG1 matter_fp_to_g1_1                    7532176      7377754      5500     1341.4      30.1   within
+PRECOMPILE 0x10 blsMapG1 matter_fp_to_g1_2                    7534417      7379995      5500     1341.8      30.1   within
+PRECOMPILE 0x11 blsMapG2 matter_fp2_to_g2_0                  22719741     22563687     23800      948.1      90.9   within
+PRECOMPILE 0x11 blsMapG2 matter_fp2_to_g2_1                  22730303     22574249     23800      948.5      90.9   within
+PRECOMPILE 0x11 blsMapG2 matter_fp2_to_g2_2                  22728767     22572713     23800      948.4      90.9   within
+PRECOMPILE 0x100 p256Verify CallP256Verify                   26423716     26266841      6900     3806.8     105.7  EXCEEDS
+PRECOMPILE 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1     26416307     26259432      6900     3805.7     105.7  EXCEEDS
+PRECOMPILE 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1     26413674     26256799      6900     3805.3     105.7  EXCEEDS
+PRECOMPILE 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1     26408163     26251288      6900     3804.5     105.6  EXCEEDS
+INFO  12 precompile calls exceed one call's budget as whole calls
+--- against the provisional run-time limits
+LIMIT compute units, fixed cost of one call                          133306 of     25000000      0.53%  within
+LIMIT compute units, costliest precompile call (0xf blsPairing bls_pairi)    403516243 of     25000000   1614.06%  EXCEEDED
+LIMIT linear memory, bytes, largest workload                       35323904 of    134217728     26.32%  within
+INFO  largest memory came from self-call, 64 KiB of EVM memory per level
+LIMIT activation frames, deepest                                         17 of          512      3.32%  within
+LIMIT logical stack bytes, deepest                                     4920 of      1048576      0.47%  within
+RESULT all checks hold
+=== run time, revm_guest_Oz.wasm
+--- the cost table and the instrumentation
+CHECK an empty function costs exactly the entry charge               holds  fuel 1
+CHECK each weighted family costs its register weight, bytes priced when asked holds  30 probes
+CHECK cost table on the worked loop, n=1000, bytes charged 0         holds  fuel 31009, worked out 31009
+CHECK cost table on the worked loop, n=1000, bytes charged 1         holds  fuel 31109, worked out 31109
+CHECK cost table on the worked loop, n=1, bytes charged 0            holds  fuel 40, worked out 40
+CHECK fixture frame sizes worked out by hand                         holds  [(3, 0), (6, 0), (12, 0), (9, 1)]
+CHECK fixture depth, logical bytes and entries for leaf, c, b and top twice holds  (value, depth, bytes, entries) [(1, 1, 24, 1), (2, 1, 96, 1), (2, 2, 72, 3), (4, 3, 168, 5), (4, 3, 168, 5)]
+CHECK every operator in the module is listed and charged its listed weight holds  96 kinds used, problems []
+INFO  2823 functions, largest frame 156 slots (1248 bytes at 8 per slot)
+--- workloads under OSAKA with a 16 million gas limit, each in fresh instances
+workload                                                 status    EVM gas         units    entries     bytes      memory  depth   stack
+STOP only                                                     0      21000        239911       3005     51253     1441792     17    1504
+arithmetic loop x1000                                         0      66005       6040772      60009    360349     1441792     17    1504
+arithmetic loop x10000                                        0     471005      58232816     573009   3141349     1441792     17    1504
+arithmetic loop x100000                                       0    4521005     580153024    5703009  30951349     1441792     17    1504
+SSTORE to fresh slots x10                                     0     242325        391615       4816     60641     1507328     17    1672
+SSTORE to fresh slots x100                                    0    2234205       1678916      20327    165095     1507328     17    1672
+SSTORE to fresh slots x500                                    0   11087005       8199542     100070    669231     1900544     17    1672
+KECCAK256 of 32 KiB x10                                       0      88214      34848159       8576     72370     1507328     17    1760
+KECCAK256 of 32 KiB x100                                      0     646934     340964349      58346    223300     1507328     17    1760
+KECCAK256 of 32 KiB x250                                      0    1578134     851157999     141296    474850     1507328     17    1760
+EVM memory expanded to 256 KiB                                0     176657       4962319       3044     55522     1769472     17    1760
+EVM memory expanded to 1024 KiB                               0    2216465      19118095       3044     55522     2555904     17    1760
+EVM memory expanded to 2048 KiB                               0    8606225      37992560       3044     55522     3604480     17    1760
+self-call, 256 levels asked for                               0      63150       6413440      69296   1175184    10027008     17    1768
+self-call, 512 levels asked for                               0      97780      11497612     124046   1934590    16842752     17    1768
+self-call, 1024 levels asked for                              0      97780      11497612     124046   1934590    16842752     17    1768
+self-call, 64 KiB of EVM memory per level                     0    2708102     223139982      53907  17487636    35323904     17    1760
+self-call, 256 KiB of EVM memory per level                    0    9580058     289620704      19757  16815476    35192832     17    1760
+precompile 0x1 ecRecover ValidKey                             0      26010      15995511      68398    639470     1441792     22    2968
+  empty-account baseline                                      0      25540        287549       3480     55910     1441792     17    1704
+precompile 0x1 ecRecover CallEcrecoverUnrecoverableKey        0      26790        496911       3987     67738     1441792     19    2160
+  empty-account baseline                                      0      26790        289362       3480     55974     1441792     17    1704
+precompile 0x5 modexp_eip7883 nagydani-1-square               0      27560        398520       4432     57825     1441792     19    2568
+  empty-account baseline                                      0      27560        293344       3479     56104     1441792     17    1704
+precompile 0x5 modexp_eip7883 nagydani-1-qube                 0      27560        420071       4568     58025     1441792     19    2568
+  empty-account baseline                                      0      27560        293344       3479     56104     1441792     17    1704
+precompile 0x5 modexp_eip7883 nagydani-1-pow0x10001           0      27610        734451       7285     61991     1441792     19    2568
+  empty-account baseline                                      0      27610        293416       3479     56108     1441792     17    1704
+precompile 0x6 bn256Add chfast1                               0      26470        614949       7043     57646     1441792     21    2472
+  empty-account baseline                                      0      26470        287549       3480     55910     1441792     17    1704
+precompile 0x6 bn256Add chfast2                               0      26470        618369       7131     57646     1441792     21    2472
+  empty-account baseline                                      0      26470        287549       3480     55910     1441792     17    1704
+precompile 0x6 bn256Add cdetrio1                              0      22630        316154       3730     57390     1441792     21    1904
+  empty-account baseline                                      0      24343        287523       3480     55910     1441792     17    1704
+precompile 0x7 bn256ScalarMul chfast1                         0      28579       2199971      14378     59125     1441792     22    2632
+  empty-account baseline                                      0      25073        285795       3480     55846     1441792     17    1704
+precompile 0x7 bn256ScalarMul chfast2                         0      28867       4247831      23440     61813     1441792     22    2632
+  empty-account baseline                                      0      25361        285795       3480     55846     1441792     17    1704
+precompile 0x7 bn256ScalarMul chfast3                         0      28867       7200342      36761     64373     1441792     22    2632
+  empty-account baseline                                      0      25361        285795       3480     55846     1441792     17    1704
+precompile 0x8 bn256Pairing jeff1                             0     140502     101020371     467611   4674582     1507328     27    2920
+  empty-account baseline                                      0      36650        301389       3480     56422     1441792     17    1704
+precompile 0x8 bn256Pairing jeff2                             0     140478     101024915     467608   4674582     1507328     27    2920
+  empty-account baseline                                      0      36590        301389       3480     56422     1441792     17    1704
+precompile 0x8 bn256Pairing jeff3                             0     140502     101038946     467693   4674582     1507328     27    2920
+  empty-account baseline                                      0      36650        301389       3480     56422     1441792     17    1704
+precompile 0x9 blake2F vector_4                               0      25550        295769       3541     56888     1441792     17    1704
+  empty-account baseline                                      0      25550        292341       3479     56080     1441792     17    1704
+precompile 0x9 blake2F vector_5                               0      25580        299325       3541     56888     1441792     17    1704
+  empty-account baseline                                      0      25580        292341       3479     56080     1441792     17    1704
+precompile 0x9 blake2F vector_6                               0      25550        299323       3541     56888     1441792     17    1704
+  empty-account baseline                                      0      25550        292341       3479     56080     1441792     17    1704
+precompile 0xa pointEvaluation pointEvaluation1               0      74421     210028289     573003  10722193     1572864     28    3248
+  empty-account baseline                                      0      29030        291085       3480     56038     1441792     17    1704
+precompile 0xb blsG1Add bls_g1add_(2*g1+3*g1=5*g1)            0      29670        987656       9211     65446     1441792     20    2896
+  empty-account baseline                                      0      29670        294610       3481     56166     1441792     17    1704
+precompile 0xb blsG1Add bls_g1add_(inf+g1=g1)                 0      26760        354801       3870     63150     1441792     20    2896
+  empty-account baseline                                      0      26760        294610       3481     56166     1441792     17    1704
+precompile 0xb blsG1Add bls_g1add_(inf+inf=inf)               0      23910        333649       3751     61614     1441792     19    1816
+  empty-account baseline                                      0      24879        294584       3481     56166     1441792     17    1704
+precompile 0xc blsG1MultiExp bls_g1multiexp_single            0      35141       5901244      23261    145364     1441792     26    3032
+  empty-account baseline                                      0      25830        289362       3480     55974     1441792     17    1704
+precompile 0xc blsG1MultiExp bls_g1multiexp_multiple          0      57337      17317209      55615    487124     1507328     27    3904
+  empty-account baseline                                      0      34850        306557       3480     56614     1441792     17    1704
+precompile 0xc blsG1MultiExp bls_g1multiexp_larger            0     263591     185969588     493246   4778416     1507328     28    3968
+  empty-account baseline                                      0     141330        497084       3484     63654     1507328     17    1704
+precompile 0xd blsG2Add bls_g2add_(2*g2+3*g2=5*g2)            0      37900       1288648       9880     87126     1441792     21    3024
+  empty-account baseline                                      0      37900        308137       3479     56678     1441792     17    1704
+precompile 0xd blsG2Add bls_g2add_(inf+g2=g2)                 0      32230        441615       4183     73598     1441792     21    3024
+  empty-account baseline                                      0      32230        308137       3479     56678     1441792     17    1704
+precompile 0xd blsG2Add bls_g2add_(inf+inf=inf)               0      26470        384015       3941     69518     1441792     20    1944
+  empty-account baseline                                      0      26470        308137       3479     56678     1441792     17    1704
+precompile 0xe blsG2MultiExp bls_g2multiexp_single            0      47353       9039319      28228    348077     1441792     22    3160
+  empty-account baseline                                      0      30020        296219       3480     56230     1441792     17    1704
+precompile 0xe blsG2MultiExp bls_g2multiexp_multiple          0      94188      28654606      76792   1327691     1507328     30    4008
+  empty-account baseline                                      0      47330        327505       3482     57382     1441792     17    1704
+precompile 0xe blsG2MultiExp bls_g2multiexp_(g2+g2=2*g2)      0      47353       8552329      26954    330461     1441792     22    3160
+  empty-account baseline                                      0      30020        296219       3480     56230     1441792     17    1704
+precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(6*G1,G2)      0     134339     150206622     429819   9129776     1572864     26    3448
+  empty-account baseline                                      0      46310        322315       3482     57190     1441792     17    1704
+precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(5*G1,G2)      0     134327     150177281     429972   9129776     1572864     26    3448
+  empty-account baseline                                      0      46280        322315       3482     57190     1441792     17    1704
+precompile 0xf blsPairing bls_pairing_10paircheckstrue        0     435594     502918245    1321573  26442564     1900544     27    3448
+  empty-account baseline                                      0     145940        488444       3484     63334     1507328     17    1704
+precompile 0x10 blsMapG1 matter_fp_to_g1_0                    0      27672       9621329      37230    114930     1441792     21    2808
+  empty-account baseline                                      0      24651        283907       3479     55782     1441792     17    1704
+precompile 0x10 blsMapG1 matter_fp_to_g1_1                    0      27672       9609741      37149    114930     1441792     21    2808
+  empty-account baseline                                      0      24651        283907       3479     55782     1441792     17    1704
+precompile 0x10 blsMapG1 matter_fp_to_g1_2                    0      27672       9615887      37134    114978     1441792     21    2808
+  empty-account baseline                                      0      24651        283907       3479     55782     1441792     17    1704
+precompile 0x11 blsMapG2 matter_fp2_to_g2_0                   0      46834      28735134      79198    681742     1441792     21    2896
+  empty-account baseline                                      0      25510        287549       3480     55910     1441792     17    1704
+precompile 0x11 blsMapG2 matter_fp2_to_g2_1                   0      46834      28745174      79275    681742     1441792     21    2896
+  empty-account baseline                                      0      25510        287549       3480     55910     1441792     17    1704
+precompile 0x11 blsMapG2 matter_fp2_to_g2_2                   0      46834      28761663      79410    681742     1441792     21    2896
+  empty-account baseline                                      0      25510        287549       3480     55910     1441792     17    1704
+precompile 0x100 p256Verify CallP256Verify                    0      30764      42574312     388490    284799     1441792     25    2616
+  empty-account baseline                                      0      27660        289362       3480     55974     1441792     17    1704
+precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1      0      30776      42507134     388331    284799     1441792     25    2616
+  empty-account baseline                                      0      27690        289362       3480     55974     1441792     17    1704
+precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1      0      30776      42482529     388294    284799     1441792     25    2616
+  empty-account baseline                                      0      27690        289362       3480     55974     1441792     17    1704
+precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1      0      30773      42431674     388121    284671     1441792     25    2616
+  empty-account baseline                                      0      27690        289362       3480     55974     1441792     17    1704
+CHECK every workload gave its expected result and matched native revm holds  104 workloads, failing []
+--- EVM work per call
+INFO  fixed cost of a call (STOP only): 239911 units, 3005 function entries, 0.96% of the 25000000-unit budget
+MIX arithmetic loop: 128.87 units per EVM gas between 471005 and 4521005 gas (128.87 between the two smaller runs, 127.60 without the entry charge), 6.867 bytes moved per gas. Linear projection from that rate: about 192134 gas per call; the largest run measured used 4521005 gas and 580153024 units
+MIX SSTORE to fresh slots: 0.74 units per EVM gas between 2234205 and 11087005 gas (0.65 between the two smaller runs, 0.73 without the entry charge), 0.057 bytes moved per gas. The rate rises with size, so no projection is given; the largest run measured used 11087005 gas and 8199542 units
+MIX KECCAK256 of 32 KiB: 547.89 units per EVM gas between 646934 and 1578134 gas (547.89 between the two smaller runs, 547.80 without the entry charge), 0.270 bytes moved per gas. Linear projection from that rate: about 45192 gas per call; the largest run measured used 1578134 gas and 851157999 units
+CHECK every rate comes from rising gas and units, arithmetic and hashing agree at both sizes holds  
+precompile                                                 whole call  incremental  geth gas  incr./gas    call %         
+PRECOMPILE 0x1 ecRecover ValidKey                            15995511     15707962      3000     5236.0      64.0   within
+PRECOMPILE 0x1 ecRecover CallEcrecoverUnrecoverableKey         496911       207549      3000       69.2       2.0   within
+PRECOMPILE 0x5 modexp_eip7883 nagydani-1-square                398520       105176       500      210.4       1.6   within
+PRECOMPILE 0x5 modexp_eip7883 nagydani-1-qube                  420071       126727       500      253.5       1.7   within
+PRECOMPILE 0x5 modexp_eip7883 nagydani-1-pow0x10001            734451       441035      2048      215.3       2.9   within
+PRECOMPILE 0x6 bn256Add chfast1                                614949       327400       150     2182.7       2.5   within
+PRECOMPILE 0x6 bn256Add chfast2                                618369       330820       150     2205.5       2.5   within
+PRECOMPILE 0x6 bn256Add cdetrio1                               316154        28631       150      190.9       1.3   within
+PRECOMPILE 0x7 bn256ScalarMul chfast1                         2199971      1914176      6000      319.0       8.8   within
+PRECOMPILE 0x7 bn256ScalarMul chfast2                         4247831      3962036      6000      660.3      17.0   within
+PRECOMPILE 0x7 bn256ScalarMul chfast3                         7200342      6914547      6000     1152.4      28.8   within
+PRECOMPILE 0x8 bn256Pairing jeff1                           101020371    100718982    113000      891.3     404.1  EXCEEDS
+PRECOMPILE 0x8 bn256Pairing jeff2                           101024915    100723526    113000      891.4     404.1  EXCEEDS
+PRECOMPILE 0x8 bn256Pairing jeff3                           101038946    100737557    113000      891.5     404.2  EXCEEDS
+PRECOMPILE 0x9 blake2F vector_4                                295769         3428         0        n/a       1.2   within
+PRECOMPILE 0x9 blake2F vector_5                                299325         6984        12      582.0       1.2   within
+PRECOMPILE 0x9 blake2F vector_6                                299323         6982        12      581.8       1.2   within
+PRECOMPILE 0xa pointEvaluation pointEvaluation1             210028289    209737204     50000     4194.7     840.1  EXCEEDS
+PRECOMPILE 0xb blsG1Add bls_g1add_(2*g1+3*g1=5*g1)             987656       693046       375     1848.1       4.0   within
+PRECOMPILE 0xb blsG1Add bls_g1add_(inf+g1=g1)                  354801        60191       375      160.5       1.4   within
+PRECOMPILE 0xb blsG1Add bls_g1add_(inf+inf=inf)                333649        39065       375      104.2       1.3   within
+PRECOMPILE 0xc blsG1MultiExp bls_g1multiexp_single            5901244      5611882     12000      467.7      23.6   within
+PRECOMPILE 0xc blsG1MultiExp bls_g1multiexp_multiple         17317209     17010652     30528      557.2      69.3   within
+PRECOMPILE 0xc blsG1MultiExp bls_g1multiexp_larger          185969588    185472504    193500      958.5     743.9  EXCEEDS
+PRECOMPILE 0xd blsG2Add bls_g2add_(2*g2+3*g2=5*g2)            1288648       980511       600     1634.2       5.2   within
+PRECOMPILE 0xd blsG2Add bls_g2add_(inf+g2=g2)                  441615       133478       600      222.5       1.8   within
+PRECOMPILE 0xd blsG2Add bls_g2add_(inf+inf=inf)                384015        75878       600      126.5       1.5   within
+PRECOMPILE 0xe blsG2MultiExp bls_g2multiexp_single            9039319      8743100     22500      388.6      36.2   within
+PRECOMPILE 0xe blsG2MultiExp bls_g2multiexp_multiple         28654606     28327101     62302      454.7     114.6  EXCEEDS
+PRECOMPILE 0xe blsG2MultiExp bls_g2multiexp_(g2+g2=2*g2)      8552329      8256110     22500      366.9      34.2   within
+PRECOMPILE 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(6*G1,G2)    150206622    149884307    102900     1456.6     600.8  EXCEEDS
+PRECOMPILE 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(5*G1,G2)    150177281    149854966    102900     1456.3     600.7  EXCEEDS
+PRECOMPILE 0xf blsPairing bls_pairing_10paircheckstrue      502918245    502429801    363700     1381.4    2011.7  EXCEEDS
+PRECOMPILE 0x10 blsMapG1 matter_fp_to_g1_0                    9621329      9337422      5500     1697.7      38.5   within
+PRECOMPILE 0x10 blsMapG1 matter_fp_to_g1_1                    9609741      9325834      5500     1695.6      38.4   within
+PRECOMPILE 0x10 blsMapG1 matter_fp_to_g1_2                    9615887      9331980      5500     1696.7      38.5   within
+PRECOMPILE 0x11 blsMapG2 matter_fp2_to_g2_0                  28735134     28447585     23800     1195.3     114.9  EXCEEDS
+PRECOMPILE 0x11 blsMapG2 matter_fp2_to_g2_1                  28745174     28457625     23800     1195.7     115.0  EXCEEDS
+PRECOMPILE 0x11 blsMapG2 matter_fp2_to_g2_2                  28761663     28474114     23800     1196.4     115.0  EXCEEDS
+PRECOMPILE 0x100 p256Verify CallP256Verify                   42574312     42284950      6900     6128.3     170.3  EXCEEDS
+PRECOMPILE 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1     42507134     42217772      6900     6118.5     170.0  EXCEEDS
+PRECOMPILE 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1     42482529     42193167      6900     6115.0     169.9  EXCEEDS
+PRECOMPILE 0x100 p256Verify wycheproof/ecdsa_secp256r1_sha256_p1     42431674     42142312      6900     6107.6     169.7  EXCEEDS
+INFO  16 precompile calls exceed one call's budget as whole calls
+--- against the provisional run-time limits
+LIMIT compute units, fixed cost of one call                          239911 of     25000000      0.96%  within
+LIMIT compute units, costliest precompile call (0xf blsPairing bls_pairi)    502918245 of     25000000   2011.67%  EXCEEDED
+LIMIT linear memory, bytes, largest workload                       35323904 of    134217728     26.32%  within
+INFO  largest memory came from self-call, 64 KiB of EVM memory per level
+LIMIT activation frames, deepest                                         30 of          512      5.86%  within
+LIMIT logical stack bytes, deepest                                     4008 of      1048576      0.38%  within
+RESULT all checks hold
 RUN-ALL-DONE status 0
 revm_guest_O3.wasm: OK
 revm_guest_Oz.wasm: OK
@@ -250,4 +606,4 @@ revm_guest_Oz.wasm: OK
  "bulk": 2550,
  "typed_blocks": 0
 }
-REPRODUCED in ~/.cache/revm-size-repro.ONXbz9
+REPRODUCED in ~/.cache/revm-size-repro.YT6Fyp

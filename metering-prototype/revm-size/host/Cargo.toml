@@ -8,3 +8,7 @@ publish = false
 wasmtime = "=51.0.1"
 wasmparser = "=0.264.0"
 revm-guest = { path = "../guest" }
+walrus = "=0.29.0"
+wat = "=1.264.0"
+# The wasmparser Wasmtime 51.0.1 is built against, so the cost table can price parsed operators.
+wasmparser_wasmtime = { package = "wasmparser", version = "=0.263.0" }

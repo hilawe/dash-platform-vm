@@ -1,6 +1,6 @@
 #!/bin/bash
-# Build the guest at two optimization levels and the host, then measure both modules. Any build
-# failure stops the script, and it exits nonzero if either measurement fails.
+# Build the guest at two optimization levels and the host, then measure both modules for size and at
+# run time. Any build failure stops the script, and it exits nonzero if any measurement fails.
 set -euo pipefail
 mkdir -p /work/out
 cd /work/guest
@@ -17,6 +17,11 @@ status=0
 for level in 3 z; do
   echo "=== revm_guest_O$level.wasm"
   /target/release/revm-size-host /work/out/revm_guest_O$level.wasm || status=1
+done
+for level in 3 z; do
+  echo "=== run time, revm_guest_O$level.wasm"
+  /target/release/runtime /work/out/revm_guest_O$level.wasm > /work/out/runtime_O$level.log || status=1
+  cat /work/out/runtime_O$level.log
 done
 echo "RUN-ALL-DONE status $status"
 exit $status

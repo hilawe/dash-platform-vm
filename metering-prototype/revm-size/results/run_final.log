@@ -1,0 +1,253 @@
+ecRecover.json: OK
+modexp_eip7883.json: OK
+bn256Add.json: OK
+bn256ScalarMul.json: OK
+bn256Pairing.json: OK
+blake2F.json: OK
+pointEvaluation.json: OK
+blsG1Add.json: OK
+blsG1MultiExp.json: OK
+blsG2Add.json: OK
+blsG2MultiExp.json: OK
+blsPairing.json: OK
+blsMapG1.json: OK
+blsMapG2.json: OK
+p256Verify.json: OK
+43 vectors written to /var/folders/61/zyh_p95x6k5clxqqh0z0ymj80002kr/T/tmp.vmVLEN3WVW/vectors.txt
+vectors.txt: OK
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+sha256:9abfe8b1c6f4e363473228907e665b4232b30dd4f78773978c384e8f03e3be87
+    Updating crates.io index
+    Finished `release` profile [optimized] target(s) in 14.87s
+    Finished `release` profile [optimized] target(s) in 2.98s
+    Updating crates.io index
+    Finished `release` profile [optimized] target(s) in 22.08s
+=== revm_guest_O3.wasm
+MODULE bytes 1287351 (custom sections 0), data segments 47711 bytes
+--- canonical code and compilation complexity
+LIMIT module bytes, as built                                    1287351 of     16777216    7.67%  within
+LIMIT module bytes, custom sections removed                     1287351 of     16777216    7.67%  within
+LIMIT decoded operators, all function bodies                     546127 of      2000000   27.31%  within
+LIMIT operators in the largest function                           24870 of       100000   24.87%  within
+LIMIT block leaders in a function (bounds basic blocks)            1183 of         4096   28.88%  within
+LIMIT structural nesting                                             45 of          512    8.79%  within
+--- module structure
+LIMIT functions, imported and defined                              1005 of        50000    2.01%  within
+LIMIT types                                                          41 of        10000    0.41%  within
+LIMIT parameters in a defined function                               15 of          128   11.72%  within
+LIMIT declared locals in a function                                 143 of         1024   13.96%  within
+LIMIT parameters plus locals in a function                          146 of         1024   14.26%  within
+LIMIT exports                                                         3 of         1024    0.29%  within
+--- memory and table shape
+CHECK exactly one memory, 32-bit and not shared            holds  [(17, None, false, false)]
+LIMIT declared initial memory, bytes, against 16 MiB            1114112 of     16777216    6.64%  within
+INFO  no declared memory maximum, so the 128 MiB ceiling rests on the host, not tested here
+CHECK at most one table                                    holds  [(397, Some(397), true, false)]
+CHECK table holds function references, 32-bit index        holds  
+LIMIT table entries, initial                                        397 of        65536    0.61%  within
+LIMIT table entries, maximum                                        397 of        65536    0.61%  within
+--- features and host interface
+CHECK no SIMD operators                                    holds  0 found
+CHECK no imports                                           holds  []
+INFO  float operators 0 {}, function types with a float value 0
+INFO  bulk-memory operators 1667
+INFO  sign-extension operators 10
+INFO  reference-type operators 0
+INFO  multi-value blocks with a type index 0
+INFO  provisional deployment validation price 28577655 credits = 0.00028578 DASH
+--- Wasmtime 51.0.1 with Cranelift, SIMD off, NaN canonicalization on
+INFO  compiled with fuel false: 0.32 s, artifact 2584664 bytes (2.46 MiB)
+INFO  compiled with fuel true: 0.36 s, artifact 2978144 bytes (2.84 MiB)
+--- execution, every result checked against its expected value and revm built natively
+CHECK anchor program under FRONTIER                        holds  status Some(0), gas 44936, fuel 215673, same as native true
+CHECK anchor program under CANCUN                          holds  status Some(0), gas 47086, fuel 232377, same as native true
+CHECK anchor program under OSAKA                           holds  status Some(0), gas 47086, fuel 249380, same as native true
+CHECK STOP-only control under OSAKA                        holds  fuel 65342
+INFO  fuel under OSAKA, anchor 249380 and STOP-only control 65342, the control being 26% of the anchor
+CHECK precompile 0x2 sha256 of empty input                 holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x3 ripemd160 of empty input              holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x4 identity                              holds  flag 1 (expected 1), 3 output bytes (expected 3), same as native true
+CHECK precompile 0xa kzg point evaluation, 191 bytes       holds  flag 0 (expected 0), 0 output bytes (expected 0), same as native true
+CHECK precompile 0x1 ecRecover ValidKey                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x1 ecRecover CallEcrecoverUnrecoverableKey holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+CHECK precompile 0x5 modexp_eip7883 nagydani-1-square      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x5 modexp_eip7883 nagydani-1-qube        holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x5 modexp_eip7883 nagydani-1-pow0x10001  holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x6 bn256Add chfast1                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x6 bn256Add chfast2                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x6 bn256Add cdetrio1                     holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x7 bn256ScalarMul chfast1                holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x7 bn256ScalarMul chfast2                holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x7 bn256ScalarMul chfast3                holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x8 bn256Pairing jeff1                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x8 bn256Pairing jeff2                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x8 bn256Pairing jeff3                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x9 blake2F vector_4                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x9 blake2F vector_5                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x9 blake2F vector_6                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0xa pointEvaluation pointEvaluation1      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0xb blsG1Add bls_g1add_(2*g1+3*g1=5*g1)   holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xb blsG1Add bls_g1add_(inf+g1=g1)        holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xb blsG1Add bls_g1add_(inf+inf=inf)      holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xc blsG1MultiExp bls_g1multiexp_single   holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xc blsG1MultiExp bls_g1multiexp_multiple holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xc blsG1MultiExp bls_g1multiexp_larger   holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xd blsG2Add bls_g2add_(2*g2+3*g2=5*g2)   holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xd blsG2Add bls_g2add_(inf+g2=g2)        holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xd blsG2Add bls_g2add_(inf+inf=inf)      holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xe blsG2MultiExp bls_g2multiexp_single   holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xe blsG2MultiExp bls_g2multiexp_multiple holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xe blsG2MultiExp bls_g2multiexp_(g2+g2=2*g2 holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(6* holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(5* holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0xf blsPairing bls_pairing_10paircheckstrue holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x10 blsMapG1 matter_fp_to_g1_0           holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0x10 blsMapG1 matter_fp_to_g1_1           holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0x10 blsMapG1 matter_fp_to_g1_2           holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0x11 blsMapG2 matter_fp2_to_g2_0          holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0x11 blsMapG2 matter_fp2_to_g2_1          holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0x11 blsMapG2 matter_fp2_to_g2_2          holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0x100 p256Verify CallP256Verify           holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sh holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sh holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sh holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+CHECK precompile 0xa kzg valid proof under SHANGHAI, absent holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+CHECK precompile 0xa kzg valid proof under CANCUN, present holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0xa kzg proof with y altered, refused     holds  flag 0 (expected 0), 0 output bytes (expected 0), same as native true
+CHECK precompile 0x100 p256 valid signature under PRAGUE, absen holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+RESULT all checks hold
+=== revm_guest_Oz.wasm
+MODULE bytes 680132 (custom sections 0), data segments 59607 bytes
+--- canonical code and compilation complexity
+LIMIT module bytes, as built                                     680132 of     16777216    4.05%  within
+LIMIT module bytes, custom sections removed                      680132 of     16777216    4.05%  within
+LIMIT decoded operators, all function bodies                     267703 of      2000000   13.39%  within
+LIMIT operators in the largest function                            5247 of       100000    5.25%  within
+LIMIT block leaders in a function (bounds basic blocks)             515 of         4096   12.57%  within
+LIMIT structural nesting                                             35 of          512    6.84%  within
+--- module structure
+LIMIT functions, imported and defined                              2823 of        50000    5.65%  within
+LIMIT types                                                          62 of        10000    0.62%  within
+LIMIT parameters in a defined function                               15 of          128   11.72%  within
+LIMIT declared locals in a function                                 130 of         1024   12.70%  within
+LIMIT parameters plus locals in a function                          133 of         1024   12.99%  within
+LIMIT exports                                                         3 of         1024    0.29%  within
+--- memory and table shape
+CHECK exactly one memory, 32-bit and not shared            holds  [(17, None, false, false)]
+LIMIT declared initial memory, bytes, against 16 MiB            1114112 of     16777216    6.64%  within
+INFO  no declared memory maximum, so the 128 MiB ceiling rests on the host, not tested here
+CHECK at most one table                                    holds  [(444, Some(444), true, false)]
+CHECK table holds function references, 32-bit index        holds  
+LIMIT table entries, initial                                        444 of        65536    0.68%  within
+LIMIT table entries, maximum                                        444 of        65536    0.68%  within
+--- features and host interface
+CHECK no SIMD operators                                    holds  0 found
+CHECK no imports                                           holds  []
+INFO  float operators 4 {"I32ReinterpretF32": 2, "I64ReinterpretF64": 2}, function types with a float value 2
+INFO  bulk-memory operators 2550
+INFO  sign-extension operators 25
+INFO  reference-type operators 0
+INFO  multi-value blocks with a type index 0
+INFO  provisional deployment validation price 15041155 credits = 0.00015041 DASH
+--- Wasmtime 51.0.1 with Cranelift, SIMD off, NaN canonicalization on
+INFO  compiled with fuel false: 0.20 s, artifact 2179424 bytes (2.08 MiB)
+INFO  compiled with fuel true: 0.21 s, artifact 2639352 bytes (2.52 MiB)
+--- execution, every result checked against its expected value and revm built natively
+CHECK anchor program under FRONTIER                        holds  status Some(0), gas 44936, fuel 463858, same as native true
+CHECK anchor program under CANCUN                          holds  status Some(0), gas 47086, fuel 504429, same as native true
+CHECK anchor program under OSAKA                           holds  status Some(0), gas 47086, fuel 547263, same as native true
+CHECK STOP-only control under OSAKA                        holds  fuel 109931
+INFO  fuel under OSAKA, anchor 547263 and STOP-only control 109931, the control being 20% of the anchor
+CHECK precompile 0x2 sha256 of empty input                 holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x3 ripemd160 of empty input              holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x4 identity                              holds  flag 1 (expected 1), 3 output bytes (expected 3), same as native true
+CHECK precompile 0xa kzg point evaluation, 191 bytes       holds  flag 0 (expected 0), 0 output bytes (expected 0), same as native true
+CHECK precompile 0x1 ecRecover ValidKey                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x1 ecRecover CallEcrecoverUnrecoverableKey holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+CHECK precompile 0x5 modexp_eip7883 nagydani-1-square      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x5 modexp_eip7883 nagydani-1-qube        holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x5 modexp_eip7883 nagydani-1-pow0x10001  holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x6 bn256Add chfast1                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x6 bn256Add chfast2                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x6 bn256Add cdetrio1                     holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x7 bn256ScalarMul chfast1                holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x7 bn256ScalarMul chfast2                holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x7 bn256ScalarMul chfast3                holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x8 bn256Pairing jeff1                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x8 bn256Pairing jeff2                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x8 bn256Pairing jeff3                    holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x9 blake2F vector_4                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x9 blake2F vector_5                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0x9 blake2F vector_6                      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0xa pointEvaluation pointEvaluation1      holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0xb blsG1Add bls_g1add_(2*g1+3*g1=5*g1)   holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xb blsG1Add bls_g1add_(inf+g1=g1)        holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xb blsG1Add bls_g1add_(inf+inf=inf)      holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xc blsG1MultiExp bls_g1multiexp_single   holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xc blsG1MultiExp bls_g1multiexp_multiple holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xc blsG1MultiExp bls_g1multiexp_larger   holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0xd blsG2Add bls_g2add_(2*g2+3*g2=5*g2)   holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xd blsG2Add bls_g2add_(inf+g2=g2)        holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xd blsG2Add bls_g2add_(inf+inf=inf)      holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xe blsG2MultiExp bls_g2multiexp_single   holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xe blsG2MultiExp bls_g2multiexp_multiple holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xe blsG2MultiExp bls_g2multiexp_(g2+g2=2*g2 holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(6* holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0xf blsPairing bls_pairing_e(2*G1,3*G2)=e(5* holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0xf blsPairing bls_pairing_10paircheckstrue holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x10 blsMapG1 matter_fp_to_g1_0           holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0x10 blsMapG1 matter_fp_to_g1_1           holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0x10 blsMapG1 matter_fp_to_g1_2           holds  flag 1 (expected 1), 128 output bytes (expected 128), same as native true
+CHECK precompile 0x11 blsMapG2 matter_fp2_to_g2_0          holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0x11 blsMapG2 matter_fp2_to_g2_1          holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0x11 blsMapG2 matter_fp2_to_g2_2          holds  flag 1 (expected 1), 256 output bytes (expected 256), same as native true
+CHECK precompile 0x100 p256Verify CallP256Verify           holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sh holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sh holds  flag 1 (expected 1), 32 output bytes (expected 32), same as native true
+CHECK precompile 0x100 p256Verify wycheproof/ecdsa_secp256r1_sh holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+CHECK precompile 0xa kzg valid proof under SHANGHAI, absent holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+CHECK precompile 0xa kzg valid proof under CANCUN, present holds  flag 1 (expected 1), 64 output bytes (expected 64), same as native true
+CHECK precompile 0xa kzg proof with y altered, refused     holds  flag 0 (expected 0), 0 output bytes (expected 0), same as native true
+CHECK precompile 0x100 p256 valid signature under PRAGUE, absen holds  flag 1 (expected 1), 0 output bytes (expected 0), same as native true
+RESULT all checks hold
+RUN-ALL-DONE status 0
+revm_guest_O3.wasm: OK
+revm_guest_Oz.wasm: OK
+{
+ "bytes": 1287351,
+ "custom_bytes": 0,
+ "types": 41,
+ "float_types": 0,
+ "functions": 1005,
+ "operators": 546127,
+ "max_function_operators": 24870,
+ "max_locals": 143,
+ "max_nesting": 45,
+ "max_leaders": 1183,
+ "floats": 0,
+ "sign_ext": 10,
+ "trunc_sat": 0,
+ "bulk": 1667,
+ "typed_blocks": 0
+}
+{
+ "bytes": 680132,
+ "custom_bytes": 0,
+ "types": 62,
+ "float_types": 2,
+ "functions": 2823,
+ "operators": 267703,
+ "max_function_operators": 5247,
+ "max_locals": 130,
+ "max_nesting": 35,
+ "max_leaders": 515,
+ "floats": 4,
+ "sign_ext": 25,
+ "trunc_sat": 0,
+ "bulk": 2550,
+ "typed_blocks": 0
+}
+REPRODUCED in ~/.cache/revm-size-repro.ONXbz9

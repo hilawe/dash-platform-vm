@@ -22,7 +22,8 @@ for DashVM (decision D-38).
 Start with the [DashVM evidence crosswalk](docs/DASHVM_CROSSWALK.md), which maps twelve findings to the
 plan, identifies two gaps and proposes three priority tests. The direction study is shelved, and the
 engine comparison below records the earlier work. Decision D-39 proposes that an Ethereum Virtual
-Machine interpreter could later run as an ordinary DashVM contract, a proposal reasoned from a guest
+Machine interpreter could later run as an ordinary DashVM contract. A full interpreter's size has been
+measured within DashVM's provisional limits, and the rest of the proposal is reasoned from a guest
 demonstration that ran on CosmWasm and not on DashVM.
 
 ## The control package
@@ -159,6 +160,7 @@ names four things it deliberately does not do. Read that before drawing conclusi
 | `cosmwasm-host` | CosmWasm's host and contract storage traits running over GroveDB, with a cost adapter deriving gas from GroveDB's measured operation cost |
 | `cosmwasm-spike` | The contract-facing storage trait through the real `cw-storage-plus` map |
 | `evm-guest-contract` | A minimal Ethereum interpreter compiled to WebAssembly as a CosmWasm contract |
+| `revm-size` | revm, a full Ethereum interpreter, built for WebAssembly and measured against DashVM's provisional admission limits, then run under Wasmtime against a fixed selection of go-ethereum's test vectors |
 | `compute-bench` | The compute-cost measurements |
 
 `meter-core` is self-contained and needs nothing but a Rust toolchain.
@@ -180,6 +182,14 @@ cargo test --manifest-path metering-prototype/cosmwasm-host/Cargo.toml
 
 Continuous integration uses this GroveDB revision, adds `--locked` to both test commands, and also runs
 the Phase D scenario, so it is the reference for a working setup.
+
+`revm-size` builds and measures inside a pinned container and needs Docker, curl, Python 3 and
+shasum. Its results and limits are in `metering-prototype/revm-size/RESULTS.md`, and continuous
+integration runs the same script.
+
+```bash
+bash metering-prototype/revm-size/reproduce.sh
+```
 
 The spike binaries print their measurements and are run the same way, for example
 `cargo run --manifest-path metering-prototype/cosmwasm-host/Cargo.toml --bin evm`. Sample output from
@@ -236,4 +246,6 @@ study's work list.
 
 Licensed under Apache-2.0, see [LICENSE](LICENSE). `metering-prototype/cosmwasm-host/testdata/`
 contains `hackatom.wasm`, third-party test data from the CosmWasm project, also Apache-2.0, with its
-provenance recorded in that directory's README.
+provenance recorded in that directory's README. `metering-prototype/revm-size/` uses go-ethereum's
+precompile test vectors, which are LGPL-3.0, so it fetches them at build time, checks them against
+recorded SHA-256 values, and does not redistribute them.

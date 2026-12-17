@@ -4,3 +4,7 @@ target/
 **/target/
 __pycache__/
 *.pyc
+metering-prototype/revm-size/vectors.txt
+metering-prototype/revm-size/out/
+metering-prototype/revm-size/cargo-home/
+metering-prototype/revm-size/vectors.txt.tmp

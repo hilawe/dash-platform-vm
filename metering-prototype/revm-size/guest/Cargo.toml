@@ -1,0 +1,20 @@
+[package]
+name = "revm-guest"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Default features pull in three C libraries (secp256k1, blst, c-kzg) that do not build for
+# wasm32-unknown-unknown. Without them revm uses its pure-Rust fallbacks, k256 and arkworks.
+revm = { version = "=43.0.3", default-features = false }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+opt-level = 3
+strip = true

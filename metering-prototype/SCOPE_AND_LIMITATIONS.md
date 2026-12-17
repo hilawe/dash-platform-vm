@@ -15,7 +15,7 @@ metering and storage code to the state described here.
 
 ## What the prototype is for
 
-The prototype answers three exploratory questions, not a production-readiness question:
+The prototype answers four exploratory questions, not a production-readiness question:
 
 1. Is the D3b terminal-work meter arithmetic from DESIGN.md v12 self-consistent and enforceable? The
    `meter-core` crate makes the ten certified invariants executable over a block loop and watches each
@@ -26,6 +26,9 @@ The prototype answers three exploratory questions, not a production-readiness qu
    light-client proofs.
 3. What do the design's open cost dials measure? Phases A, C, D, and E turn the storage and compute
    cost dimensions into measured numbers.
+4. Does a full EVM interpreter fit DashVM's provisional admission limits? `revm-size` builds revm for
+   WebAssembly, measures it against the limits proposed in dashpay/platform#4626 and runs it under
+   Wasmtime. What that leaves untested is listed in its RESULTS.md.
 
 ## What the prototype models and charges
 

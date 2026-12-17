@@ -1,0 +1,137 @@
+    Finished `release` profile [optimized] target(s) in 2.09s
+    Finished `release` profile [optimized] target(s) in 53.59s
+    Finished `release` profile [optimized] target(s) in 5m 50s
+=== revm_guest_O3.wasm
+MODULE bytes 1287269 (custom sections 0 in []), data segments 47711 bytes
+--- canonical code and compilation complexity
+LIMIT module bytes, as built                            1287269 of     16777216    7.67%  within
+LIMIT module bytes, custom sections removed             1287269 of     16777216    7.67%  within
+LIMIT decoded operators, all function bodies             546090 of      2000000   27.30%  within
+LIMIT operators in the largest function                   24870 of       100000   24.87%  within
+LIMIT basic blocks in a function, lower bound               395 of         4096    9.64%  within
+LIMIT basic blocks in a function, upper bound              1005 of         4096   24.54%  within
+LIMIT structural nesting                                     45 of          512    8.79%  within
+--- module structure
+LIMIT functions, imported and defined                      1005 of        50000    2.01%  within
+LIMIT types                                                  41 of        10000    0.41%  within
+LIMIT parameters in a function                               15 of          128   11.72%  within
+LIMIT declared locals in a function                         143 of         1024   13.96%  within
+LIMIT parameters plus locals in a function                  146 of         1024   14.26%  within
+LIMIT exports                                                 3 of         1024    0.29%  within
+--- memory and table shape
+CHECK exactly one memory                           holds  [(17, None, false, false)]
+CHECK memory is 32-bit and not shared              holds  
+CHECK at most one table                            holds  [(397, Some(397))]
+LIMIT table entries, initial                                397 of        65536    0.61%  within
+CHECK table has a declared maximum                 holds  Some(397)
+LIMIT table entries, maximum                                397 of        65536    0.61%  within
+INFO  initial memory 17 pages = 1.06 MiB (register's initial logical memory is 16 MiB)
+--- features and host interface
+CHECK no SIMD operators                            holds  0 found
+CHECK no imports                                   holds  []
+INFO  scalar float operators 0 (admitted with NaN canonicalization)
+INFO  bulk-memory operators 1667
+INFO  sign-extension operators 10
+INFO  saturating float-to-int operators 0
+INFO  reference-type operators 0
+INFO  multi-value: function types with several results 0, blocks with a type index 0
+INFO  distinct operator kinds 94
+INFO  provisional deployment validation price 28575830 credits = 0.00028576 DASH (28575830 credits without custom sections)
+--- Wasmtime 51.0.1 with Cranelift, SIMD off, NaN canonicalization on
+INFO  compiled with fuel false: 0.32 s, artifact 2584664 bytes (2.46 MiB)
+INFO  compiled with fuel true: 0.50 s, artifact 2978144 bytes (2.84 MiB)
+CHECK Wasmtime validated and compiled it           holds  both configurations
+--- execution, the module against revm built natively
+CHECK anchor program under FRONTIER                holds  status 0, gas 44936, fuel 215669
+CHECK anchor program under CANCUN                  holds  status 0, gas 47086, fuel 232373
+CHECK anchor program under OSAKA                   FAILS  status 3, gas 0, fuel 103465
+CHECK precompile ecrecover                         FAILS  call failed, 0 output bytes
+INFO  ecrecover returned 
+CHECK precompile sha256                            FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile ripemd160                         FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile identity                          FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile modexp                            FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bn254 add                         FAILS  call failed, 0 output bytes
+CHECK precompile bn254 mul                         FAILS  call failed, 0 output bytes
+CHECK precompile bn254 pairing                     FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile blake2f                           FAILS  call failed, 0 output bytes
+CHECK precompile kzg point evaluation, malformed   FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 g1 add                  FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bls12-381 g1 msm                  FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 g2 add                  FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bls12-381 g2 msm                  FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 pairing                 FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bls12-381 map fp to g1            FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 map fp2 to g2           FAILS  call failed, 0 output bytes
+CHECK precompile p256 verify, invalid signature    FAILS  call failed, 0 output bytes, matches the known value
+CHECK bn254 add and mul agree on 2G                FAILS  
+RESULT 20 checks failed
+HOST-EXIT 1
+=== revm_guest_Oz.wasm
+MODULE bytes 680077 (custom sections 0 in []), data segments 59607 bytes
+--- canonical code and compilation complexity
+LIMIT module bytes, as built                             680077 of     16777216    4.05%  within
+LIMIT module bytes, custom sections removed              680077 of     16777216    4.05%  within
+LIMIT decoded operators, all function bodies             267679 of      2000000   13.38%  within
+LIMIT operators in the largest function                    5247 of       100000    5.25%  within
+LIMIT basic blocks in a function, lower bound               147 of         4096    3.59%  within
+LIMIT basic blocks in a function, upper bound               367 of         4096    8.96%  within
+LIMIT structural nesting                                     35 of          512    6.84%  within
+--- module structure
+LIMIT functions, imported and defined                      2823 of        50000    5.65%  within
+LIMIT types                                                  62 of        10000    0.62%  within
+LIMIT parameters in a function                               15 of          128   11.72%  within
+LIMIT declared locals in a function                         130 of         1024   12.70%  within
+LIMIT parameters plus locals in a function                  133 of         1024   12.99%  within
+LIMIT exports                                                 3 of         1024    0.29%  within
+--- memory and table shape
+CHECK exactly one memory                           holds  [(17, None, false, false)]
+CHECK memory is 32-bit and not shared              holds  
+CHECK at most one table                            holds  [(444, Some(444))]
+LIMIT table entries, initial                                444 of        65536    0.68%  within
+CHECK table has a declared maximum                 holds  Some(444)
+LIMIT table entries, maximum                                444 of        65536    0.68%  within
+INFO  initial memory 17 pages = 1.06 MiB (register's initial logical memory is 16 MiB)
+--- features and host interface
+CHECK no SIMD operators                            holds  0 found
+CHECK no imports                                   holds  []
+INFO  scalar float operators 0 (admitted with NaN canonicalization)
+INFO  bulk-memory operators 2550
+INFO  sign-extension operators 25
+INFO  saturating float-to-int operators 0
+INFO  reference-type operators 0
+INFO  multi-value: function types with several results 0, blocks with a type index 0
+INFO  distinct operator kinds 96
+INFO  provisional deployment validation price 15039935 credits = 0.00015040 DASH (15039935 credits without custom sections)
+--- Wasmtime 51.0.1 with Cranelift, SIMD off, NaN canonicalization on
+INFO  compiled with fuel false: 0.20 s, artifact 2179424 bytes (2.08 MiB)
+INFO  compiled with fuel true: 0.28 s, artifact 2639352 bytes (2.52 MiB)
+CHECK Wasmtime validated and compiled it           holds  both configurations
+--- execution, the module against revm built natively
+CHECK anchor program under FRONTIER                holds  status 0, gas 44936, fuel 463854
+CHECK anchor program under CANCUN                  holds  status 0, gas 47086, fuel 504425
+CHECK anchor program under OSAKA                   FAILS  status 3, gas 0, fuel 187238
+CHECK precompile ecrecover                         FAILS  call failed, 0 output bytes
+INFO  ecrecover returned 
+CHECK precompile sha256                            FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile ripemd160                         FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile identity                          FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile modexp                            FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bn254 add                         FAILS  call failed, 0 output bytes
+CHECK precompile bn254 mul                         FAILS  call failed, 0 output bytes
+CHECK precompile bn254 pairing                     FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile blake2f                           FAILS  call failed, 0 output bytes
+CHECK precompile kzg point evaluation, malformed   FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 g1 add                  FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bls12-381 g1 msm                  FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 g2 add                  FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bls12-381 g2 msm                  FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 pairing                 FAILS  call failed, 0 output bytes, matches the known value
+CHECK precompile bls12-381 map fp to g1            FAILS  call failed, 0 output bytes
+CHECK precompile bls12-381 map fp2 to g2           FAILS  call failed, 0 output bytes
+CHECK precompile p256 verify, invalid signature    FAILS  call failed, 0 output bytes, matches the known value
+CHECK bn254 add and mul agree on 2G                FAILS  
+RESULT 20 checks failed
+HOST-EXIT 1
+RUN-ALL-DONE
+exit 0

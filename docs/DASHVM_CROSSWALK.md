@@ -1,7 +1,7 @@
 # DashVM evidence crosswalk
 
-Dated 2026-12-14. This document maps the evidence in this repository onto DashVM, the smart-contract
-plan for Dash Platform recorded in
+Dated 2026-12-14, with the EVM section updated on 2026-12-16. This document maps the evidence in this
+repository onto DashVM, the smart-contract plan for Dash Platform recorded in
 [dashpay/platform#4626](https://github.com/dashpay/platform/issues/4626) at revision 11 (11 September
 2026). Each row names a finding here, its evidence grade, the part of the plan it bears on, and what the
 finding contributes. The purpose is to make this repository useful to that plan rather than to run
@@ -25,9 +25,11 @@ DashVM.
 
 The engine findings come from cosmwasm-vm 1.5.11 on Wasmer, and one separate compute experiment used the
 wasmi interpreter. DashVM selects Wasmtime with the Cranelift compiler, so the engine findings supply
-test cases for its eventual profile rather than results about it. The remaining rows draw on GroveDB
-experiments, Platform source inspection, a local-network load run and an in-memory cleanup model, and
-how far each applies depends on which components and execution rules DashVM shares.
+test cases for its eventual profile rather than results about it. The revm measurement in the EVM
+section ran on Wasmtime 51.0.1 with Cranelift, a current release rather than DashVM's pin. The
+remaining rows draw on GroveDB experiments, Platform source inspection, a local-network load run and
+an in-memory cleanup model, and how far each applies depends on which components and execution rules
+DashVM shares.
 
 ## Summary
 
@@ -44,7 +46,7 @@ how far each applies depends on which components and execution rules DashVM shar
 | 9 | Unchecked direct Drive writes can bypass user authority checks | REPOSITORY-RESOLVED | Shared native services, R04-07, R10-10 | #4663, #4666, #4668, #4669 | SUPPORTS |
 | 10 | Contract state provable against the live root | EXECUTION-PRODUCED, GroveDB as a library | Current-state proofs, R09-08 | #4666, #4672 | SUPPORTS |
 | 11 | Per-operation fees and block execution time | EXECUTION-PRODUCED, local network, light load | Resource register, Q39 to Q40, R12-04 | #4663, #4668, #4669 | COVERED |
-| 12 | An EVM interpreter running as a guest contract | EXECUTION-PRODUCED, minimal | EVM placed outside the plan | none | OUTSIDE |
+| 12 | An EVM interpreter running as a guest contract, and a full one's size against the admission limits | EXECUTION-PRODUCED, a minimal interpreter on CosmWasm and revm under Wasmtime | EVM placed outside the plan, provisional register | none | OUTSIDE |
 
 The DIP drafts column names the DashVM Dash Improvement Proposal (DIP) drafts, which are
 dashpay/platform issues #4663 to #4674. Every row that maps to a draft cites at least one task, and the
@@ -255,16 +257,27 @@ stack limit and failure handling. The plan places EVM and Solidity compatibility
 Sources are `docs/EVM_GUEST_SPIKE.md` and `metering-prototype/cosmwasm-host/src/bin/evm.rs`.
 
 Decision D-39 records that an EVM interpreter could later run on DashVM as an ordinary contract, without
-changing the base, and grades that claim as reasoned rather than shown. Wallet and proof tooling would
-need a gateway, EVM gas would form a second metering layer, and a full interpreter would have to fit
-DashVM's admission limits. The provisional register proposes 16 MiB of canonical WebAssembly per version
-and 2 million decoded operators, and this repository has not tested a full interpreter against those
-limits.
+changing the base. Its size is now measured. revm 43.0.3, a full interpreter with every precompile,
+built for WebAssembly in a speed and a size build, falls within every limit in the provisional register
+that can be checked on a module before it runs. Those cover canonical size (16 MiB per version),
+compilation complexity (2 million decoded operators, and per function 100,000 operators, 4,096 basic
+blocks and a nesting depth of 512), module structure, and memory and table shape. The largest measured
+share is 27.3 percent of the operator budget, and an upper bound on the basic blocks in one function
+reaches 28.9 percent. Both builds compiled and ran under Wasmtime with Cranelift, NaN canonicalization
+on and SIMD off. They matched a fixed selection of go-ethereum's test vectors for fifteen precompiles
+and independently computed values for the other three. Source is
+`metering-prototype/revm-size/RESULTS.md`. The rest of D-39 is still reasoned rather than shown. Wallet
+and proof tooling would need a gateway, and EVM gas would form a second metering layer. The register's
+values are provisional, its admitted feature set is open while the modules use bulk memory and sign
+extension, its cap on instrumented code cannot be checked before DashVM's instrumentation exists, and
+its run-time limits were not tested. A production guest would also add GroveDB host calls under an ABI
+the plan has not fixed.
 
 ## What this evidence does not show
 
-The repository has no execution results for the selected Wasmtime and Cranelift profile, and the
-proposed determinism tests remain to be run on that profile. The storage experiments linked GroveDB as a
+Apart from the revm measurement, which ran on a current Wasmtime release rather than DashVM's pinned
+profile, the repository has no execution results on Wasmtime with Cranelift, and the proposed
+determinism tests remain to be run on that profile. The storage experiments linked GroveDB as a
 library, the cleanup queue ran in memory with costs taken from separate GroveDB measurements, the
 authority finding came from reading Platform source, and the fee and timing baseline came from one local
 Platform network. None of them ran with DashVM's node, consensus or document mapping.

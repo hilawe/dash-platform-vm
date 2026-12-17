@@ -76,3 +76,16 @@ jobs:
           git -C "${{ github.workspace }}/../grovedb" checkout 9b98a35644cdea73cc1b21d7c122cb58ae9fafd8
       - name: Test
         run: cargo test --manifest-path metering-prototype/cosmwasm-host/Cargo.toml --locked
+
+  # revm, a full EVM interpreter, measured against DashVM's provisional admission
+  # limits and run under Wasmtime. The script fetches go-ethereum's test vectors at a
+  # pinned commit and checks their hashes, builds inside a container pinned by digest,
+  # and checks the module hashes recorded from an arm64 build, so it runs on an arm64
+  # runner. It stops at the first step that fails.
+  revm-size:
+    name: revm size (EVM interpreter against provisional DashVM limits)
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch vectors, build, measure and check hashes
+        run: bash metering-prototype/revm-size/reproduce.sh

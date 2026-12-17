@@ -1,0 +1,17 @@
+{
+ "bytes": 680132,
+ "custom_bytes": 0,
+ "types": 62,
+ "float_types": 2,
+ "functions": 2823,
+ "operators": 267703,
+ "max_function_operators": 5247,
+ "max_locals": 130,
+ "max_nesting": 35,
+ "max_leaders": 515,
+ "floats": 4,
+ "sign_ext": 25,
+ "trunc_sat": 0,
+ "bulk": 2550,
+ "typed_blocks": 0
+}

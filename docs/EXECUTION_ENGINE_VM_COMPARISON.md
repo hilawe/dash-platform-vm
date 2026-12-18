@@ -30,7 +30,9 @@ accurate on its own terms, and for the record of what was concluded under the ea
 CORRECTED 2026-12-14. The re-run admitted both MoveVM and CosmWasm. It withdrew the storage objection to
 the EVM as a base layer and kept only the coexistence objection, so the screen and verdict below are
 superseded on both points. The Ethereum-as-guest result still stands as evidence about the CosmWasm
-prototype, and the gate 1 findings moved the determinism comparison further in Move's favor.
+prototype, and the gate 1 findings moved the determinism comparison further in Move's favor. CORRECTED
+2026-12-17. That guest result is a minimal interpreter and one provable storage write, not a path to
+Ethereum compatibility.
 
 Evidence grades follow the project convention. Every claim about CosmWasm and GroveDB below is
 EXECUTION-PRODUCED or REPOSITORY-RESOLVED and traceable to the spikes. Every claim about MoveVM,
@@ -45,6 +47,8 @@ the ranking has been measured.
 The requirements record (`docs/REQUIREMENTS.md`) and the weighted dimensions
 (`docs/EVALUATION_DIMENSIONS.md`) supply three filters that an engine has to pass before a detailed
 comparison is worth anyone's time. They are the same filters that ruled out the EVM as a base layer.
+CORRECTED 2026-12-17. The 2026-08-30 re-run withdrew this storage objection to the EVM (see
+`docs/ENGINE_SCREEN.md`).
 
 1. **Provable program state.** Program-written state must keep membership, non-membership, and
    secondary-index proofs to light clients (dimension 2). In practice this means the engine's storage
@@ -61,12 +65,12 @@ Screened against those, the field falls out as follows.
 
 | Engine | Provable state on GroveDB | Owns its determinism story | Verdict |
 | --- | --- | --- | --- |
-| CosmWasm | Demonstrated at every layer | Yes, with version pinning as the standing duty | Incumbent recommendation |
+| CosmWasm | Demonstrated at every layer | Yes, with version pinning as the standing duty | Incumbent recommendation (CORRECTED 2026-12-17, withdrawn by D-01) |
 | MoveVM | Interface is key-value but unordered, no range | Yes, and stronger than CosmWasm's | Survives, run the head-to-head |
 | Raw Wasm runtime plus Dash-native host (wasmtime, wasmi) | Whatever the host defines, so yes by construction | No, the integrator writes it | This is the build arm, already costed |
 | PolkaVM (RISC-V) | Host-defined, so yes by construction | Partly, metering is a design goal, maturity is thin | Watch, do not adopt yet |
 | Solana SBF (eBPF) | No, the account model has no state proofs | Yes | Fails filter 1 |
-| EVM, and EVM-adjacent Wasm layers (Stylus) | No, fixed 256-bit slots over a Merkle Patricia trie | Yes | Already rejected as a base, reachable as a guest |
+| EVM, and EVM-adjacent Wasm layers (Stylus) | No, fixed 256-bit slots over a Merkle Patricia trie (CORRECTED 2026-12-17, yes under the 2026-08-30 re-run, a known slot is point-provable) | Yes | Already rejected as a base, reachable as a guest (CORRECTED 2026-12-17, shown only as a minimal interpreter) |
 | FuelVM | UTXO-centric state, no ordered contract keyspace fit | Yes | Fails filter 1 and filter 3 |
 | zkVMs (RISC Zero, Cairo, Miden) | Different class, proving execution rather than storing state | Yes | Out of scope for this question |
 
@@ -80,7 +84,10 @@ which is why that note remains the decision document and this one is a supplemen
 Move's global storage is a key-value map from an account address plus a type tag to a serialized
 resource, and modules resolve out of the same store. That is a byte-key store over byte values, which
 GroveDB can back. This is a real difference from the EVM, whose 256-bit-slot-per-contract model presumes
-a Merkle Patricia trie and does not survive the substitution.
+a Merkle Patricia trie and does not survive the substitution. CORRECTED 2026-12-17. The 2026-08-30
+re-run withdrew the storage objection to the EVM, since a light client can verify a known slot by
+contract address and slot number, and kept only the objection about coexistence with native Platform
+features (see `docs/ENGINE_SCREEN.md`).
 
 Two properties make MoveVM stronger than CosmWasm on the dimension weighted first, which is exactly the
 dimension the adopt-versus-build note named as the assumption whose failure would sink adoption.
@@ -157,6 +164,8 @@ Wasm, running as a CosmWasm contract, with its `SSTORE` landing in GroveDB and p
 equivalent is an EVM interpreter written in Move, so an interpreted bytecode VM runs inside an
 interpreted bytecode VM. That is not impossible and the Move ecosystem has attempted it, but the
 demonstrated path to Ethereum compatibility that this project already has would have to be redone.
+CORRECTED 2026-12-17. What this project has is a minimal interpreter and one provable storage write, not
+a demonstrated path to Ethereum compatibility.
 
 **Worst-case block bound is unresolved in both directions.** A per-instruction bytecode interpreter is
 slower per operation than singlepass-compiled Wasm, while CosmWasm carries a per-contract compile cost
@@ -167,12 +176,15 @@ be used to argue either way until it is measured.
 
 ## Verdict
 
-The recommendation in `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md` stands. MoveVM is a serious engine and
-it beats CosmWasm on the highest-weighted dimension, which is the honest headline of this comparison and
-should not be buried. It loses on the second-weighted dimension, on a binding coexistence requirement,
-and on two of the five adoption gates, and it loses there for a structural reason rather than a fixable
-one. Move models storage as typed resources at addresses, Dash Platform's distinguishing property is
-ordered indexed provable state, and those two shapes do not meet without rebuilding one of them.
+The recommendation in `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md` stands. CORRECTED 2026-12-17. That
+recommendation was withdrawn by D-01, the 2026-08-30 re-run admitted MoveVM on point provability, and
+D-38 shelved the engine question in favor of the core team's DashVM plan, which selects Wasmtime with
+Cranelift. MoveVM is a serious engine and it beats CosmWasm on the highest-weighted dimension, which is
+the honest headline of this comparison and should not be buried. It loses on the second-weighted
+dimension, on a binding coexistence requirement, and on two of the five adoption gates, and it loses
+there for a structural reason rather than a fixable one. Move models storage as typed resources at
+addresses, Dash Platform's distinguishing property is ordered indexed provable state, and those two
+shapes do not meet without rebuilding one of them.
 
 The finding that would overturn this is narrow and worth stating so it can be looked for. If ordered
 secondary-index queries over program state turn out not to be a requirement for the programs Dash

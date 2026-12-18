@@ -42,7 +42,9 @@ previously passing gate reverts to inconclusive on either.
 **Current state.** INCONCLUSIVE for the candidate examined in depth, and tied to an expired dependency
 line, so it must be rerun after any port. Several controls are resolved. Floating point is permitted
 rather than rejected, one named control was found to enforce nothing, and the compiler is selected by
-build feature.
+build feature. CORRECTED 2026-12-17. The fail rule above covers any execution-affecting behavior
+selectable at build time outside consensus control, and the compiler selection meets it, as it does for
+G5, so under the rule as written G1 fails.
 
 ---
 
@@ -146,12 +148,13 @@ which is what makes the current line fail rather than merely lack a threshold.
 
 | Gate | State | Blocking issue |
 | --- | --- | --- |
-| G1 Determinism | Inconclusive | Controls partly resolved, tied to an expired line, no cross-architecture evidence |
+| G1 Determinism | **Fail** | CORRECTED 2026-12-17, recorded as Inconclusive and failing under its written rule, see below. Controls partly resolved, tied to an expired line, no cross-architecture evidence |
 | G2 Block bound | **Fail** | Unbounded work before charge on the range-scan path |
 | G3 Shielded and zero-knowledge | Inconclusive | Mechanism chosen and screened, no measured verification cost yet. Does not discriminate between candidates |
 | G4 Async capabilities | Inconclusive | Not demonstrated |
 | G5 Version governance | **Fail** | Expired support line, and a compiler selectable by build feature rather than fixed by consensus. The runway policy is DECIDED (P4), which is what makes this a failure rather than a missing threshold |
 
-Two gates fail and three are inconclusive. No gate passes. That is the accurate current standing for
-the candidate that has been examined, and it is why the charter records depth of examination rather
-than a ranking.
+Two gates fail and three are inconclusive. No gate passes. CORRECTED 2026-12-17. Applying the written
+build-control rule to G1 as well as G5 gives three failures and two inconclusive results. That is the
+accurate current standing for the candidate that has been examined, and it is why the charter records
+depth of examination rather than a ranking.

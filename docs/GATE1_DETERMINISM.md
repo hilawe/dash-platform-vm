@@ -191,6 +191,10 @@ Both from the same excerpts, and both still open.
   tunables are applied only when a limit is supplied. A host passing nothing gets no bound, which makes
   memory growth a property of the host's configuration rather than of the engine. Two validators
   configured differently would diverge on any program whose behavior depends on allocation success.
+  CORRECTED 2026-12-17. More exactly, with no limit supplied the constructor installs no limiting
+  tunables. This reading did not establish what other bounds then apply, and differently configured
+  validators diverge only on a program whose allocation succeeds under one setting and fails under the
+  other.
 
 The second item corroborates a gap this note had already flagged as unread, namely
 `wasm_backend/limiting_tunables.rs`, and raises its priority.

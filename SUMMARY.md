@@ -82,7 +82,10 @@ with the overstatements left visible.
   the real storage engine, plus the CosmWasm and EVM spikes (contract-facing storage, the host-side
   backend with a cost-to-gas adapter, an end-to-end compiled contract, the module-binding read and write
   paths, and a minimal EVM guest), each proven with the platform's own proofs, and
-  `metering-prototype/SCOPE_AND_LIMITATIONS.md` recording the spikes' scope boundary.
+  `metering-prototype/SCOPE_AND_LIMITATIONS.md` recording the spikes' scope boundary. CORRECTED
+  2026-12-17. Not every one of these verifies a proof. The write path, the end-to-end contract, the EVM
+  guest and the storage spike do, while the host backend compares root hashes and the querier checks its
+  responses and gas.
 - `docs/COMMUNITY_BRIEF.md`, `docs/COSMWASM_STORAGE_ASSESSMENT.md`, `docs/COSMWASM_MODULE_BINDINGS.md`,
   `docs/EVM_GUEST_SPIKE.md`, and `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md`: a community-facing brief
   (also a pre-DIP concept note), the CosmWasm storage assessment and module-bindings note, the
@@ -103,12 +106,13 @@ Virtual Machine rejected on identical reasoning by every design; integer-only ex
 deployment; canonical ordering at the host boundary; metering in the existing credit unit against hard
 per-block bounds; existing data contracts, tokens, identities, and groups preserved and callable; phased
 governance-gated then permissionless deployment; no new mandatory trusted party; determinism as the
-assumption to validate first; and Rust as the first source language. Convergence of this breadth on a
-wide design space is strong evidence the architecture is requirements-influenced rather than one model's
-preference. Phase 0 then found the platform MORE capable than the designs assumed, with richer proof
-shapes
-than expected, a cost unit that is already a multidimensional vector, and worst-case cost estimators
-already shipped in the store.
+assumption to validate first; and Rust as the first source language. CORRECTED 2026-12-17. The five
+designs agreed on rejecting the EVM as the base but not on one reason. Their stated reasons, kept in the
+private design record, include storage and proof structure, the account model, gas rules, authorization
+and upgrade burden. Convergence of this breadth on a wide design space is strong evidence the
+architecture is requirements-influenced rather than one model's preference. Phase 0 then found the
+platform MORE capable than the designs assumed, with richer proof shapes than expected, a cost unit that
+is already a multidimensional vector, and worst-case cost estimators already shipped in the store.
 
 **The review loop converged and closed.** The trajectory is documented round by round. Early rounds
 found contradictions between decisions, middle rounds found incompleteness inside individual decisions,
@@ -150,14 +154,18 @@ GroveDB subtree with ordered range scans inside a transaction, the host-side cos
 cost-to-gas adapter derived from GroveDB's measured cost and concurrent iterator management, a real
 compiled contract run end to end through the VM, the module-binding read and write paths against
 Dash-native token state, and a minimal EVM interpreter run as a guest, each with the resulting state
-proven by the platform's own proofs. The metering prototype and these spikes were themselves put through
-an adversarial review, which closed with the spikes' scope boundary written down
+proven by the platform's own proofs. CORRECTED 2026-12-17. The token state was seeded test balances
+moved by a stand-in router, and the host backend and querier demonstrations checked root hashes and
+responses rather than verifying a proof. The metering prototype and these spikes were themselves put
+through an adversarial review, which closed with the spikes' scope boundary written down
 (`metering-prototype/SCOPE_AND_LIMITATIONS.md`). These are prototype-level and store-level results, not
 a running platform, and they do not implement a production VM or its node integration. What they
 establish is that the cost model is measurable and internally consistent, and that CosmWasm runs over
 GroveDB with provability preserved at every layer from a compiled contract down to a light-client proof,
 which is the property that ruled out the Ethereum Virtual Machine as a foundation and makes adoption
-viable.
+viable. CORRECTED 2026-12-17. The 2026-08-30 re-run withdrew the storage objection to the EVM, since a
+light client can verify a known slot by contract address and slot number, and kept only the objection
+about coexistence with native Platform features (see `docs/ENGINE_SCREEN.md`).
 
 **Shielded compatibility is in the design at two levels, and the boundary between them is explicit.**
 The base execution layer includes a bounded, metered proof-verification host call for
@@ -226,11 +234,13 @@ therefore shrinks the authorized signer to a price-attestation role. It does not
 
 The design record, its measurement record, the metering prototype, the CosmWasm and EVM spikes with
 their written scope boundary, the adopt-versus-build synthesis, and the complete twelve-round review
-evidence are committed in this repository. The review loop is closed. The record is NOT stable and
-should not be described that way, since subsequent work corrected several claims here and reopened the
-engine screen. The prototype has since measured the open cost numbers and confirmed CosmWasm's STORAGE
-AND INTEGRATION FEASIBILITY, which is not the same as confirming an adoption path, with running
-evidence at every layer from a compiled contract to a light-client proof. Nothing here is a commitment
-to build. If a build is ever
-undertaken, the record's own evidence rules apply, and no design claim graduates from review-complete to
-closed until an implementation exists and independent review confirms behavior against it.
+evidence are committed in this repository. CORRECTED 2026-12-17. The twelve rounds of raw review
+material are kept with the project and not published, as the list above says, so a public copy of this
+repository does not contain them. The review loop is closed. The record is NOT stable and should not be
+described that way, since subsequent work corrected several claims here and reopened the engine screen.
+The prototype has since measured the open cost numbers and confirmed CosmWasm's STORAGE AND INTEGRATION
+FEASIBILITY, which is not the same as confirming an adoption path, with running evidence at every layer
+from a compiled contract to a light-client proof. Nothing here is a commitment to build. If a build is
+ever undertaken, the record's own evidence rules apply, and no design claim graduates from
+review-complete to closed until an implementation exists and independent review confirms behavior
+against it.

@@ -30,7 +30,8 @@ const EVM_GUEST_SHA256: &str = include_str!("../../testdata/evm_guest.wasm.sha25
 
 /// A generous per-call storage-gas budget (in the storage adapter's own gas units, distinct from VM
 /// gas) so ordinary small writes commit; the enforcement path (commit_within_budget) rejects a write
-/// whose durable cost exceeds this. Regression (5) drives a tight budget to watch the rejection.
+/// whose staged insert and delete cost exceeds this before commit. The commit charge itself is added
+/// afterward and is not compared. Regression (5) drives a tight budget to watch the rejection.
 const STORAGE_BUDGET: u64 = 100_000_000;
 
 #[derive(serde::Deserialize)]
@@ -214,9 +215,11 @@ fn apply(
     };
     // The boundary returns true only on FULL success: the call succeeded AND the durable writes fit
     // the storage budget. The success path goes through `commit_within_budget`, which ENFORCES the
-    // budget (rolling back if the durable cost exceeds it) rather than the unrestricted `commit`, so
-    // density-expensive writes cannot become durable past the budget. Any failure (inner/outer call
-    // error, over-budget, or commit error) discards rather than panicking, and reports failure.
+    // budget (rolling back if the staged insert and delete cost exceeds it) rather than the
+    // unrestricted `commit`, so density-expensive writes cannot become durable past the budget, apart
+    // from the commit charge, which is added after the commit and is not compared. Any failure
+    // (inner/outer call error, over-budget, or commit error) discards rather than panicking, and
+    // reports failure.
     instance
         .with_storage::<_, bool>(|s| {
             Ok(if call_ok {

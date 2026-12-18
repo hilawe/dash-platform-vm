@@ -30,10 +30,10 @@ support schedule the same day. Every CosmWasm result in this project was produce
 
 Checking the schedule directly sharpened the finding rather than merely confirming it. The published
 support windows are 2.2.x until 2026-05-31, 2.3.x until 2026-09-30, and 3.0.x until 2026-12-31, with
-3.0.9 the latest stable release. Read against today's date, the 2.2.x long-term-support line has
-ALREADY expired and 2.3.x expires within a month, so the only line with meaningful runway is 3.0.x.
-A port to 2.3.x would buy weeks. This makes the target version a decision rather than a default, and
-it makes a dependency-support policy part of the adoption commitment rather than an afterthought.
+3.0.9 the latest stable release. Read against today's date (2026-08-30), the 2.2.x long-term-support
+line has ALREADY expired and 2.3.x expires within a month, so the only line with meaningful runway is
+3.0.x. A port to 2.3.x would buy weeks. This makes the target version a decision rather than a default,
+and it makes a dependency-support policy part of the adoption commitment rather than an afterthought.
 
 VERIFIED 2026-08-30 against the upstream schedule. It holds. The consequence is specific rather than
 fatal. The storage and provability results remain valid feasibility evidence, since they turn on the
@@ -65,10 +65,13 @@ Wasmtime with Cranelift rather than adopt CosmWasm.
 ## What the spikes established
 
 The question that ruled out the EVM as a base was provability. The EVM's fixed 256-bit-slot storage
-model does not keep program state in an authenticated store that light clients can prove. The gating
-test for CosmWasm was whether its storage interface can sit on GroveDB with Platform's proofs intact.
-That test now passes at every layer, EXECUTION-PRODUCED (`docs/COSMWASM_STORAGE_ASSESSMENT.md`,
-`docs/COSMWASM_MODULE_BINDINGS.md`, `docs/EVM_GUEST_SPIKE.md`):
+model does not keep program state in an authenticated store that light clients can prove. CORRECTED
+2026-12-17. The 2026-08-30 re-run withdrew the storage objection to the EVM, since a light client can
+verify a known slot by contract address and slot number, and kept only the objection about coexistence
+with native Platform features (see `docs/ENGINE_SCREEN.md`). The gating test for CosmWasm was whether
+its storage interface can sit on GroveDB with Platform's proofs intact. That test now passes at every
+layer, EXECUTION-PRODUCED (`docs/COSMWASM_STORAGE_ASSESSMENT.md`, `docs/COSMWASM_MODULE_BINDINGS.md`,
+`docs/EVM_GUEST_SPIKE.md`):
 
 - The contract-facing `cosmwasm_std::Storage` trait runs over a GroveDB subtree through the real
   `cw-storage-plus` `Map`, with get, set, remove, ordered and bounded range iteration, read-your-writes
@@ -83,10 +86,13 @@ That test now passes at every layer, EXECUTION-PRODUCED (`docs/COSMWASM_STORAGE_
   singlepass compiler) over the GroveDB-backed store, and the state it writes is provable in GroveDB.
 - The module bindings' read path (a bank balance query and a custom Dash token-supply query over
   Dash-native state in GroveDB) and write path (a contract emitting a `BankMsg::Send`, applied to
-  GroveDB balances by a stand-in router, then proven) both run through the real VM traits.
+  GroveDB balances by a stand-in router, then proven) both run through the real VM traits. CORRECTED
+  2026-12-17. The state was seeded test balances, and Platform's token handlers were outside the
+  experiment.
 - A minimal EVM interpreter compiled as a CosmWasm contract executes EVM bytecode whose `SSTORE` lands
   in GroveDB and is provable, which shows EVM compatibility is reachable through the guest shape without
-  giving up provability.
+  giving up provability. CORRECTED 2026-12-17. It shows a minimal interpreter (pushes, ADD, POP, SLOAD,
+  SSTORE and STOP) can run this way. Full Ethereum compatibility was not tested.
 
 The fit is structural. CosmWasm's storage contract assumes an authenticated, lexicographically-ordered
 byte-key store with range iteration and cryptographic proofs, which is the shape GroveDB already has.
@@ -106,7 +112,9 @@ integration work, which is real but is no longer the whole of it.
 - The production message router. A contract's outbound messages (a `CosmosMsg`, for example a bank
   send) are applied by the node after the contract returns. The spike used a stand-in router, and a node
   uses its production router, which applies the messages within the block transaction. This is node
-  wiring against existing Dash handlers, not VM-internal work.
+  wiring against existing Dash handlers, not VM-internal work. CORRECTED 2026-12-17. More than wiring
+  remains. The node must also decide which program may write which native record under which validation
+  rules, an authority model that is not designed (see `docs/DASHVM_CROSSWALK.md`).
 - The backend application binary interface. A real `cosmwasm_vm::BackendApi` binding Dash identity ids
   as addresses and Dash's secp256k1 for signature verification, replacing the mock the spikes use. Small
   and well-scoped, and secp256k1 is already native to Dash.
@@ -150,7 +158,10 @@ second look more routine than it is. That question is treated separately in
 `docs/FORK_OR_INTEGRATE.md`, which concludes that CosmWasm provides the extension points the
 integration needs, demonstrated by the spikes running against unmodified upstream crates, so a fork is
 not currently justified. It also records why an Ethermint-derived route fails on two independent
-counts.
+counts. CORRECTED 2026-12-17. The 2026-08-30 re-run withdrew the storage objection, since a known EVM
+slot is point-provable by contract address and slot number, so of its two counts only the second, a
+second application framework in a second language, still stands against Ethermint (see
+`docs/FORK_OR_INTEGRATE.md`).
 
 ## Conditions to close before committing
 
@@ -162,10 +173,11 @@ verified answer, not an assurance, before adoption is final.
    execute identically on every validator, and which candidates satisfy it. For CosmWasm the controls
    are the fixed singlepass compiler, gas-metering boundary timing, the Gatekeeper middleware's feature
    rejections, NaN canonicalization, and version pinning of cosmwasm-vm and wasmer across validators.
-   CORRECTED. An earlier version of this list named the absence of floating point as one of those
-   controls, which reading the source disproved. Floats are permitted and NaN canonicalization carries
-   the determinism instead, recorded in `docs/GATE1_DETERMINISM.md`. This is the failure mode that
-   presents as consensus forks.
+   CORRECTED 2026-12-17. The compiler is not fixed. A Cargo feature selects Cranelift at build time in
+   place of the default Singlepass (see `docs/GATE1_DETERMINISM.md`). CORRECTED. An earlier version of
+   this list named the absence of floating point as one of those controls, which reading the source
+   disproved. Floats are permitted and NaN canonicalization carries the determinism instead, recorded in
+   `docs/GATE1_DETERMINISM.md`. This is the failure mode that presents as consensus forks.
 2. Worst-case block bound, the third-weighted dimension. The metering prototype measured the storage and
    compute cost dials. Confirm that VM execution plus GroveDB writes plus proof generation stays inside
    the roughly 0.5-second under-load block cadence measured in Phase 0, under adversarial load and not
@@ -188,4 +200,6 @@ assumption whose failure would kill adoption. It should go first, and because th
 architecture-bearing, the natural way to answer it is the clean-room design round the
 project uses for such decisions, not another extension of the spike. The bindings work is well-defined
 and can proceed in parallel once determinism clears, since its shape is already demonstrated and its
-remaining pieces are node integration against known Dash primitives.
+remaining pieces are node integration against known Dash primitives. CORRECTED 2026-12-17. That
+understates what remains. Native writes also need an authority model, and the storage experiments left
+range-scan work bounds and commit-cost accounting open (see `docs/DASHVM_CROSSWALK.md`).

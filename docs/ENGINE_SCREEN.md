@@ -52,7 +52,7 @@ platform.
 
 | Engine | F1 point-provable | F2 host extension | F3 owns determinism | F4 coexistence | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| CosmWasm | Yes, demonstrated | Yes, custom message and query types plus a backend interface, demonstrated | Partly, see gate 1 | Good, host functions reach native state | Clears, examined in depth |
+| CosmWasm | Yes, demonstrated | Yes, custom message and query types plus a backend interface, demonstrated | Partly, see gate 1 | Good, host functions reach native state (CORRECTED 2026-12-17, shown only for seeded test state) | Clears, examined in depth |
 | MoveVM | **Yes, now.** Address plus type-tag resolution is point-provable | Yes, native functions registered by the host | Yes, and stronger than CosmWasm's on floats and metering | Uncertain, adopting a framework brings its own state model | **Clears. Reopened by this re-run** |
 | EVM | **Yes, now.** Contract address plus slot is point-provable | Yes, precompiles, though a crude mechanism | Yes, no floats, mature gas model | Poor, wraps every native feature and the account model conflicts | **Reopened, then fails on F4 rather than F1** |
 | Strict integer-only interpreted Wasm | Yes, host-defined | Yes, host-defined | Partly, the integrator writes it | Good | Reference arm, per the charter |
@@ -63,8 +63,10 @@ platform.
 | zkVMs (RISC Zero, Cairo, Miden) | Not applicable | Not applicable | Dissolves the question | Unknown, likely poor | REMOVED from this screen. Architectural control arm, not an engine row |
 
 Evidence grades are unchanged and matter here. Every CosmWasm row is EXECUTION-PRODUCED or
-REPOSITORY-RESOLVED. Every other row is ASSERTED, meaning reasoned from knowledge of a system not
-checked out and never run against GroveDB. This screen identifies which engines were eligible for
+REPOSITORY-RESOLVED. CORRECTED 2026-12-17. The CosmWasm row's native-state evidence came from seeded
+test balances and a stand-in router, so its coexistence cell is execution-produced for that test state,
+not for Platform's own records. Every other row is ASSERTED, meaning reasoned from knowledge of a system
+not checked out and never run against GroveDB. This screen identifies which engines were eligible for
 further evidence, without ranking them. It does not report measurements.
 
 ## The two reopenings, stated plainly

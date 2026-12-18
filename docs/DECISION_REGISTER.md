@@ -56,7 +56,7 @@ attached.
 | D-17 | Gates are re-run per major engine line by default; carry-forward requires written justification | ACCEPTED (owner, 2026-08-30) | Gate 1's findings were tied to an exact dependency graph and feature matrix | None foreseen |
 | D-18 | Runtime version is selected by activated protocol version. Several may exist in a binary, exactly one executes at a height | ACCEPTED (owner, 2026-08-30) | Two runtimes at one height is a fork by construction | None foreseen. Sub-question open on contract pinning versus re-validation at upgrade |
 | D-19 | An expired line keeps its feasibility evidence, loses its version-bound gate results, and may not be called an integration target | ACCEPTED (owner, 2026-08-30) | For each listed dependency, tools/check_dependency_support.py compares the version with the host lockfile, and below the recorded runway it requires the front-page disclosure sentence and checks the gate summary states. Reviewers check the dates and any other integration claim | None foreseen |
-| D-20 | 3.0.x is a RESEARCH target, not an integration target | ACCEPTED (owner, 2026-08-30) | Follows from D-16. Roughly four months of runway against a 180-day policy | 3.1.x stabilizing with adequate runway |
+| D-20 | 3.0.x is a RESEARCH target, not an integration target | ACCEPTED (owner, 2026-08-30) | Follows from D-16. As of 2026-08-30, roughly four months of runway against a 180-day policy | 3.1.x stabilizing with adequate runway |
 
 ## Superseded
 

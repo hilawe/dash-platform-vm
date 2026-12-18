@@ -16,6 +16,9 @@ Platform actually does rather than what four designs assumed it does.
 
 ## NEXT STEP, awaiting an owner decision (2026-08-30)
 
+CORRECTED 2026-12-17. This decision is no longer pending. D-38 shelved the direction study in favor of
+the core team's DashVM plan (see `docs/DASHVM_CROSSWALK.md`).
+
 CORRECTED 2026-08-30. This block previously opened by saying everything capable of invalidating the
 candidate set had been checked. That was false, and the omission was the largest one available. H4, the
 hypothesis that general programmability is wanted at all rather than a small set of native modules, is
@@ -36,7 +39,8 @@ blocked on analysis.
       the requirements register already names it the largest unexamined assumption. It also feeds H1 and
       H2, which the metering numbers depend on, and P3, since which terminal actions may be split
       depends on what applications actually do. Cheap relative to the spike, and it can change what the
-      spike is for.
+      spike is for. CORRECTED 2026-12-17. Not current. D-38 shelved this direction study in favor of the
+      core team's DashVM plan, so this option is not pending (see `docs/DASHVM_CROSSWALK.md`).
 
 - [ ] **OPTION A2, the PolkaVM spike. SPECIFIED 2026-09-10, not built.**
       `docs/POLKAVM_SPIKE_SPEC.md`. Raised because the platform lead asked about PolkaVM and NEAR as
@@ -58,19 +62,19 @@ blocked on analysis.
       program reaching native Dash state through a host function under the P10 authority model. Its
       cross-block item is also written as a SKETCH, and gate 4 requires execution-produced evidence
       spanning two blocks, so a sketch cannot close it and should not be described as if it could.
-      Original scope follows. Both surviving candidates clear the screen, Move has
-      the stronger determinism story, and the ONLY difference is that one has
-      execution-produced evidence and the other has none. The charter records that this is not a
-      ranking, and until something is run against Move that remains untested. Four items, already
-      specified in
-      docs/EXECUTION_ENGINE_VM_COMPARISON.md: a Move resource resolver over a GroveDB subtree with a
-      resource written by a real compiled module and proven against the live root; an ordered-query
-      demonstration or a recorded finding that there is none; a gas-meter binding deriving Move gas from
-      GroveDB's measured OperationCost so both engines are priced on the same evidence; and a
-      cross-block request-and-resolve sketch for a masternode threshold signature. Items 1 and 3 are the
-      ones that move the comparison. COST: this is the largest single piece of work outstanding. New
-      toolchain, new crates, a resolver written from scratch, and a slow first cold build on this
-      machine, where RocksDB alone took 105 minutes.
+      CORRECTED 2026-12-17. Not current. D-38 shelved this direction study in favor of the core team's
+      DashVM plan, so this option is not pending (see `docs/DASHVM_CROSSWALK.md`). Original scope
+      follows. Both surviving candidates clear the screen, Move has the stronger determinism story, and
+      the ONLY difference is that one has execution-produced evidence and the other has none. The
+      charter records that this is not a ranking, and until something is run against Move that remains
+      untested. Four items, already specified in docs/EXECUTION_ENGINE_VM_COMPARISON.md: a Move resource
+      resolver over a GroveDB subtree with a resource written by a real compiled module and proven
+      against the live root; an ordered-query demonstration or a recorded finding that there is none; a
+      gas-meter binding deriving Move gas from GroveDB's measured OperationCost so both engines are
+      priced on the same evidence; and a cross-block request-and-resolve sketch for a masternode
+      threshold signature. Items 1 and 3 are the ones that move the comparison. COST: this is the
+      largest single piece of work outstanding. New toolchain, new crates, a resolver written from
+      scratch, and a slow first cold build on this machine, where RocksDB alone took 105 minutes.
 
 - [ ] **OPTION B, decide P2, the float policy.** One answer closes a proposed decision. Every
   determinism
@@ -575,15 +579,19 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       clean-room designs rejected the EVM as the foundation, because its account-and-storage model
       would break Platform's uniform provability under GroveDB or force wrappers around every native
       feature), but the chosen WebAssembly-plus-host-functions design can act as a SUBSTRATE that
-      hosts an EVM interpreter as an ordinary deployed program later. Cover the reachable route
+      hosts an EVM interpreter as an ordinary deployed program later. CORRECTED 2026-12-17. The five
+      designs agreed on rejecting the EVM as the base but not on one reason. Their stated reasons, kept
+      in the private design record, include storage and proof structure, the account model, gas rules,
+      authorization and upgrade burden. CORRECTED 2026-12-17. The 2026-08-30 re-run withdrew this
+      storage objection to the EVM (see `docs/ENGINE_SCREEN.md`). Cover the reachable route
       (EVM-as-guest interpreter, metered by the same credit unit, secp256k1 already native for
-      ecrecover, determinism already satisfied), what does NOT come for free (Ethereum-style MPT
-      state proofs, Keccak and gas-schedule cost, JSON-RPC and wallet tooling as a gateway shim), the
-      one interaction with the terminal-work meter (a disposition class for EVM-contract storage),
-      and the lighter cousin (compile Solidity to Wasm, which is language familiarity, not bytecode
-      compatibility). Recommend treating it as its own clean-room design question with a thin
-      end-to-end slice first, not a bolt-on. NOTE: this is an authored positioning explanation, not a
-      certified finding, and it does not touch DESIGN.md.
+      ecrecover, determinism already satisfied), what does NOT come for free (Ethereum-style MPT state
+      proofs, Keccak and gas-schedule cost, JSON-RPC and wallet tooling as a gateway shim), the one
+      interaction with the terminal-work meter (a disposition class for EVM-contract storage), and the
+      lighter cousin (compile Solidity to Wasm, which is language familiarity, not bytecode
+      compatibility). Recommend treating it as its own clean-room design question with a thin end-to-end
+      slice first, not a bolt-on. NOTE: this is an authored positioning explanation, not a certified
+      finding, and it does not touch DESIGN.md.
 -  [x] DONE 2026-08-11 (Part 8, plus Part 7 on the prototype and a refreshed header). Add the same EVM
   substrate explanation to docs/PLAIN_EXPLAINER.md (which should also get a
       general refresh: it currently ends at the review close and the metering-prototype Phase A and
@@ -600,21 +608,21 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       is not CosmWasm versus the design but whether to ADOPT a hardened engine and its ecosystem instead
       of building a bespoke runtime. The gating question, to answer FIRST, is whether CosmWasm's generic
       key-value storage interface can be backed by GroveDB with light-client provability preserved (more
-      tractable than the EVM's rigid fixed-slot model, and unlike the EVM case, answerable). Other items
-      to check: replacing Cosmos SDK module bindings (bank, staking, IBC) with Dash-native host
-      functions (tokens, identities, groups, credit unit); reconciling CosmWasm gas with the credit fee
-      unit; the terminal-work/storage-lease meter still applies whichever runtime is chosen; and confirm
-      that the Rust core engine (cosmwasm-vm, with the Go wasmvm wrapping it) can be integrated directly
-      into the Rust Drive node. Recommend running it as its own adopt-vs-build comparison, gated on the
+      tractable than the EVM's rigid fixed-slot model, and unlike the EVM case, answerable). CORRECTED
+      2026-12-17. The 2026-08-30 re-run withdrew the storage objection to the EVM, since a light client
+      can verify a known slot by contract address and slot number, and kept only the objection about
+      coexistence with native Platform features (see `docs/ENGINE_SCREEN.md`). Other items to check:
+      replacing Cosmos SDK module bindings (bank, staking, IBC) with Dash-native host functions (tokens,
+      identities, groups, credit unit); reconciling CosmWasm gas with the credit fee unit; the
+      terminal-work/storage-lease meter still applies whichever runtime is chosen; and confirm that the
+      Rust core engine (cosmwasm-vm, with the Go wasmvm wrapping it) can be integrated directly into the
+      Rust Drive node. Recommend running it as its own adopt-vs-build comparison, gated on the
       GroveDB-backing question, with Cosmos-experienced contributors. Recorded in
-      docs/COMMUNITY_BRIEF.md
-      as a named option. Authored evaluation direction, not a certified finding; does not touch
-      DESIGN.md.
-      UPDATE 2026-08-11: the gating storage question now has an interface-level answer,
-      docs/COSMWASM_STORAGE_ASSESSMENT.md (FAVORABLE). Every CosmWasm storage primitive maps to a
-      GroveDB
-      counterpart verified in source (get/set/remove, ordered range via QueryItem, streaming
-      RawIterator,
+      docs/COMMUNITY_BRIEF.md as a named option. Authored evaluation direction, not a certified finding;
+      does not touch DESIGN.md. UPDATE 2026-08-11: the gating storage question now has an
+      interface-level answer, docs/COSMWASM_STORAGE_ASSESSMENT.md (FAVORABLE). Every CosmWasm storage
+      primitive maps to a GroveDB counterpart verified in source (get/set/remove, ordered range via
+      QueryItem, streaming RawIterator,
       byte-lexicographic keys, per-contract subtrees, transactions), and GroveDB's native prove_query
       preserves provability. Interface-level only (GroveDB side repository-resolved against 9b98a356,
       CosmWasm side asserted from knowledge), so the next step is the thin end-to-end slice that note
@@ -635,55 +643,62 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
       cost-to-gas adapter deriving CosmWasm gas from GroveDB's measured OperationCost (set=175,400 gas
       from 151 added + 333 loaded bytes + 15 hash + 8 seeks; get=65,400), and scan/next iterator-id
       management (two concurrent iterators interleaved correctly; unknown id returns
-      IteratorDoesNotExist).
-      Provability and determinism carry over. This settles the host trait, the gas adapter, and iterator
-      lifecycle. Output metering-prototype/results/cosmwasm_host_output.txt; own docker target volume
-      cosmwasm_host_target (builds wasmer, several minutes). Still open on the CosmWasm track: running a
-      compiled Wasm contract through wasmer end to end, and the Dash-native module bindings
-      (bank/staking/
-      IBC replaced by host functions to Dash tokens/identities/groups). Neither is a storage question.
-      DONE 2026-08-11 (end to end): metering-prototype/cosmwasm-host/src/bin/e2e.rs instantiates and
-      queries a REAL compiled contract (hackatom, from cosmwasm-vm test data, Apache-2.0) through the
-      real
+      IteratorDoesNotExist). CORRECTED 2026-12-17. These figures come from an earlier version of the
+      host. The archived output, `metering-prototype/results/cosmwasm_host_output.txt`, records 65,300
+      gas for the read and 700 for the write, and the cost model changed again after that run, so
+      neither pair describes the current source. By the current formula, not a run, a read of a
+      committed key costs 500 gas for the overlay lookup plus its measured GroveDB cost, and the first
+      write in that demo costs 1,200, which is 500 for the lookup and 100 for each of its seven bytes,
+      with its measured GroveDB cost charged later when the overlay is committed. Provability and
+      determinism carry over. This settles the host trait, the gas adapter, and iterator lifecycle.
+      CORRECTED 2026-12-17. The host backend demo compares root hashes across runs and verifies no
+      proof. The end-to-end, write, EVM guest and storage spike demos verify proofs. Output
+      metering-prototype/results/cosmwasm_host_output.txt; own docker target volume cosmwasm_host_target
+      (builds wasmer, several minutes). Still open on the CosmWasm track: running a compiled Wasm
+      contract through wasmer end to end, and the Dash-native module bindings (bank/staking/ IBC
+      replaced by host functions to Dash tokens/identities/groups). Neither is a storage question. DONE
+      2026-08-11 (end to end): metering-prototype/cosmwasm-host/src/bin/e2e.rs instantiates and queries
+      a REAL compiled contract (hackatom, from cosmwasm-vm test data, Apache-2.0) through the real
       cosmwasm-vm (wasmer, singlepass) over a GroveDB-backed host store (owns Arc<GroveDb>, direct
-      writes,
-      since the VM needs S: Storage + 'static), and proves the contract's stored state with prove_query
-      against the live root. Query returned the stored verifier; one proven state entry. Output
-      metering-prototype/results/cosmwasm_e2e_output.txt; contract binary at
-      metering-prototype/cosmwasm-host/testdata/hackatom.wasm (provenance in testdata/README.md). The
-      CosmWasm STORAGE PATH is now shown end to end at every layer. ONLY REMAINING on the CosmWasm
-      track,
-      and not a storage question: the Dash-native module bindings (bank/staking/IBC to host functions to
-      Dash tokens/identities/groups), the substance of the adopt-vs-build decision.
-      STARTED 2026-08-11 (module bindings): docs/COSMWASM_MODULE_BINDINGS.md maps the four interaction
-      surfaces (storage done; querier reads; api; outbound messages) and the Dash-native mapping (bank
-      to
-      Dash tokens, wasm to inter-program calls, staking unmapped, IBC out of scope, and custom
-      DashMsg/DashQuery for identities/groups/token mint-burn). The READ half is EXECUTION-PRODUCED:
-      metering-prototype/cosmwasm-host/src/bin/querier.rs implements the real cosmwasm_vm::Querier trait
-      over Dash token state in GroveDB, answering a bank balance query (Dash token as denom; alice=1000,
-      bob=500, absent=0) and a custom DashQuery::TokenSupply (1500), each with gas from the real GroveDB
-      read cost, deterministic. Output metering-prototype/results/cosmwasm_querier_output.txt.
-      WRITE PATH DEMONSTRATED 2026-08-11 (src/bin/write.rs, fourth bin): hackatom release queries its
-      own
-      balance via the Querier and emits a BankMsg::Send; a STAND-IN router applies the transfer to
-      GroveDB
-      bank balances (contract 1000->0, beneficiary 0->1000) and the result is proven. So both read and
-      write halves run over GroveDB with a real contract. Output cosmwasm_write_output.txt. STILL
-      NOT-BUILT (node integration and catalog scope, not storage/soundness/feasibility): the PRODUCTION
-      node message router in place of the stand-in, a real BackendApi (Dash identity ids as addresses,
-      Dash secp256k1), and the concrete DashMsg/DashQuery catalogs. These are the real content of the
-      adopt-vs-build decision.
+      writes, since the VM needs S: Storage + 'static), and proves the contract's stored state with
+      prove_query against the live root. CORRECTED 2026-12-17. The current end-to-end demo writes to an
+      overlay and commits it to GroveDB only after both calls succeed. Query returned the stored
+      verifier; one proven state entry. Output metering-prototype/results/cosmwasm_e2e_output.txt;
+      contract binary at metering-prototype/cosmwasm-host/testdata/hackatom.wasm (provenance in
+      testdata/README.md). The CosmWasm STORAGE PATH is now shown end to end at every layer. ONLY
+      REMAINING on the CosmWasm track, and not a storage question: the Dash-native module bindings
+      (bank/staking/IBC to host functions to Dash tokens/identities/groups), the substance of the
+      adopt-vs-build decision. STARTED 2026-08-11 (module bindings): docs/COSMWASM_MODULE_BINDINGS.md
+      maps the four interaction surfaces (storage done; querier reads; api; outbound messages) and the
+      Dash-native mapping (bank to Dash tokens, wasm to inter-program calls, staking unmapped, IBC out
+      of scope, and custom DashMsg/DashQuery for identities/groups/token mint-burn). The READ half is
+      EXECUTION-PRODUCED: metering-prototype/cosmwasm-host/src/bin/querier.rs implements the real
+      cosmwasm_vm::Querier trait over Dash token state in GroveDB, answering a bank balance query (Dash
+      token as denom; alice=1000, bob=500, absent=0) and a custom DashQuery::TokenSupply (1500), each
+      with gas from the real GroveDB read cost, deterministic. Output
+      metering-prototype/results/cosmwasm_querier_output.txt. WRITE PATH DEMONSTRATED 2026-08-11
+      (src/bin/write.rs, fourth bin): hackatom release queries its own balance via the Querier and emits
+      a BankMsg::Send; a STAND-IN router applies the transfer to GroveDB bank balances (contract
+      1000->0, beneficiary 0->1000) and the result is proven. So both read and write halves run over
+      GroveDB with a real contract. Output cosmwasm_write_output.txt. STILL NOT-BUILT (node integration
+      and catalog scope, not storage/soundness/feasibility): the PRODUCTION node message router in place
+      of the stand-in, a real BackendApi (Dash identity ids as addresses, Dash secp256k1), and the
+      concrete DashMsg/DashQuery catalogs. These are the real content of the adopt-vs-build decision.
       SYNTHESIS 2026-08-12 (docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md): the adopt-vs-build decision is now
       written and RECOMMENDS ADOPTING CosmWasm backed by GroveDB, treating EVM compatibility as a later
-      guest-shape layer. The storage and module-binding path is demonstrated at every layer, and the
-      metering prototype and spikes were themselves put through an extended adversarial review that
-      closed with the spikes' scope boundary written down (metering-prototype/SCOPE_AND_LIMITATIONS.md).
-      Five conditions must be VERIFIED before committing, each mapped to a high-weight evaluation
-      dimension and each a place where a wrong call presents as a consensus fork or a lost platform
-      property. Determinism goes first because its failure kills adoption. The bindings work above can
-      proceed in parallel once determinism clears, since its shape is demonstrated and its remainder is
-      node integration against known Dash primitives.
+      guest-shape layer. CORRECTED 2026-12-17. D-01 withdrew that recommendation. CosmWasm is the engine
+      examined in depth, which is not a ranking. The storage and module-binding path is demonstrated at
+      every layer, and the metering prototype and spikes were themselves put through an extended
+      adversarial review that closed with the spikes' scope boundary written down
+      (metering-prototype/SCOPE_AND_LIMITATIONS.md). Five conditions must be VERIFIED before committing,
+      each mapped to a high-weight evaluation dimension and each a place where a wrong call presents as
+      a consensus fork or a lost platform property. Determinism goes first because its failure kills
+      adoption. The bindings work above can proceed in parallel once determinism clears, since its shape
+      is demonstrated and its remainder is node integration against known Dash primitives. CORRECTED
+      2026-12-17. Throughout this item, the remaining CosmWasm work was more than wiring and catalogs.
+      Native writes also need an authority model, the storage experiments left range-scan work bounds
+      and commit-cost accounting open (see `docs/DASHVM_CROSSWALK.md`), and the querier and write demos
+      used seeded test balances and a stand-in router, not Platform's own token records.
 
 - [ ] P1 DEFECT, SCHEDULABILITY. A terminal-work item larger than the per-block drain rate R is never
       drained and blocks every item behind it, because the queue drains only a complete front item and
@@ -731,20 +746,20 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
 - [ ] P1 DEPENDENCY SUPPORT, VERIFIED 2026-08-30. cosmwasm-vm 1.5.x reached end of security support on
       2025-04-30, confirmed against the upstream support schedule. The published windows are 2.2.x until
       2026-05-31, 2.3.x until 2026-09-30, and 3.0.x until 2026-12-31, latest stable 3.0.9. Read against
-      today, 2.2.x has ALREADY expired and 2.3.x expires within a month. So 3.0.x is the current stable
-      port target, but it is a BRIDGE rather than a destination, with support to 2026-12-31, roughly
-      four months. 3.1.x is release-candidate only and marked unsuitable for production. Expect a
-      further port once 3.1.x stabilizes, and structure the harness so repeating the port is cheap.
-      DECIDE FIRST, as policy rather than per-port improvisation: how much support runway a candidate
-      must have when integration begins, whether the gates must be repeated for every major line, how
-      quickly Dash must upgrade after an upstream release, whether two runtime versions may coexist
-      during activation, and what happens if the evaluated line expires before the evaluation closes.
-      The storage and provability results remain valid feasibility evidence, since they turn on the
-      shape of the storage interface rather than a patch version, but they cannot carry a current
-      adoption recommendation. Select a supported line and record why, port the storage, querier, write
-      and EVM-guest spikes without weakening their assertions, repeat the source-resolved determinism
-      reading against the new lockfile, and add a dependency-support policy so an expired runtime cannot
-      silently remain the adoption basis.
+      today (2026-08-30), 2.2.x has ALREADY expired and 2.3.x expires within a month. So 3.0.x is the
+      current stable port target, but it is a BRIDGE rather than a destination, with support to
+      2026-12-31, roughly four months. 3.1.x is release-candidate only and marked unsuitable for
+      production. Expect a further port once 3.1.x stabilizes, and structure the harness so repeating
+      the port is cheap. DECIDE FIRST, as policy rather than per-port improvisation: how much support
+      runway a candidate must have when integration begins, whether the gates must be repeated for every
+      major line, how quickly Dash must upgrade after an upstream release, whether two runtime versions
+      may coexist during activation, and what happens if the evaluated line expires before the
+      evaluation closes. The storage and provability results remain valid feasibility evidence, since
+      they turn on the shape of the storage interface rather than a patch version, but they cannot carry
+      a current adoption recommendation. Select a supported line and record why, port the storage,
+      querier, write and EVM-guest spikes without weakening their assertions, repeat the source-resolved
+      determinism reading against the new lockfile, and add a dependency-support policy so an expired
+      runtime cannot silently remain the adoption basis.
 
 - [ ] P2, CI DOES NOT RUN THE EVIDENCE. Most spike binaries assert in main and CI only compiles them, so
       the assertions never execute in continuous integration. Promote every claim-bearing binary into a
@@ -768,16 +783,16 @@ Added after round 4, each one a quantity a v5 rule is denominated in:
         DONE so far, at REPOSITORY-RESOLVED grade by reading cosmwasm-vm 1.5.11, wasmer 4.2.2 and
         singlepass 4.2.2. SIMD, threads, bulk memory, reference types and exception handling are each
         rejected at two layers. Metering is a compiler middleware and the compiler is selected by cargo
-        feature rather than fixed, not configurable.
-        CORRECTED a claim this repository had published. Floating point is NOT rejected. The Gatekeeper
-        middleware ships allow_floats: true by default and the crate tests that a float-bearing contract
-        compiles, so determinism for floats rests on singlepass canonicalizing NaN payloads rather than
-        on the operation being absent. Two documents were fixed. Also noted, cosmwasm-vm's
-        deterministic_only validator flag appears inert, because the wasmparser check behind it is
-        compiled out unless a cargo feature wasmer does not select is enabled.
-        ROUND RUN 2026-08-27, three independent sources returned, all three reaching the float,
-        inert-flag and compiler-selection findings independently. Results folded into
-        docs/GATE1_DETERMINISM.md.
+        feature rather than fixed, not configurable. CORRECTED 2026-12-17. Put more plainly, the
+        compiler is chosen by Cargo feature when the binary is built, and not at run time. CORRECTED a
+        claim this repository had published. Floating point is NOT rejected. The Gatekeeper middleware
+        ships allow_floats: true by default and the crate tests that a float-bearing contract compiles,
+        so determinism for floats rests on singlepass canonicalizing NaN payloads rather than on the
+        operation being absent. Two documents were fixed. Also noted, cosmwasm-vm's deterministic_only
+        validator flag appears inert, because the wasmparser check behind it is compiled out unless a
+        cargo feature wasmer does not select is enabled. ROUND RUN 2026-08-27, three independent sources
+        returned, all three reaching the float, inert-flag and compiler-selection findings
+        independently. Results folded into docs/GATE1_DETERMINISM.md.
         REMAINING. Gate 1 must be RERUN after the port to a supported line, since its findings are tied
         to the 1.5.11 dependency graph specifically. Decide whether Dash should reject float-bearing
         program code at deployment regardless of what the VM permits, which every source that addressed

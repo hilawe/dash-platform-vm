@@ -511,7 +511,10 @@ more like dropping in a proven engine that already fits the chassis, if it reall
 
 The catch is the same one that ruled out Ethereum. A runner is usable here only if a program's data can
 live in Platform's authenticated store and stay provable to light clients (the tamper-evident receipts
-from Part 1). The gating question was whether CosmWasm fails that test the way Ethereum does.
+from Part 1). The gating question was whether CosmWasm fails that test the way Ethereum does. CORRECTED
+2026-12-17. The 2026-08-30 re-run withdrew the storage objection to the EVM, since a light client can
+verify a known slot by contract address and slot number, and kept only the objection about coexistence
+with native Platform features (see `docs/ENGINE_SCREEN.md`).
 
 It does not, and the reason is structural rather than lucky. CosmWasm was designed from the start to sit
 on an authenticated, ordered filing system with the very shape Platform's store already has (ordered
@@ -526,7 +529,8 @@ To move this from argument to evidence, I built small running spikes, and they w
 - A real, already-existing compiled program ran start to finish through the actual CosmWasm engine over
   that store, and the data it wrote was provable.
 - The program reached Platform's own tokens through the engine, reading a balance and applying a
-  transfer to real balances in the store, with the outcome proven.
+  transfer to real balances in the store, with the outcome proven. CORRECTED 2026-12-17. These were
+  seeded test balances moved by a stand-in router, not Platform's own token records or token rules.
 - Its running cost was priced by the store's own measured cost rather than a flat guess, which is if
   anything an improvement over how the blockchains that use CosmWasm price it.
 
@@ -546,12 +550,14 @@ storage scan that does unbounded work before it is charged for it, and a cleanup
 large to ever be processed and then blocks everything queued behind it. The evidence also sits on a
 software line whose security support ended in April 2025. A second engine, MoveVM, has since cleared the
 same screen and has no evidence against it either way. None of the five conditions has been met and two
-have failed outright. CORRECTED 2026-08-30. This previously said building a bespoke runner would be
-justified only if some need proved unmeetable within CosmWasm. That put the burden of proof on every
-alternative and let the leader win by default. CosmWasm has been examined far more than any alternative,
-and that is the whole of the difference. Which engine is best, and
-whether to adopt one at all rather than build, are both unresolved, and the second engine that clears
-the same screen has had no work done against it in either direction.
+have failed outright. CORRECTED 2026-12-17. Under the written G1 fail rule three had failed, not two.
+CORRECTED 2026-08-30. This previously said building a bespoke runner would be justified only if some
+need proved unmeetable within CosmWasm. That put the burden of proof on every alternative and let the
+leader win by default. CosmWasm has been examined far more than any alternative, and that is the whole
+of the difference. Which engine is best, and whether to adopt one at all rather than build, are both
+unresolved, and the second engine that clears the same screen has had no work done against it in either
+direction. CORRECTED 2026-12-17. The core team's DashVM plan has since selected Wasmtime with Cranelift,
+and D-38 shelved this study's engine question.
 
 What this is NOT, stated plainly. The spikes are small demonstrations, not a finished integration, and
 connecting CosmWasm to the production node and binding every Dash-native feature is real work. Before
@@ -585,7 +591,12 @@ throughout. Every one of the independent designs rejected building on the EVM di
 reason, which is that doing so would break the light-client provability that makes Platform special (the
 tamper-evident
 receipts from Part 1), or it would force an awkward wrapper around every native feature Platform already
-has. On this the designs agreed completely.
+has. On this the designs agreed completely. CORRECTED 2026-12-17. The five designs agreed on rejecting
+the EVM as the base but not on one reason. Their stated reasons, kept in the private design record,
+include storage and proof structure, the account model, gas rules, authorization and upgrade burden.
+CORRECTED 2026-12-17. The 2026-08-30 re-run withdrew the storage objection to the EVM, since a light
+client can verify a known slot by contract address and slot number, and kept only the objection about
+coexistence with native Platform features (see `docs/ENGINE_SCREEN.md`).
 
 That is not the end of the story, though, because rejecting the EVM as the FOUNDATION is different from
 ruling out Ethereum compatibility as a later, optional LAYER. This is where the word SUBSTRATE comes in.
@@ -603,7 +614,9 @@ kind of exact, integer-only computation Platform requires, so they fit the deter
 change. Dash already uses the same signature mathematics Ethereum does, so the one piece every Ethereum
 program leans on is native. And because the Ethereum interpreter would be just another program, adding
 it
-would not touch the network's core agreement rules at all.
+would not touch the network's core agreement rules at all. CORRECTED 2026-12-17. This was reasoned, not
+tested. At DashVM's provisional limits the heaviest precompile calls exceed one call, and serving them
+with native host functions, one option D-39 names, would add consensus-visible host functions.
 
 This is no longer only an argument. I built a small running spike of exactly this shape. A minimal
 Ethereum interpreter was written as an ordinary program on the runner from Part 8 (a CosmWasm program),
@@ -633,7 +646,10 @@ should be treated as its own separate design project if it is ever pursued. The 
 this part used to name as the prerequisite has now been built (the spike above), so the feasibility of
 the guest shape is settled, and what remains is the hard parts, a full Ethereum engine and the
 translation layer for Ethereum's wallets and tools. Those should be proven out in that separate project
-rather than bolted onto the base design as an afterthought.
+rather than bolted onto the base design as an afterthought. CORRECTED 2026-12-17. What was settled is
+narrower. A minimal interpreter (pushes, ADD, POP, SLOAD, SSTORE and STOP) ran as a CosmWasm guest, and
+a proof verified the value it stored. Full Ethereum compatibility was not tested, and the same shape
+inside DashVM is proposed in D-39, not demonstrated.
 
 ## Glossary
 
@@ -647,7 +663,8 @@ rather than bolted onto the base design as an afterthought.
   family of blockchains. This project's spikes demonstrate it running over Platform's authenticated
   store with provability preserved. CORRECTED 2026-08-30, this previously said that is why the project
   recommends adopting it. It is the engine the study examined in depth, which is not a ranking, and in
-  the study two gates failed and three were inconclusive.
+  the study two gates failed and three were inconclusive. CORRECTED 2026-12-17. Under the written G1
+  fail rule it was three and two.
 - Cryptographic proof: evidence that relies on hard mathematics rather than on trusting the sender.
 - Custody position: assets a program holds on someone's behalf.
 - Data contract / document: the platform's names for a database schema and a database row.

@@ -330,7 +330,7 @@ impl OverlayGroveStorage {
                     }
                 }
             }
-            // Stop the moment the budget is exhausted, before doing more density-dependent work.
+            // Stop once the charge exceeds the budget, before doing more density-dependent work.
             if durable_gas > budget {
                 return Err((
                     format!("durable write cost exceeds budget {budget} (consumed {durable_gas} so far)"),
@@ -347,10 +347,11 @@ impl OverlayGroveStorage {
     /// GroveDB gas of the durable inserts/deletes plus the transaction commit.
     ///
     /// This MEASURES and returns the durable cost; it does NOT itself enforce a budget. Use
-    /// `commit_within_budget` to reject a commit whose durable cost exceeds a remaining gas budget
-    /// (rolling it back before it becomes durable). Skipping `commit` does NOT by itself roll back:
-    /// the overlay stays PENDING until `discard`, a drop of the storage, or a later successful
-    /// `commit`. A failed call must therefore `discard` (or drop the storage) to roll back.
+    /// `commit_within_budget` to reject a commit whose staged insert and delete cost exceeds a
+    /// remaining gas budget (rolling it back before it becomes durable). The commit charge itself is
+    /// added after the commit and is not compared with the budget. Skipping `commit` does NOT by
+    /// itself roll back: the overlay stays PENDING until `discard`, a drop of the storage, or a later
+    /// successful `commit`. A failed call must therefore `discard` (or drop the storage) to roll back.
     pub fn commit(&mut self) -> Result<u64, String> {
         // A commit is a call boundary: drop any iterators opened during the call so an abandoned scan
         // cannot leave a range snapshot resident across calls (cleared up front so every exit path,
@@ -368,8 +369,8 @@ impl OverlayGroveStorage {
     }
 
     /// Commit ONLY if the durable insert/delete cost fits `budget`, ENFORCING the gas rather than just
-    /// measuring it. The overlay is flushed into an uncommitted transaction that STOPS the moment the
-    /// budget is exhausted (so a tiny budget cannot force the whole density-dependent flush); on
+    /// measuring it. The overlay is flushed into an uncommitted transaction that STOPS once the charge
+    /// exceeds the budget (so a tiny budget cannot force the whole density-dependent flush); on
     /// exhaustion the transaction is dropped (rolled back) and the overlay discarded, and an error
     /// carrying the CONSUMED gas is returned, so an unaffordable set of writes never becomes durable
     /// and the caller can still debit the partial work. Otherwise the transaction is committed and the
@@ -668,7 +669,7 @@ pub mod bank {
         }
 
         // 4. Stage the resulting balances into the transaction, accumulating the REAL write cost and
-        //    stopping the moment the budget is exhausted (bounded work), then commit.
+        //    stopping once the charge exceeds the budget (bounded work), then commit.
         for (addr, bal) in &new_balances {
             let cc = db.insert(
                 [BANK].as_ref(),

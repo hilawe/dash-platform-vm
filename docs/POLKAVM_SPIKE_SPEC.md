@@ -184,7 +184,9 @@ Two things are worth weighing before this runs.
 The direction decision is paused pending Freeze One, and comparing concrete engines is DD1 work that
 the method says follows a DD0 result warranting design research. Running this spike now is
 evidence-gathering rather than deciding, so it does not breach the two-freeze discipline, but it does
-consume effort that the outstanding Freeze One materials also need.
+consume effort that the outstanding Freeze One materials also need. CORRECTED 2026-12-17. The direction
+decision is no longer paused. D-38 shelved Direction Decision 0 and its Freeze One materials in favor of
+the core team's DashVM plan.
 
 Against that, the charter's whole position is that the incumbent stands out only because it is the only
 candidate examined in depth. Producing execution-produced evidence on a second engine is the one thing

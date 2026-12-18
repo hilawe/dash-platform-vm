@@ -36,13 +36,17 @@ CosmWasm contracts read and write through a small storage interface. If that int
 GroveDB with proofs intact, then adopting CosmWasm keeps the property that ruled out the Ethereum
 Virtual
 Machine (EVM), which is that program state stays in the authenticated store and light clients can prove
-it. If it cannot, adoption is off the table for the same reason the EVM was.
+it. If it cannot, adoption is off the table for the same reason the EVM was. CORRECTED 2026-12-17. The
+2026-08-30 re-run withdrew the storage objection to the EVM, since a light client can verify a known
+slot by contract address and slot number, and kept only the objection about coexistence with native
+Platform features (see `docs/ENGINE_SCREEN.md`).
 
 The interface-level verdict is favorable. Every primitive CosmWasm's storage contract requires has a
 direct GroveDB counterpart, verified in the GroveDB source, and Platform's native proofs cover the
 result
 without a translation layer. This does not prove a working integration, which needs a spike, but it
-removes the objection that sank the EVM.
+removes the objection that sank the EVM. CORRECTED 2026-12-17. The 2026-08-30 re-run withdrew this
+storage objection to the EVM (see `docs/ENGINE_SCREEN.md`).
 
 ## Why the fit is structural, not coincidental
 
@@ -75,12 +79,12 @@ The GroveDB counterpart is on the right (REPOSITORY-RESOLVED, cited).
 
 ## The provability outcome
 
-The property the EVM could not keep, GroveDB keeps by default. A contract's state, stored as GroveDB
-items under the contract's subtree, is provable with `prove_query` in Platform's native proof format, so
-light clients that already verify Platform proofs verify contract state with no new proof system.
-Backing
-CosmWasm with GroveDB does not merely survive the provability constraint. It satisfies it in Platform's
-own format.
+The property the EVM could not keep, GroveDB keeps by default. CORRECTED 2026-12-17. The 2026-08-30
+re-run withdrew this storage objection to the EVM (see `docs/ENGINE_SCREEN.md`). A contract's state,
+stored as GroveDB items under the contract's subtree, is provable with `prove_query` in Platform's
+native proof format, so light clients that already verify Platform proofs verify contract state with no
+new proof system. Backing CosmWasm with GroveDB does not merely survive the provability constraint. It
+satisfies it in Platform's own format.
 
 ## What an interface read cannot settle, and needs a spike
 
@@ -88,6 +92,8 @@ Reading interfaces shows the primitives exist and line up. It does not show the 
 items needed an executable check rather than a source read. The spike settled the first three, and the
 host-backend section that follows it settled the fourth (the cosmwasm-vm host trait is now
 compiler-verified against the real crate). They were the content of the recommended thin slice.
+CORRECTED 2026-12-17. The spike settled the first item. The cost adapter, the iterator lifecycle and the
+trait shape were settled by the host-backend section, as the spike's own scope paragraph below says.
 
 - Transactional range iteration reflecting uncommitted writes in correct sorted order. RocksDB
   transactions provide this and GroveDB wraps them, so confidence is high, but it is exactly the
@@ -190,17 +196,26 @@ What it demonstrated, EXECUTION-PRODUCED:
   measured `OperationCost` (seeks, storage bytes, loaded bytes, hash-node calls), not a flat schedule.
   In
   the run, a set consumed 175,400 gas from a measured cost of 151 added bytes, 333 loaded bytes, 15
-  hash-node calls, and 8 seeks; a get consumed 65,400. The absolute scale is a policy calibration for a
-  real deployment; the demonstrated property is that gas tracks the store's real measured cost, which is
-  the open cost-adapter question the assessment flagged, and it answers the note's own observation that
-  this would price storage by real cost rather than a flat schedule.
+  hash-node calls, and 8 seeks; a get consumed 65,400. CORRECTED 2026-12-17. These figures come from an
+  earlier version of the host. The archived output,
+  `metering-prototype/results/cosmwasm_host_output.txt`, records 65,300 gas for the read and 700 for the
+  write, and the cost model changed again after that run, so neither pair describes the current source.
+  By the current formula, not a run, a read of a committed key costs 500 gas for the overlay lookup plus
+  its measured GroveDB cost, and the first write in that demo costs 1,200, which is 500 for the lookup
+  and 100 for each of its seven bytes, with its measured GroveDB cost charged later when the overlay is
+  committed. The absolute scale is a policy calibration for a real deployment; the demonstrated property
+  is that gas tracks the store's real measured cost, which is the open cost-adapter question the
+  assessment flagged, and it answers the note's own observation that this would price storage by real
+  cost rather than a flat schedule.
 -  Iterator-id management. `scan` returns a distinct iterator id and `next` advances it. Two iterators
   (an
   ascending and a descending scan) were opened concurrently and their `next` calls interleaved, each
   advancing independently by id, and a `next` on an unknown id returned `IteratorDoesNotExist` rather
   than a silent empty. This settles the iterator-lifecycle item.
 - Provability and determinism carry over. After commit, the contract state proved and verified against
-  the live root, and the gas figures and the root hash were identical across two runs.
+  the live root, and the gas figures and the root hash were identical across two runs. CORRECTED
+  2026-12-17. The host backend demo compares root hashes across runs and verifies no proof. The
+  end-to-end, write, EVM guest and storage spike demos verify proofs.
 
 What remains open on the CosmWasm track after this step. The storage path is now settled with running
 evidence at both the contract-facing and host layers. Two items remain, and neither is a storage
@@ -210,22 +225,27 @@ on
 GroveDB). Second, the module bindings, replacing the Cosmos SDK modules a contract may call (bank,
 staking, inter-blockchain communication) with host functions to Dash-native tokens, identities, and
 groups. Those are the substance of an adopt-versus-build decision, and the storage foundation under them
-is now demonstrated rather than assumed.
+is now demonstrated rather than assumed. CORRECTED 2026-12-17. That understates what remains. Native
+writes also need an authority model, and the storage experiments left range-scan work bounds and
+commit-cost accounting open (see `docs/DASHVM_CROSSWALK.md`).
 
 ## End to end (2026-08-11): a compiled contract runs on GroveDB and its state is provable
 
 The last storage-adjacent open item, running a compiled Wasm contract through the VM end to end, is now
-done. `metering-prototype/cosmwasm-host/src/bin/e2e.rs` takes a real compiled contract (hackatom, the
-canonical cosmwasm-vm test contract, copied from the cosmwasm-vm 1.5.11 test data, Apache-2.0),
-instantiates it through the real cosmwasm-vm (wasmer, singlepass compiler) with a GroveDB-backed host
-store, queries it back through the VM, and then proves the contract's stored state with GroveDB
-`prove_query`. Raw output is `metering-prototype/results/cosmwasm_e2e_output.txt`.
+done. CORRECTED 2026-12-17. It was not the last. Range-scan work bounds and commit-cost accounting
+stayed open (see `docs/DASHVM_CROSSWALK.md`). `metering-prototype/cosmwasm-host/src/bin/e2e.rs` takes a
+real compiled contract (hackatom, the canonical cosmwasm-vm test contract, copied from the cosmwasm-vm
+1.5.11 test data, Apache-2.0), instantiates it through the real cosmwasm-vm (wasmer, singlepass
+compiler) with a GroveDB-backed host store, queries it back through the VM, and then proves the
+contract's stored state with GroveDB `prove_query`. Raw output is
+`metering-prototype/results/cosmwasm_e2e_output.txt`.
 
 What ran, EXECUTION-PRODUCED:
 
 - The contract compiled and loaded into the VM.
 - Its instantiate entry point ran through the VM and wrote its config into GroveDB via the host storage
-  backend.
+  backend. CORRECTED 2026-12-17. The write went to an overlay, which the demo commits to GroveDB in a
+  transaction after both calls succeed.
 - Its query entry point ran through the VM and read the stored verifier back, returning
   `{"verifier":"verifies"}`.
 - The state the contract wrote is provable in GroveDB: a `prove_query` over the contract subtree
@@ -237,6 +257,11 @@ without a transaction, rather than borrowing a transaction the way the host demo
 integration the contract call would run inside a block-level transaction that the node owns and commits
 or rolls back, which is a wiring choice at the node boundary, not a storage-capability question. The
 capability, that a running contract's writes land in GroveDB and are provable, is what this shows.
+CORRECTED 2026-12-17. In the current source the end-to-end store writes to an overlay and commits it to
+GroveDB in a transaction only after both calls succeed, the same mechanism the host demo uses. The demo
+exercises only that success path. Undoing a failed call is shown in the EVM spike, and commit-cost
+accounting is still open (see `docs/DASHVM_CROSSWALK.md`), so placing the call in a block transaction is
+more than wiring.
 
 With this, the CosmWasm storage path is demonstrated end to end, from a compiled contract executing in
 the VM down to a light-client proof of the state it wrote. What remains on the CosmWasm track is no
@@ -245,4 +270,7 @@ contract may call (bank, staking, inter-blockchain communication) with host func
 tokens, identities, and groups. That is the substance of an adopt-versus-build decision, resting now on
 a storage foundation shown to work at every layer from the contract down to the proof. That bindings
 work has now been started and is laid out in `docs/COSMWASM_MODULE_BINDINGS.md`, whose read half (the
-Querier over Dash-native token state in GroveDB) is already execution-produced.
+Querier over Dash-native token state in GroveDB) is already execution-produced. CORRECTED 2026-12-17.
+The querier read seeded test balances, not Platform's own token records. What remained was also more
+than bindings, since native writes need an authority model and the storage experiments left range-scan
+work bounds and commit-cost accounting open (see `docs/DASHVM_CROSSWALK.md`).

@@ -63,13 +63,17 @@ order to it, and the order is the point.
 
 Platform is not EVM-compatible at its foundation, and that was a deliberate, unanimous finding. Every
 one
-of the five independent designs rejected the EVM as the base execution model for the same reason. The
-EVM's account-and-storage model, in which each contract owns a separate storage trie keyed by 256-bit
-slots and addressed through Keccak-256 hashing, does not fit GroveDB. Adopting it as the foundation
-would
-either break Platform's uniform light-client provability, which is built on a different tree and a
-different hash, or force a wrapper around every native feature the platform already provides. The
-rejection is about making the EVM the foundation, and it is firm.
+of the five independent designs rejected the EVM as the base execution model for the same reason.
+CORRECTED 2026-12-17. The five designs agreed on rejecting the EVM as the base but not on one reason.
+Their stated reasons, kept in the private design record, include storage and proof structure, the
+account model, gas rules, authorization and upgrade burden. The EVM's account-and-storage model, in
+which each contract owns a separate storage trie keyed by 256-bit slots and addressed through Keccak-256
+hashing, does not fit GroveDB. Adopting it as the foundation would either break Platform's uniform
+light-client provability, which is built on a different tree and a different hash, or force a wrapper
+around every native feature the platform already provides. The rejection is about making the EVM the
+foundation, and it is firm. CORRECTED 2026-12-17. The 2026-08-30 re-run withdrew the storage objection
+to the EVM, since a light client can verify a known slot by contract address and slot number, and kept
+only the objection about coexistence with native Platform features (see `docs/ENGINE_SCREEN.md`).
 
 That rejection does not close the door on EVM compatibility arriving later as a hosted layer. The design
 that was chosen, a metered deterministic Wasm sandbox whose only interface is host functions, is a good
@@ -85,7 +89,9 @@ and was proven. Several properties make the route reachable rather than hand-wav
 - The signature primitive is native, because Dash is a secp256k1 chain, so the one precompile that
   everything depends on, ecrecover, maps onto a host function rather than a reimplementation.
 - No consensus change is required, because a guest interpreter is Wasm plus host calls, so it touches
-  none of the trust model the adversarial review hardened.
+  none of the trust model the adversarial review hardened. CORRECTED 2026-12-17. This was reasoned, not
+  tested. At DashVM's provisional limits the heaviest precompile calls exceed one call, and serving them
+  with native host functions, one option D-39 names, would add consensus-visible host functions.
 
 Three things would not come for free, and a community discussion should name them plainly:
 
@@ -151,7 +157,10 @@ EVM, but the answer is far more likely to be favorable. CosmWasm's storage inter
 key-value abstraction (contracts read and write bytes by key and range over them), not the EVM's rigid
 fixed-slot model, and a generic key-value interface is much more plausibly backed by GroveDB while
 keeping Platform's light-client proofs intact. Whether that backing preserves provability is the first
-question to answer, and unlike the EVM case it is answerable.
+question to answer, and unlike the EVM case it is answerable. CORRECTED 2026-12-17. The 2026-08-30
+re-run withdrew the storage objection to the EVM, since a light client can verify a known slot by
+contract address and slot number, and kept only the objection about coexistence with native Platform
+features (see `docs/ENGINE_SCREEN.md`).
 
 That first question has now been checked and comes back favorable, and confirmed by a running spike
 (`docs/COSMWASM_STORAGE_ASSESSMENT.md`), not only by an interface read. Every storage primitive CosmWasm
@@ -184,15 +193,16 @@ cost-to-gas adapter, an end-to-end compiled contract, and the module-binding rea
 the comparison has moved from open to evidenced, though NOT to decided. CORRECTED 2026-08-30. The
 decision document examined CosmWasm backed by GroveDB in depth, which is not a ranking, and treats EVM
 compatibility as a separate later layer on top. In the study two gates failed and three were
-inconclusive. It names five conditions to verify before committing, beginning with determinism across
-validators (the failure that would split the record, so it goes first), then the worst-case block bound
-including proof generation, on-chain zero-knowledge verification, asynchronous native capabilities such
-as the masternode threshold signature, and pinning the engine version identically across validators.
-Adoption was argued to be the shorter path because the remaining work is node integration rather than
-inventing a VM. CORRECTED 2026-08-30, that is no longer accurate. Two defects have since been found in
-the prototype itself, an unbounded range scan and a terminal-work item that can become permanently
-undrainable, and the evidence base sits on a line whose support ended on 2025-04-30. The path may still
-be shorter, but not for the reason given, and no gate passes today.
+inconclusive. CORRECTED 2026-12-17. Under the written G1 fail rule it was three and two. It names five
+conditions to verify before committing, beginning with determinism across validators (the failure that
+would split the record, so it goes first), then the worst-case block bound including proof generation,
+on-chain zero-knowledge verification, asynchronous native capabilities such as the masternode threshold
+signature, and pinning the engine version identically across validators. Adoption was argued to be the
+shorter path because the remaining work is node integration rather than inventing a VM. CORRECTED
+2026-08-30, that is no longer accurate. Two defects have since been found in the prototype itself, an
+unbounded range scan and a terminal-work item that can become permanently undrainable, and the evidence
+base sits on a line whose support ended on 2025-04-30. The path may still be shorter, but not for the
+reason given, and no gate passes today.
 
 ## On whether this becomes a DIP
 
@@ -209,7 +219,9 @@ measurements. The single thing that step tests, which a DIP cannot test in advan
 people
 who would implement it see it as a direction worth carrying. If that interest exists, the design record
 and the prototype become the backing evidence for a DIP that someone with implementation intent drives,
-ideally with a reference implementation or at least a thin end-to-end slice in hand.
+ideally with a reference implementation or at least a thin end-to-end slice in hand. CORRECTED
+2026-12-17. This was the study's August suggestion. D-38 shelved the direction study in favor of the
+core team's DashVM plan.
 
 ## Where to read more, and how to engage
 
@@ -219,27 +231,34 @@ recommendations, `DESIGN.md` is the design record with its full revision history
 is a non-engineer walkthrough, `docs/METERING_RESULTS.md` holds the prototype measurements, and
 `docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md` is the adopt-versus-build decision synthesis.
 
+CORRECTED 2026-12-17. The steps below were the study's August next steps. D-38 shelved the direction
+study in favor of the core team's DashVM plan, and the current test proposals are in
+`docs/DASHVM_CROSSWALK.md`.
+
 Concrete next steps, for whoever picks this up:
 
 - Read `SUMMARY.md` first for the research summary, then `DESIGN.md` for the design decisions and their
   reasoning.
 -  Decide whether to open a community discussion thread proposing an execution-layer direction, using
   this
-  brief as the opening note.
+  brief as the opening note. CORRECTED 2026-12-17. Historical, see the note above this list.
 -  For Core and Platform maintainers, signal whether an execution-layer direction has appetite, since
   that
-  signal, not a specification, is what gates the next step.
+  signal, not a specification, is what gates the next step. CORRECTED 2026-12-17. Historical, see the
+  note above this list.
 - CORRECTED 2026-08-30. This list previously went straight to scoping an implementation slice, which
   skipped the question that decides whether any of this is worth building. The order below is the
-  current one.
+  current one. CORRECTED 2026-12-17. Historical, see the note above this list.
 - FIRST, answer whether general programmability is wanted at all. The alternatives are no new on-chain
   computation, a finite catalog of native modules, governance-admitted restricted programmability, and
   permissionless general programmability. This is a direction decision rather than a technical gate, and
-  the research treats it as the largest unexamined assumption in the project.
+  the research treats it as the largest unexamined assumption in the project. CORRECTED 2026-12-17.
+  Historical, see the note above this list.
 - The engine question is downstream of that. Two candidates currently clear the screen, CosmWasm and
   MoveVM, and nothing has been run against MoveVM at all. No gate has been passed and two have failed,
   one on a storage scan that does unbounded work before being charged for it, one on a software line
-  whose security support ended in April 2025.
+  whose security support ended in April 2025. CORRECTED 2026-12-17. Under the written G1 fail rule a
+  third had failed too, determinism, on a compiler selectable at build time.
 - Two smaller decisions are open and do not depend on the engine. Whether program code containing
   floating-point operations should be refused at deployment, and under whose identity a program writes
   native records.
@@ -248,16 +267,16 @@ Concrete next steps, for whoever picks this up:
   than it appears to.
 - Only if the direction survives all that, scope a thin end-to-end implementation slice as the evidence
   a future DIP would rest on, and treat EVM compatibility as a separate later question with its own
-  design round.
+  design round. CORRECTED 2026-12-17. Historical, see the note above this list.
 - Treat CosmWasm as the candidate with the MOST EVIDENCE behind it rather than as the chosen engine
-  (`docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md`). CORRECTED 2026-08-30, this previously said to prefer it
-  over building a bespoke runtime, which settles an open question by wording. A second engine clears the
-  same screen with no evidence either way, and whether to adopt or build is undecided. The gating
-  storage question is now answered by running spikes (`docs/COSMWASM_STORAGE_ASSESSMENT.md`, favorable),
-  covering both the contract-facing storage over a GroveDB subtree with provability confirmed, and the
-  host-side cosmwasm-vm backend with a GroveDB-cost-to-gas adapter and iterator management. A compiled
-  contract has now been run through the VM end to end over the GroveDB backend with its state proven, so
-  the remaining step there is
+  (`docs/EXECUTION_ENGINE_ADOPT_VS_BUILD.md`). CORRECTED 2026-12-17. Historical, see the note above this
+  list. CORRECTED 2026-08-30, this previously said to prefer it over building a bespoke runtime, which
+  settles an open question by wording. A second engine clears the same screen with no evidence either
+  way, and whether to adopt or build is undecided. The gating storage question is now answered by
+  running spikes (`docs/COSMWASM_STORAGE_ASSESSMENT.md`, favorable), covering both the contract-facing
+  storage over a GroveDB subtree with provability confirmed, and the host-side cosmwasm-vm backend with
+  a GroveDB-cost-to-gas adapter and iterator management. A compiled contract has now been run through
+  the VM end to end over the GroveDB backend with its state proven, so the remaining step there is
   the Dash-native module bindings (bank/staking/IBC replaced by host functions to Dash tokens,
   identities,
   and groups), which is no longer a storage question and is now started, with both its read path (the
@@ -265,6 +284,8 @@ Concrete next steps, for whoever picks this up:
   answering a contract's queries against Dash token state in GroveDB) and its write path (a real
   contract
   emitting a transfer that a stand-in router applies to GroveDB, provably) already demonstrated
-  (`docs/COSMWASM_MODULE_BINDINGS.md`). CORRECTED 2026-08-30. What remains is not only the production
-  node router and catalog work. It also includes the two open prototype defects and, under the split,
-  a host operation for writing native indexed collections whose authority model is undesigned.
+  (`docs/COSMWASM_MODULE_BINDINGS.md`). CORRECTED 2026-12-17. These were seeded test balances in
+  GroveDB, not Platform's own token records, and the router was a stand-in. CORRECTED 2026-08-30. What
+  remains is not only the production node router and catalog work. It also includes the two open
+  prototype defects and, under the split, a host operation for writing native indexed collections whose
+  authority model is undesigned.

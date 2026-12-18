@@ -43,11 +43,18 @@ The metering that IS implemented, with tests:
 - Durable write cost: a commit measures the real density-dependent GroveDB insert and delete cost and
   returns it, and `commit_within_budget` enforces a budget, flushing into an uncommitted transaction
   that stops the moment the budget is exhausted and rolls back before anything becomes durable.
+  CORRECTED 2026-12-17. The check is made on work staged before commit, after each staged write on the
+  commit path and after each coin and each staged balance write on the transfer path, whose reads add
+  gas between checks, and it rejects once the charge exceeds the budget. The cost of committing the
+  transaction is added after the commit and is not compared with the budget, so a commit or transfer can
+  exceed its budget by that last charge and still become durable.
 - The bank router runs all of its reads and writes against one GroveDB transaction (so two concurrent
   sends touching the same balance keys conflict at commit under GroveDB's optimistic concurrency),
   bounds the coin count, charges per coin before materialization, enforces a budget, and validates
   each account's gross debit against its starting balance so an over-balance send is rejected even to
-  self while a within-balance self-transfer mints nothing.
+  self while a within-balance self-transfer mints nothing. CORRECTED 2026-12-17. The budget check runs
+  at each coin and each staged balance write, not after each read, and the commit charge is added
+  afterward without a check, as the note above says.
 - Query request parsing is charged per byte on every return path, never free for a malformed or
   unsupported request.
 - Arithmetic that bears a capacity or cost decision is checked: admission, drain, partition, and burst
@@ -98,10 +105,16 @@ appear production-ready while it is not.
 - GroveDB-backed CosmWasm storage and querier, an end-to-end compiled contract, the write path with
   the bank router, and the EVM-as-guest path: 18 library tests in `cosmwasm-host` plus the running
   demos (host backend, querier, write path, end-to-end, EVM, and the storage spike), each proving its
-  result with a GroveDB proof bound to exact content.
+  result with a GroveDB proof bound to exact content. CORRECTED 2026-12-17. Not every demo verifies a
+  proof. The write path, the end-to-end contract, the EVM guest and the storage spike do, while the host
+  backend compares root hashes and the querier checks its responses and gas.
 - Rollback and budget enforcement: a failed call (inner contract error or outer VM trap, including gas
   depletion) leaves no durable write, and an over-budget commit or transfer rolls back before anything
-  becomes durable.
+  becomes durable. CORRECTED 2026-12-17. The check is made on work staged before commit, after each
+  staged write on the commit path and after each coin and each staged balance write on the transfer
+  path, whose reads add gas between checks, and it rejects once the charge exceeds the budget. The cost
+  of committing the transaction is added after the commit and is not compared with the budget, so a
+  commit or transfer can exceed its budget by that last charge and still become durable.
 
 ## Review record
 

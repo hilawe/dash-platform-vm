@@ -70,7 +70,8 @@ Two domain facts are disclosed deliberately, as a recorded judgment call rather 
 
 - The author's design was committed to the repository before
   any external output was read. Its substance was stated in chat before the round was proposed,
-  which is disclosed at the top of that file.
+  which is disclosed at the top of that file. CORRECTED 2026-12-17. That file is part of the private
+  project record and is not in a public copy of this repository.
 - The author is also the synthesizer, so per the method its design gets extra skepticism,
   and the evaluation dimensions should be fixed before any external design is read.
 - Each review pass starts with no carry-over from earlier passes, so every pass reads cold.

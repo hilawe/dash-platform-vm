@@ -42,9 +42,10 @@ internals, and a host is expected to supply its own implementations of them.
 The spikes in this repository supply exactly those implementations. GroveDB backs both the
 contract-facing and host-side storage traits, a cost adapter derives gas from GroveDB's measured
 operation cost, a querier answers Dash-native token and balance queries, and a router applies a
-contract's outbound bank message to Dash state. All of it runs against cosmwasm-vm and cosmwasm-std as
-unmodified dependencies resolved from crates.io. There is no `[patch]` section, no vendored copy, and
-no forked crate anywhere in `metering-prototype/`.
+contract's outbound bank message to Dash state. CORRECTED 2026-12-17. These were seeded test balances in
+GroveDB, not Platform's own token records, and the router was a stand-in. All of it runs against
+cosmwasm-vm and cosmwasm-std as unmodified dependencies resolved from crates.io. There is no `[patch]`
+section, no vendored copy, and no forked crate anywhere in `metering-prototype/`.
 
 So a "DashWasm" as the term is usually meant, a maintained fork of the VM, is not what the integration
 requires. What exists today is a set of trait implementations against an upstream dependency, and
@@ -69,7 +70,8 @@ themselves, rather than for host operations, would reach into the metering middl
 
 The compiler is the third. Determinism depends on the singlepass compiler and its configuration, so any
 requirement to patch or pin wasmer behavior beyond selecting versions lands inside that dependency
-rather than in Dash's own code.
+rather than in Dash's own code. CORRECTED 2026-12-17. The compiler is chosen by a Cargo feature in the
+host's own build, so pinning it needs no change inside wasmer (see `docs/GATE1_DETERMINISM.md`).
 
 ## What forking a deterministic VM actually costs
 
@@ -92,12 +94,16 @@ taking on the same obligation when an extension point already exists.
 
 ## Ethermint, and why an EtherDash is the weaker idea
 
-Two independent problems, either of which is sufficient on its own.
+Two independent problems, either of which is sufficient on its own. CORRECTED 2026-12-17. Only the
+second still stands, since the 2026-08-30 re-run withdrew the storage objection.
 
 The first is the storage model, and it is the same objection that removed the Ethereum Virtual Machine
 from consideration as a base layer. Ethermint runs the EVM, so program state lives in the EVM's fixed
 256-bit-slot model. That model is what fails the provability requirement, so adopting Ethermint would
-import precisely the property the research rejected, with a Dash name attached to it.
+import precisely the property the research rejected, with a Dash name attached to it. CORRECTED
+2026-12-17. The 2026-08-30 re-run withdrew the storage objection, since a known EVM slot is
+point-provable by contract address and slot number, so only the second problem below still stands
+against Ethermint (see `docs/ENGINE_SCREEN.md`).
 
 The second is structural and independent of the first. Ethermint is built on the Cosmos SDK and written
 in Go. Dash Platform does not use the Cosmos SDK. It runs Tenderdash underneath its own application,
@@ -110,7 +116,10 @@ tokens. Owner decision 1 requires those to survive.
 None of this means Ethereum compatibility is unavailable. It is reachable through the guest shape
 already demonstrated here, where a minimal Ethereum interpreter runs as a contract and its storage
 writes land in GroveDB and prove. That route keeps the storage model that satisfies the requirement and
-does not take on a second application framework in a second language.
+does not take on a second application framework in a second language. CORRECTED 2026-12-17. The guest
+demonstrated a minimal interpreter (pushes, ADD, POP, SLOAD, SSTORE and STOP) and one provable storage
+write, not Ethereum compatibility, and running such a guest inside DashVM is proposed in D-39, not
+demonstrated.
 
 ## A note on naming
 
@@ -126,4 +135,6 @@ validator sets and BLS threshold signing, so Tenderdash was necessary. CosmWasm 
 integration through it is already demonstrated, so a fork is not currently justified and would convert
 an upstream dependency into a permanent consensus obligation. Ethermint fails on two counts at once,
 carrying the storage model the research rejected and requiring a second application framework in a
-second language, while offering compatibility that the guest shape already reaches.
+second language, while offering compatibility that the guest shape already reaches. CORRECTED
+2026-12-17. Only the second count still stands, since the 2026-08-30 re-run withdrew the storage
+objection, and the guest shape reached a minimal interpreter, not Ethereum compatibility.

@@ -22,7 +22,10 @@ demonstration needs (PUSH1 through PUSH32, ADD, POP, SLOAD, SSTORE, STOP), all i
 and SLOAD go to the contract's own CosmWasm storage. The spike
 `metering-prototype/cosmwasm-host/src/bin/evm.rs` loads that contract into the real cosmwasm-vm (wasmer)
 over a GroveDB-backed storage backend and runs it. Raw output is
-`metering-prototype/results/cosmwasm_evm_guest_output.txt`.
+`metering-prototype/results/cosmwasm_evm_guest_output.txt`. CORRECTED 2026-12-17. That output's
+"committed source hash" line is an earlier wording of an integrity check. It compares a digest of the
+compiled guest binary with `metering-prototype/cosmwasm-host/testdata/evm_guest.wasm.sha256`, which is
+not a rebuild from source, and the program now prints it as a digest.
 
 What ran, EXECUTION-PRODUCED:
 

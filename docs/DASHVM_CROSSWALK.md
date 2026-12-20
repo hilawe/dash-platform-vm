@@ -7,6 +7,10 @@ repository onto DashVM, the smart-contract plan for Dash Platform recorded in
 finding contributes. The purpose is to make this repository useful to that plan rather than to run
 beside it, as recorded in decision D-38.
 
+PAUSED 2026-12-19. Work on this repository has stopped (decision D-40), so the three tests proposed at
+the end of this document are not scheduled here. They are left for the DashVM work or for anyone else
+who wants to take them up, and the rows below describe the evidence as it stood on that date.
+
 ## How to read it
 
 Every row carries one of five relationships to the plan. A GAP means the plan is silent on something the

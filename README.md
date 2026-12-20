@@ -12,6 +12,12 @@ into a shipping product.
 
 ## Where this stands now
 
+PAUSED 2026-12-19, decision D-40. No further work is planned here. DashVM's limits and instruction
+weights are still provisional and may change, so the measurements below are a dated snapshot against
+the September 2026 starting values, and no rerun is scheduled. Everything stays available under the
+Apache-2.0 license. The directory `metering-prototype/revm-size` holds what a rerun needs, with the
+admission limits in `host/src/main.rs` and the run-time limits and weights in `host/src/bin/runtime.rs`.
+
 In September 2026 the Dash core team published its smart-contract plan for Platform, DashVM, in
 [dashpay/platform#4626](https://github.com/dashpay/platform/issues/4626). The plan calls for Rust
 contracts compiled to WebAssembly and run on a pinned upstream release of Wasmtime with the Cranelift
